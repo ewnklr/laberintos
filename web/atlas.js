@@ -91,6 +91,7 @@ function renderPage() {
   const anchor = resolveAnchor(location.hash.slice(1));
   current = anchor?.closest("article") || byId("inicio");
   const chapter = !!current.dataset.group;
+  $("#notes").hidden = current.id === "storyboard";
   pages.forEach(p => p.hidden = p !== current);
   document.body.classList.toggle("reading", chapter);
   document.title = current.querySelector("h1").textContent + " | Laberintos";
@@ -140,7 +141,6 @@ function renderPage() {
     board.open(anchor);
     return;
   }
-  board.cancel();
   if (current.id === "laminas") {
     fitCoast();
     selectCoast(terrains.includes(anchor) ? anchor : terrains[0]);
@@ -251,7 +251,6 @@ function refreshNotes() {
   }
   studies.draw();
   coasts.draw();
-  board.refresh();
 }
 function persist() {
   refreshNotes();
@@ -262,13 +261,10 @@ function persist() {
     feedback("Sin almacenamiento. Descargá las notas antes de salir.");
   }
 }
-let replacing;
-function edit(value, previous = null) {
-  replacing = previous;
+function edit(value) {
   draft = {label:current.querySelector("h1").textContent,...value};
-  $("#entry h2").textContent = previous ? "Editar nota" : "Agregar nota";
   $("#context").textContent = value.quote;
-  $("#entry textarea").value = previous ? previous.comment : "";
+  $("#entry textarea").value = "";
   $("#editor").showModal();
   $("#entry textarea").focus();
 }
@@ -276,10 +272,7 @@ $("#entry").onsubmit = event => {
   event.preventDefault();
   const comment = $("#entry textarea").value.trim();
   if(!comment) return;
-  const updated = {...draft,comment};
-  if (replacing) notes = notes.map(n => n === replacing ? updated : n);
-  else notes.push(updated);
-  board.saved(updated);
+  notes.push({...draft,comment});
   $("#editor").close();
   window.getSelection().removeAllRanges();
   persist();
@@ -489,6 +482,6 @@ try {
 } catch { feedback("No se pudieron recuperar las notas guardadas."); }
 // El lector puede conservar una copia de la portada previa al actualizar sus archivos.
 const board = typeof createStoryboard === "function" && $("#storyboard") ? createStoryboard() :
-  {has:() => false, cancel(){}, refresh(){}, saved(){}};
+  {has:() => false};
 refreshNotes();
 renderPage();

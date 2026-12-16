@@ -69,7 +69,7 @@ def storyboard(root, gallery):
         return (f'<a class="sb-card" id="{target}" href="#{target}" data-ref="{ref}" '
                 f'data-detail="{escape(detail, quote=True)}" data-mode="{mode}">'
                 f'<span class="sb-window"><span class="sb-art {mode}" aria-hidden="true" '
-                f'style="--focus:{focus}px">{visual}</span><span class="sb-count" hidden></span></span>'
+                f'style="--focus:{focus}px">{visual}</span></span>'
                 f'<span class="sb-caption"><strong>{escape(title)}</strong><span>{escape(subtitle)}</span></span></a>')
 
     group("escenas", "Del mar al camino", [

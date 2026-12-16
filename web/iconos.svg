@@ -29,5 +29,4 @@
 <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 8 8 8m-8 0 8-8"/></symbol>
 <symbol id="i-unknown" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 10 4q-4 2-4 4m0 4v1"/></symbol>
 <symbol id="i-story" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v16m0-8h12"/></symbol>
-<symbol id="i-area" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m5-3h8m-4-4v8"/></symbol>
 </defs></svg>
