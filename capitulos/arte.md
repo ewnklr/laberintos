@@ -81,7 +81,7 @@ Un lugar neutral carece de bandera de propiedad. Capturarlo añade la insignia d
 
 ![Referencia del mapa, barra de recursos y panel del héroe. La composición muestra el terreno completo para estudiar la ilustración.](../arte/interfaz.png)
 
-Arriba se muestran cinco iconos con saldo y producción prevista. Al costado, retrato, facción, día, PM, minimapa, Ciudad y Terminar turno. La ficha de destino indica coste, PM restantes al llegar y acciones conocidas.
+Arriba se muestran cinco iconos con saldo y producción prevista. Al costado, retrato, facción, día, PM, minimapa, Ciudad y Terminar turno. La [consulta del mapa](consulta.md) ofrece el mismo símbolo y verbo con puntero, toque y teclado. La ficha separa el coste de llegar del de actuar, e indica el saldo previsto o los PM que faltan.
 
 Seleccionar revela herraduras llenas hasta agotar puntos y huecas a partir de ahí. Un anillo abierto marca el destino y una cruz indica bloqueo. Alcance dibuja pequeñas muescas en el contorno transitable. Viajar exige el coste completo. Para acortar, elegir la última marca llena. Al avanzar se borran las pisadas recorridas y al llegar se retiran las demás.
 

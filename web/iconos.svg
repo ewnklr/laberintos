@@ -23,4 +23,9 @@
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M3 3h18v14h-9l-6 4v-4H3zM7 8h10M7 12h7"/></symbol>
 <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22C0 10 4 3 12 3s12 7 0 19z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-visit" viewBox="0 0 24 24"><path d="M3 21h11l-1-4c1-6-1-9-6-9L5 5v5l-4 5 3 2 4-2-3 4M6 12h.3M10 6V3h12v18h-5M15 6h4v11"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path d="M2 16h20l-4 5H6zM12 3v13M9 5v8H3zM15 6v7h6z"/></symbol>
+<symbol id="i-berth" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v14M8 10h8M2 14q1 7 10 8 9-1 10-8M2 18v-4l4 2m12 0 4-2v4"/></symbol>
+<symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 8 8 8m-8 0 8-8"/></symbol>
+<symbol id="i-unknown" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 10 4q-4 2-4 4m0 4v1"/></symbol>
 </defs></svg>

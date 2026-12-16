@@ -6,8 +6,10 @@
 <meta name="color-scheme" content="light">
 <title>Atlas de diseño | Laberintos</title>
 <link rel="stylesheet" href="web/atlas.css">
+<link rel="stylesheet" href="web/consulta.css">
 <link rel="icon" href="web/rosa.svg">
 <script src="web/atlas.js" defer></script>
+<script src="web/consulta.js" defer></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -35,6 +37,11 @@
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M3 3h18v14h-9l-6 4v-4H3zM7 8h10M7 12h7"/></symbol>
 <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22C0 10 4 3 12 3s12 7 0 19z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-visit" viewBox="0 0 24 24"><path d="M3 21h11l-1-4c1-6-1-9-6-9L5 5v5l-4 5 3 2 4-2-3 4M6 12h.3M10 6V3h12v18h-5M15 6h4v11"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path d="M2 16h20l-4 5H6zM12 3v13M9 5v8H3zM15 6v7h6z"/></symbol>
+<symbol id="i-berth" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v14M8 10h8M2 14q1 7 10 8 9-1 10-8M2 18v-4l4 2m12 0 4-2v4"/></symbol>
+<symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 8 8 8m-8 0 8-8"/></symbol>
+<symbol id="i-unknown" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 10 4q-4 2-4 4m0 4v1"/></symbol>
 </defs></svg>
 
 <header>
@@ -48,7 +55,7 @@
 <nav aria-label="Índice de capítulos">
   <a href="#inicio"><svg class="icon"><use href="#i-home"/></svg>Vista general</a>
   <a href="#laminas"><svg class="icon"><use href="#i-gallery"/></svg>Láminas</a>
-  <h2>Introducción</h2><a href="#marco"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Marco narrativo</a><a href="#alcance"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Alcance del diseño</a><h2>Mecánicas</h2><a href="#turnos"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Turnos y calendario</a><a href="#recursos"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg>Recursos</a><a href="#movimiento"><svg class="icon" aria-hidden="true"><use href="#i-horse"/></svg>Movimiento del héroe</a><a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Niebla de guerra</a><a href="#rutas"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Búsqueda de rutas</a><a href="#eventos"><svg class="icon" aria-hidden="true"><use href="#i-shovel"/></svg>Eventos y excavación</a><h2>Geografía</h2><a href="#propiedades"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Propiedades del terreno</a><a href="#agua"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>Agua y litoral</a><a href="#relieve"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg>Relieve y obstáculos</a><a href="#terreno"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Terrenos y transiciones</a><h2>Mundo y arte</h2><a href="#facciones"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Facciones</a><a href="#generacion"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Generación del mapa</a><a href="#arte"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Referencias visuales</a><h2>Referencia</h2><a href="#glosario"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg>Glosario técnico</a><a href="#inventario"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Inventario visual</a><a href="#casos"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Casos de prueba</a>
+  <h2>Introducción</h2><a href="#marco"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Marco narrativo</a><a href="#alcance"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Alcance del diseño</a><h2>Mecánicas</h2><a href="#turnos"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Turnos y calendario</a><a href="#recursos"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg>Recursos</a><a href="#movimiento"><svg class="icon" aria-hidden="true"><use href="#i-horse"/></svg>Movimiento del héroe</a><a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Niebla de guerra</a><a href="#consulta"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Consulta del mapa</a><a href="#rutas"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Búsqueda de rutas</a><a href="#eventos"><svg class="icon" aria-hidden="true"><use href="#i-shovel"/></svg>Eventos y excavación</a><h2>Geografía</h2><a href="#propiedades"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Propiedades del terreno</a><a href="#agua"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>Agua y litoral</a><a href="#relieve"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg>Relieve y obstáculos</a><a href="#terreno"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Terrenos y transiciones</a><h2>Mundo y arte</h2><a href="#facciones"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Facciones</a><a href="#generacion"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Generación del mapa</a><a href="#arte"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Referencias visuales</a><h2>Referencia</h2><a href="#glosario"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg>Glosario técnico</a><a href="#inventario"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Inventario visual</a><a href="#casos"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Casos de prueba</a>
 </nav>
 <main>
   <article id="inicio" hidden>
@@ -62,7 +69,7 @@
       </div>
       <button class="plain enlarge" data-image="comarca" aria-label="Ampliar mapa regional"><svg class="icon"><use href="#i-expand"/></svg></button>
     </div>
-    <section class="collection"><h2>Geografía</h2><div class="cards"><a class="card amarre" href="#propiedades"><img src="arte/amarre.png" alt="" loading="lazy"><div><h3>Propiedades del terreno<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cómo reconocer el paso, el muelle y los obstáculos.</p></div></a><a class="card hidrografia" href="#agua"><img src="arte/hidrografia.png" alt="" loading="lazy"><div><h3>Agua y litoral<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Fiordos, deltas, estuarios y costas por terreno.</p></div></a><a class="card montanas" href="#relieve"><img src="arte/montanas.png" alt="" loading="lazy"><div><h3>Relieve y obstáculos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cordilleras, pasos y restricciones de tránsito.</p></div></a><a class="card ecotonos" href="#terreno"><img src="arte/ecotonos.png" alt="" loading="lazy"><div><h3>Terrenos y transiciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Suelos, vegetación y bordes entre casillas.</p></div></a></div></section><section class="collection"><h2>Mecánicas</h2><div class="cards"><a class="card pradera" href="#turnos"><img src="arte/pradera.png" alt="" loading="lazy"><div><h3>Turnos y calendario<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Apertura, acciones y cierre de cada día.</p></div></a><a class="card bienes" href="#recursos"><img src="arte/bienes.png" alt="" loading="lazy"><div><h3>Recursos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Productores, recogida e ingresos diarios.</p></div></a><a class="card jinete" href="#movimiento"><img src="arte/jinete.png" alt="" loading="lazy"><div><h3>Movimiento del héroe<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Puntos diarios, tropas, equipo y terreno.</p></div></a><a class="card tundra" href="#vision"><img src="arte/tundra.png" alt="" loading="lazy"><div><h3>Niebla de guerra<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Visibilidad, descubrimiento y memoria.</p></div></a><a class="card caminos" href="#rutas"><img src="arte/caminos.png" alt="" loading="lazy"><div><h3>Búsqueda de rutas<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Costes, accesos y rutas para carros.</p></div></a><a class="card lugares" href="#eventos"><img src="arte/lugares.png" alt="" loading="lazy"><div><h3>Eventos y excavación<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Condiciones, recompensas y acciones.</p></div></a></div></section><section class="collection"><h2>Mundo y arte</h2><div class="cards"><a class="card heraldica" href="#facciones"><img src="arte/heraldica.png" alt="" loading="lazy"><div><h3>Facciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cuatro identidades visuales y sus entornos.</p></div></a><a class="card desierto" href="#generacion"><img src="arte/desierto.png" alt="" loading="lazy"><div><h3>Generación del mapa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Semillas, geografía y variaciones.</p></div></a><a class="card interfaz" href="#arte"><img src="arte/interfaz.png" alt="" loading="lazy"><div><h3>Referencias visuales<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Escala fija, cámara, animación e interfaz.</p></div></a></div></section><section class="collection"><h2>Referencia</h2><div class="cards"><a class="card naturaleza" href="#glosario"><img src="arte/naturaleza.png" alt="" loading="lazy"><div><h3>Glosario técnico<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Definiciones del modelo de juego.</p></div></a><a class="card despiece" href="#inventario"><img src="arte/despiece.png" alt="" loading="lazy"><div><h3>Inventario visual<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Tipos, relaciones y montaje de piezas.</p></div></a><a class="card nieve" href="#casos"><img src="arte/nieve.png" alt="" loading="lazy"><div><h3>Casos de prueba<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Resultados de referencia para dos días.</p></div></a></div></section>
+    <section class="collection"><h2>Geografía</h2><div class="cards"><a class="card amarre" href="#propiedades"><img src="arte/amarre.png" alt="" loading="lazy"><div><h3>Propiedades del terreno<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cómo reconocer el paso, el muelle y los obstáculos.</p></div></a><a class="card hidrografia" href="#agua"><img src="arte/hidrografia.png" alt="" loading="lazy"><div><h3>Agua y litoral<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Fiordos, deltas, estuarios y costas por terreno.</p></div></a><a class="card montanas" href="#relieve"><img src="arte/montanas.png" alt="" loading="lazy"><div><h3>Relieve y obstáculos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cordilleras, pasos y restricciones de tránsito.</p></div></a><a class="card ecotonos" href="#terreno"><img src="arte/ecotonos.png" alt="" loading="lazy"><div><h3>Terrenos y transiciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Suelos, vegetación y bordes entre casillas.</p></div></a></div></section><section class="collection"><h2>Mecánicas</h2><div class="cards"><a class="card pradera" href="#turnos"><img src="arte/pradera.png" alt="" loading="lazy"><div><h3>Turnos y calendario<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Apertura, acciones y cierre de cada día.</p></div></a><a class="card bienes" href="#recursos"><img src="arte/bienes.png" alt="" loading="lazy"><div><h3>Recursos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Productores, recogida e ingresos diarios.</p></div></a><a class="card jinete" href="#movimiento"><img src="arte/jinete.png" alt="" loading="lazy"><div><h3>Movimiento del héroe<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Puntos diarios, tropas, equipo y terreno.</p></div></a><a class="card tundra" href="#vision"><img src="arte/tundra.png" alt="" loading="lazy"><div><h3>Niebla de guerra<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Visibilidad, descubrimiento y memoria.</p></div></a><a class="card interfaz" href="#consulta"><img src="arte/interfaz.png" alt="" loading="lazy"><div><h3>Consulta del mapa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Anticipar una acción con el puntero, el teclado o un toque.</p></div></a><a class="card caminos" href="#rutas"><img src="arte/caminos.png" alt="" loading="lazy"><div><h3>Búsqueda de rutas<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Costes, accesos y rutas para carros.</p></div></a><a class="card lugares" href="#eventos"><img src="arte/lugares.png" alt="" loading="lazy"><div><h3>Eventos y excavación<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Condiciones, recompensas y acciones.</p></div></a></div></section><section class="collection"><h2>Mundo y arte</h2><div class="cards"><a class="card heraldica" href="#facciones"><img src="arte/heraldica.png" alt="" loading="lazy"><div><h3>Facciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cuatro identidades visuales y sus entornos.</p></div></a><a class="card desierto" href="#generacion"><img src="arte/desierto.png" alt="" loading="lazy"><div><h3>Generación del mapa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Semillas, geografía y variaciones.</p></div></a><a class="card interfaz" href="#arte"><img src="arte/interfaz.png" alt="" loading="lazy"><div><h3>Referencias visuales<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Escala fija, cámara, animación e interfaz.</p></div></a></div></section><section class="collection"><h2>Referencia</h2><div class="cards"><a class="card naturaleza" href="#glosario"><img src="arte/naturaleza.png" alt="" loading="lazy"><div><h3>Glosario técnico<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Definiciones del modelo de juego.</p></div></a><a class="card despiece" href="#inventario"><img src="arte/despiece.png" alt="" loading="lazy"><div><h3>Inventario visual<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Tipos, relaciones y montaje de piezas.</p></div></a><a class="card nieve" href="#casos"><img src="arte/nieve.png" alt="" loading="lazy"><div><h3>Casos de prueba<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Resultados de referencia para dos días.</p></div></a></div></section>
   </article>
   <article id="laminas" hidden>
     <div class="eyebrow">Referencia gráfica</div><h1 id="laminas--laminas">Láminas</h1>
@@ -235,7 +242,7 @@
 </table></div>
 <p>El día 1 se abre sin producción previa. Al terminar el día 7 se cobra el día 7 y se abre el día 8. El cambio de semana o de mes no paga una segunda vez.</p>
 <h2 id="turnos--que-consume-tiempo">Qué consume tiempo</h2>
-<p>Moverse y excavar gastan PM. Seleccionar una ruta, leer el mapa, asignar equipo, capturar un lugar desde su acceso o consultar la ciudad cuestan 0 PM. Al quedar sin movimiento todavía se pueden realizar acciones gratuitas.</p>
+<p>Moverse y excavar gastan PM. <a href="#consulta">Consultar el mapa</a>, seleccionar una ruta, asignar equipo, capturar un lugar desde su acceso o consultar la ciudad cuestan 0 PM. Al quedar sin movimiento todavía se pueden realizar acciones gratuitas.</p>
 <p><strong>Terminar turno</strong> es una orden explícita. Antes de confirmarla se ven los PM que se perderán y el ingreso por productor. La orden espera a que termine el desplazamiento activo. Cuando un escenario finaliza por una acción, la partida queda cerrada sin una liquidación posterior.</p>
 <h2 id="turnos--integridad-de-una-orden">Integridad de una orden</h2>
 <p>Cada orden identifica partida, día, jugador, número de orden y revisión de la vista del jugador. Una orden procesada devuelve su resultado anterior si se repite con los mismos datos. Reutilizar su número con otros datos se rechaza.</p>
@@ -547,14 +554,181 @@
 <h2 id="vision--ejemplo-en-una-fila">Ejemplo en una fila</h2>
 <p>En un tablero de 9 columnas, con un héroe en (2, 2), radio 2 y sin otra fuente cercana, se ven las columnas 0 a 4 de la fila 2. Al llegar a (5, 2) se ven las columnas 3 a 7. Las columnas 0 a 2 quedan recordadas y la 8 sigue desconocida.</p>
 <h2 id="vision--limite-de-informacion">Límite de información</h2>
-<p>La búsqueda, el minimapa, el texto accesible, la lista de lugares, los precios de ruta y los mensajes usan la misma vista del jugador. Un cambio fuera de visión no modifica la ruta ofrecida, el orden de la lista ni su revisión visible. Una ficha recordada muestra la fecha de su última observación. Al recuperar visión se sustituye esa información.</p>
+<p>La <a href="#consulta">consulta previa</a>, el símbolo del puntero, el minimapa, la búsqueda, el texto accesible, la lista de lugares, los precios de ruta y los mensajes usan la misma vista del jugador. Un cambio fuera de visión no modifica la ruta ofrecida, el orden de la lista ni su revisión visible. Una ficha recordada muestra la fecha de su última observación. Al recuperar visión se sustituye esa información.</p>
 <p>La autoridad de la partida mantiene separados el estado real y la vista de cada jugador. El cliente recibe sólo su vista, los datos propios y los hechos públicos. Una imagen completa del mapa detrás de una capa oscura expondría terreno desconocido. La ilustración del atlas es una referencia de arte con todos los elementos visibles.</p>
 <h2 id="vision--descubrimiento-del-muelle">Descubrimiento del muelle</h2>
 <p>Al ver la casilla costera se reconoce la playa, la roca o el <a href="#propiedades">muelle</a> con su disponibilidad pública. La silueta y los postes quedan dentro de la casilla. Una costa visible junto a agua desconocida permite identificar el destino, sin revelar si existe una ruta por la zona cubierta.</p>
 <p>Fuera de visión se conservan el último estado observado y el día. La ruta se marca como estimada. La llegada de otro barco fuera de visión no actualiza la previsión. Ver el muelle ocupado permite conocer su disponibilidad, sin revelar la posición ni la identidad de un ocupante oculto.</p>
 <p>En escenarios navales, un barco propio observa su casilla de agua y las cuatro vecinas cardinales, incluso amarrado y sin pasajero. Al llegar se ven el agua de llegada y el muelle. Se comprueban nuevamente la disponibilidad al amarrar y la salida terrestre al desembarcar. La fuente de visión permanece en el agua cuando el pasajero se aleja.</p></article>
+<article id="consulta" data-group="Mecánicas" hidden><div class="eyebrow">Mecánicas</div><h1 id="consulta--consulta-del-mapa">Consulta del mapa</h1>
+<p><strong>Consultar cuesta 0 PM.</strong> Pasá el puntero o tocá una casilla para saber qué puede hacer la unidad seleccionada y cuánto le costaría llegar. En el atlas podés comparar destinos sin dar órdenes.</p>
+<section class="inspect" aria-label="Lámina de consulta gratuita">
+  <div class="inspect-bar">
+    <div role="group" aria-label="Ejemplos">
+      <button type="button" data-actor="hero" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-horse"/></svg>Héroe</button>
+      <button type="button" data-actor="ship" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-ship"/></svg>Barco</button>
+    </div>
+    <span class="inspect-balance">Día 3 / 3 PM disponibles</span>
+  </div>
+  <div class="inspect-body">
+    <div class="inspect-chart">
+      <div class="inspect-paper">
+        <img src="web/campo.svg" width="252" height="188" alt="">
+        <svg class="inspect-rider" width="128" height="128" viewBox="-64 -112 128 128" aria-hidden="true">
+    <ellipse id="contact" rx="12" ry="4.5" fill="#4c4838" opacity=".4"/>
+    <path fill="#2f302a" d="M-17 -25L-13 -18 -18 -9 -16 -2 -12 -1 -14 -9 -6 -20Z M11 -25L15 -14 12 -6 15 -1 19 -1 15 -7 20 -17 17 -30Z"/>
+    <path fill="#513427" d="M-20 -34Q-32 -38 -34 -25T-43 -16Q-33 -10 -29 -23T-19 -29Z"/>
+    <path fill="#985736" stroke="#513427" stroke-width="1.5" stroke-linejoin="round" d="M-24 -30Q-21 -39 -9 -35Q8 -31 17 -43L23 -52 25 -46 30 -50 30 -44 38 -34Q37 -29 33 -30L25 -34 20 -19 27 -9 30 -3 27 -3 21 -12 14 -18 8 -25Q0 -19 -10 -23L-16 -18 -23 -5 -22 -1 -26 -1 -26 -6 -21 -20Q-28 -24 -24 -30Z"/>
+    <path fill="#e8ae65" d="M-23 -29Q-20 -37 -12 -34L-10 -32Q-19 -33 -23 -26Z M9 -30L22 -46 28 -44 24 -40 17 -30 15 -24Z"/>
+    <path fill="#3b3328" d="M6 -35Q13 -47 22 -47L19 -41 10 -31Z M32 -32L36 -35 38 -33 36 -30Z M27 -4L30 -5 33 0H27Z M-27 0L-26 -4 -23 -4 -20 0Z"/>
+    <path d="M-15 -35L10 -36 8 -22 -3 -18 -16 -23Z" fill="#254e62" stroke="#f7ca6e" stroke-width="1.3"/>
+    <path d="M-3 -37L7 -34 5 -19 10 -17 1 -17 0 -31 -9 -32Z" fill="#402e22"/>
+    <path d="M-5 -55L-13 -43 -27 -38 -17 -36 -4 -40Z" fill="#285971"/>
+    <path d="M-6 -56L2 -55 6 -38 -10 -36 -11 -49Z" fill="#274962" stroke="#193548"/>
+    <path d="M-10 -50L-6 -55 0 -54 -3 -46 -6 -43Z" fill="#90a6a7"/>
+    <path d="M-9 -39L5 -42M-2 -53L6 -45 15 -47" stroke="#e6b65b" stroke-width="3" fill="none"/>
+    <path d="M15 -45Q30 -30 34 -36M27 -44L31 -34" fill="none" stroke="#463323"/>
+    <path d="M-5 -61L2 -61 2 -57 -1 -54 -5 -56Z" fill="#c78e59"/>
+    <path d="M-7 -57V-61L-4 -64H0L3 -61V-59H-2L-3 -55Z" fill="#354f59"/>
+    <path d="M-6 -60L-3 -63H0L2 -61Z" fill="#d6dfd2"/>
+    <path d="M15 -38V-93" stroke="#7a4821" stroke-width="2"/>
+    <path d="M15 -96L17 -92 15 -90 13 -92Z" fill="#b3791f"/>
+    <path d="M14 -90C4 -96 -6 -83 -21 -88L-12 -80 -20 -71C-4 -63 5 -81 14 -75Z" fill="#205878" stroke="#be8834" stroke-width="1.2"/>
+    <path d="M2 -87L4 -83 8 -82 4 -80 2 -77 0 -80 -4 -81 0 -83Z" fill="#f7d37e"/>
+  </svg>
+        <div class="inspect-cells" role="group" aria-label="Mapa de consulta"></div>
+        <span class="inspect-cursor" hidden aria-hidden="true"><svg class="icon"><use href="#i-horse"/></svg></span>
+      </div>
+      <div class="inspect-pad" role="group" aria-label="Ajustar una casilla">
+        <button type="button" data-step="ArrowLeft" aria-label="Izquierda">←</button>
+        <button type="button" data-step="ArrowUp" aria-label="Arriba">↑</button>
+        <button type="button" data-step="ArrowDown" aria-label="Abajo">↓</button>
+        <button type="button" data-step="ArrowRight" aria-label="Derecha">→</button>
+        <button type="button" class="inspect-close">Cerrar</button>
+      </div>
+    </div>
+    <div class="inspect-result" role="status" aria-live="polite" aria-atomic="true">
+      <span class="inspect-mode"></span>
+      <div class="inspect-heading">
+        <span class="inspect-badge"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>
+        <strong></strong>
+      </div>
+      <div class="inspect-target"></div>
+      <div class="inspect-detail"></div>
+      <div class="inspect-outcome"></div>
+    </div>
+  </div>
+  <div class="inspect-help">Pasá el puntero para consultar. Tocá o hacé clic para fijar. Las flechas ajustan la casilla. Esta lámina no ejecuta órdenes.</div>
+</section>
+
+
+<h2 id="consulta--como-se-da-una-orden">Cómo se da una orden</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Consultar y comparar</th>
+<th>Fijar el destino</th>
+<th>Confirmar en la partida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse</td>
+<td>Pasar el puntero cambia el símbolo y muestra la ficha</td>
+<td>Clic en la casilla o el objeto</td>
+<td>Clic en la acción de la ficha</td>
+</tr>
+<tr>
+<td>Pantalla táctil</td>
+<td>Tocar el destino o ajustar con las flechas</td>
+<td>El primer toque ya fija la ficha</td>
+<td>Tocar la acción en el panel inferior</td>
+</tr>
+<tr>
+<td>Teclado</td>
+<td>Mover el foco con las flechas</td>
+<td>Intro o espacio en el mapa</td>
+<td>Tab hasta la acción y luego Intro</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El mapa siempre consulta.</strong> Repetir el toque, hacer doble clic o mantener pulsado nunca confirma. No hace falta mantener el dedo apoyado. En el juego, arrastrar desplaza la cámara y conserva el destino fijado. Soltar tras arrastrar o interrumpir el gesto descarta el toque. La lámina del atlas es fija y permite desplazar la página.</p>
+<p>Al fijar un destino, la ficha permanece abierta aunque el puntero salga del mapa. El símbolo junto al puntero sigue indicando otras posibilidades. Para consultar el detalle de otra casilla basta con fijarla o cerrar la selección anterior. Elegir otra casilla reemplaza la selección. Las flechas del panel permiten corregir el destino de a una casilla. <strong>Cerrar</strong>, Escape o cambiar de unidad descarta la selección. En el teléfono la ficha se ubica debajo del mapa y mantiene visible la casilla a escala fija. Los controles del panel miden al menos 44 × 44 px.</p>
+<p>En la partida, sólo el botón que nombra la acción y el destino emite la orden. <strong>Visitar el molino</strong> incluye el viaje al acceso. <strong>Capturar el molino</strong> requiere una confirmación propia. Lo mismo vale para <strong>Amarrar en el muelle</strong> y luego <strong>Desembarcar</strong>. El botón se habilita al terminar el gesto de selección, fuera del mapa. Si cambia la información visible que afecta al recorrido, el precio o el acceso, se actualiza la ficha y se pide una nueva confirmación antes de partir.</p>
+<h2 id="consulta--senales-de-interaccion">Señales de interacción</h2>
+<p>La forma del objeto permite reconocerlo a distancia. El símbolo y el verbo indican qué puede hacer la unidad elegida. En escritorio el símbolo acompaña al puntero. En el mapa de juego se apunta al objeto visible completo. Sus piezas remiten a la misma acción. Las flechas permiten consultar la casilla de suelo que queda detrás. En táctil y con teclado aparece en la ficha y se distingue la casilla consultada. El texto y la forma conservan el significado sin color. En la lámina, el contorno claro indica consulta y el marco redondeado indica selección fija. Un anillo abierto señala dónde termina el viaje si difiere del objeto apuntado.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Acción prevista</th>
+<th>Qué falta comprobar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caballo</td>
+<td>Ir a una casilla</td>
+<td>Coste del viaje y saldo al llegar</td>
+</tr>
+<tr>
+<td>Caballo junto a una puerta</td>
+<td>Visitar un lugar</td>
+<td>Entrada conocida, coste hasta ella y coste de la visita</td>
+</tr>
+<tr>
+<td>Mano</td>
+<td>Recoger una carga visible</td>
+<td>Viaje hasta la carga. Se recoge al entrar</td>
+</tr>
+<tr>
+<td>Velero</td>
+<td>Navegar</td>
+<td>Agua abierta y conexión conocida</td>
+</tr>
+<tr>
+<td>Ancla</td>
+<td>Amarrar</td>
+<td>Plaza libre y llegada por agua. La ficha informa además si se puede bajar</td>
+</tr>
+<tr>
+<td>Pasarela</td>
+<td>Desembarcar</td>
+<td>Barco propio amarrado con pasajero y plataforma libre</td>
+</tr>
+<tr>
+<td>Pala</td>
+<td>Excavar aquí</td>
+<td>Héroe detenido, terreno apto, pala y 4 PM. El resultado permanece oculto</td>
+</tr>
+<tr>
+<td>Cruz</td>
+<td>Acción imposible a la vista</td>
+<td>Motivo público, por ejemplo hielo o playa sin muelle</td>
+</tr>
+<tr>
+<td>Interrogación</td>
+<td>Dato incierto</td>
+<td>Distinguir una estimación fechada de una casilla sin explorar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="consulta--que-puede-anticipar-el-jugador">Qué puede anticipar el jugador</h2>
+<p>La ficha parte del actor seleccionado, el objetivo señalado y la <a href="#vision">vista del jugador</a>. Se puede consultar incluso con 0 PM. Una acción gratuita que cambia la partida también requiere confirmación. La consulta mantiene el día, el saldo y la posición. El descubrimiento de terreno, la recogida, el amarre y los eventos dependen de hechos de la partida. La consulta por sí sola nunca los activa.</p>
+<ul>
+<li><strong>Visible.</strong> Mostrar acción, acceso elegido, coste hasta el acceso, coste de la acción y saldo previsto. Si no alcanza, indicar cuánto falta. La acción sigue siendo reconocible. Acortar el viaje requiere elegir la última marca alcanzable y confirmar un destino nuevo.</li>
+<li><strong>Recordado.</strong> Mostrar el último dato y su día. El recorrido es estimado si depende de memoria, incluso en una casilla lateral necesaria para una diagonal. Una novedad oculta nunca cambia el símbolo, el texto accesible, el precio ni el estado de la orden.</li>
+<li><strong>Sin explorar.</strong> Mostrar sólo coordenadas y «Sin explorar». Sin silueta, nombre, acción ni precio. No se dan órdenes hacia lo desconocido. Consultar otra casilla conocida de la frontera permite planear el reconocimiento.</li>
+<li><strong>Sin ruta conocida.</strong> Conservar el tipo de interacción conocido y explicar la falta de conexión. Una puerta sin descubrir o una ruta incompleta nunca se presentan como prueba de que el sitio sea inaccesible.</li>
+</ul>
+<p>La <a href="#rutas">ruta</a> se comprueba de nuevo antes y durante el viaje. Se pagan sólo los pasos completados y las acciones ejecutadas. Los cambios de ocupación o de coste percibidos durante la marcha pueden detenerla.</p>
+<h2 id="consulta--datos-de-la-lamina">Datos de la lámina</h2>
+<p>Los dos recortes independientes miden 7 × 5 casillas de 32 px. En esta cuadrícula técnica se apunta a las casillas, aunque el pendón o las aspas se extiendan sobre otras. Las posiciones se leen por columna y fila. Los símbolos de la ficha ejemplifican el cursor del juego. Las flechas ajustan la selección fija. Las del teclado también permiten recorrer casillas antes de fijar. Las órdenes se muestran como texto para poder revisarlas.</p>
+<p><strong>Héroe.</strong> Día 3, posición (1, 3), radio 2 y 3 PM restantes. La entrada del molino está en (3, 3). Dos pasos rectos de camino cuestan 2 PM. Visitar cuesta 0 PM y quedaría 1 PM. La columna 6 sigue desconocida. Las casillas fuera de visión en las otras columnas se recuerdan del día 2. El camino a (5, 3) costaría 4 PM y faltaría 1. Se podría viajar hasta (4, 3) tras elegirlo por separado.</p>
+<p><strong>Barco.</strong> El <a href="#propiedades">recorte de costa</a> se muestra con visibilidad completa para estudiar los accesos. Desde (6, 3) hay tres pasos hasta (8, 4). Navegar a esa agua y amarrar en el muelle de (8, 5) tienen la misma llegada y efectos distintos. El desembarco se decide después. El coste en PM navales y las condiciones para embarcar siguen pendientes.</p></article>
 <article id="rutas" data-group="Mecánicas" hidden><div class="eyebrow">Mecánicas</div><h1 id="rutas--busqueda-de-rutas">Búsqueda de rutas</h1>
-<p>El héroe elige el recorrido de menor coste en PM según el mapa conocido. Una ruta más larga por camino puede costar menos que un atajo por pantano.</p>
+<p>La <a href="#consulta">consulta de destino</a> muestra el recorrido de menor coste en PM según el mapa conocido. Una ruta más larga por camino puede costar menos que un atajo por pantano.</p>
 <h2 id="rutas--cuatro-relaciones-independientes">Cuatro relaciones independientes</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1606,7 +1780,7 @@
 <p>Un lugar neutral carece de bandera de propiedad. Capturarlo añade la insignia del jugador. La carga recogida desaparece y el cofre queda abierto al cobrar. La actividad de un productor se identifica por separado del estado de su premio inicial.</p>
 <h2 id="arte--interfaz-de-exploracion">Interfaz de exploración</h2>
 <figure><button class="open-image" data-image="interfaz" aria-label="Ampliar Referencia del mapa, barra de recursos y panel del héroe. La composición muestra el terreno completo para estudiar la ilustración."><img alt="Referencia del mapa, barra de recursos y panel del héroe. La composición muestra el terreno completo para estudiar la ilustración." src="arte/interfaz.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Referencia del mapa, barra de recursos y panel del héroe. La composición muestra el terreno completo para estudiar la ilustración.</figcaption></figure>
-<p>Arriba se muestran cinco iconos con saldo y producción prevista. Al costado, retrato, facción, día, PM, minimapa, Ciudad y Terminar turno. La ficha de destino indica coste, PM restantes al llegar y acciones conocidas.</p>
+<p>Arriba se muestran cinco iconos con saldo y producción prevista. Al costado, retrato, facción, día, PM, minimapa, Ciudad y Terminar turno. La <a href="#consulta">consulta del mapa</a> ofrece el mismo símbolo y verbo con puntero, toque y teclado. La ficha separa el coste de llegar del de actuar, e indica el saldo previsto o los PM que faltan.</p>
 <p>Seleccionar revela herraduras llenas hasta agotar puntos y huecas a partir de ahí. Un anillo abierto marca el destino y una cruz indica bloqueo. Alcance dibuja pequeñas muescas en el contorno transitable. Viajar exige el coste completo. Para acortar, elegir la última marca llena. Al avanzar se borran las pisadas recorridas y al llegar se retiran las demás.</p>
 <p>Las marcas estimadas incluyen un signo de interrogación. La cobertura opaca de zonas desconocidas oculta incluso las siluetas de las piezas. La lista y el minimapa respetan la visión. El teclado permite elegir, confirmar y cancelar. En anchos inferiores a 760 píxeles se usa un panel plegable con controles de 44 píxeles.</p>
 <h2 id="arte--animacion-del-desplazamiento">Animación del desplazamiento</h2>
@@ -1774,9 +1948,13 @@
 <p><strong>Píxel CSS</strong>. Unidad de tamaño que usa la interfaz web. La pantalla puede emplear varios píxeles físicos para mostrarlo.</p>
 <p><strong>Área útil del mapa</strong>. Parte de la ventana disponible para ver terreno después de descontar la interfaz. Su tamaño determina cuántas casillas se ven.</p>
 <p><strong>Cota del héroe</strong>. Distancia vertical desde el apoyo entre los cascos hasta la coronilla o la punta del pendón. Excluye sombra y margen transparente. Ver <a href="#arte">referencias visuales</a>.</p>
-<p><strong>Tamaño de mapa</strong>. Extensión total del territorio en casillas. Los <a href="#generacion">formatos de escenario</a> son S, M y L. La ventana muestra una parte del territorio a escala fija.</p></article>
+<p><strong>Tamaño de mapa</strong>. Extensión total del territorio en casillas. Los <a href="#generacion">formatos de escenario</a> son S, M y L. La ventana muestra una parte del territorio a escala fija.</p>
+<h2 id="glosario--consulta-y-ordenes">Consulta y órdenes</h2>
+<p><strong>Consulta de destino</strong>. Lectura gratuita de las acciones conocidas para una unidad y un objetivo. La <a href="#consulta">ficha de consulta</a> muestra la acción, sus requisitos observables y el coste previsto sin modificar la partida.</p>
+<p><strong>Destino fijado</strong>. Objetivo que mantiene abierta la ficha al retirar el puntero o levantar el dedo. Se puede reemplazar o descartar sin consecuencias.</p>
+<p><strong>Orden confirmada</strong>. Instrucción que el jugador emite desde el control de una acción identificada. El juego comprueba su validez antes de ejecutarla. Una orden puede costar 0 PM.</p></article>
 <article id="inventario" data-group="Referencia" hidden><div class="eyebrow">Referencia</div><h1 id="inventario--inventario-visual">Inventario visual</h1>
-<p>Catálogo de 131 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.</p>
+<p>Catálogo de 132 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.</p>
 <h2 id="inventario--relaciones-de-la-ontologia">Relaciones de la ontología</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -2802,6 +2980,13 @@
 <td>interfaz</td>
 <td>memoria</td>
 <td>recorte por casilla</td>
+</tr>
+<tr>
+<td><code>interfaz.consulta</code></td>
+<td><a href="#consulta">Indicador de acción</a></td>
+<td>interfaz</td>
+<td>unidad, objetivo y observación</td>
+<td>caballo, caballo con puerta, mano, velero, ancla, pasarela, pala, cruz, interrogación</td>
 </tr>
 </tbody>
 </table></div>

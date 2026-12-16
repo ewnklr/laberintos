@@ -1,6 +1,6 @@
 # Búsqueda de rutas
 
-El héroe elige el recorrido de menor coste en PM según el mapa conocido. Una ruta más larga por camino puede costar menos que un atajo por pantano.
+La [consulta de destino](consulta.md) muestra el recorrido de menor coste en PM según el mapa conocido. Una ruta más larga por camino puede costar menos que un atajo por pantano.
 
 ## Cuatro relaciones independientes
 

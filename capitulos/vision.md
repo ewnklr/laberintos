@@ -32,7 +32,7 @@ En un tablero de 9 columnas, con un héroe en (2, 2), radio 2 y sin otra fuente 
 
 ## Límite de información
 
-La búsqueda, el minimapa, el texto accesible, la lista de lugares, los precios de ruta y los mensajes usan la misma vista del jugador. Un cambio fuera de visión no modifica la ruta ofrecida, el orden de la lista ni su revisión visible. Una ficha recordada muestra la fecha de su última observación. Al recuperar visión se sustituye esa información.
+La [consulta previa](consulta.md), el símbolo del puntero, el minimapa, la búsqueda, el texto accesible, la lista de lugares, los precios de ruta y los mensajes usan la misma vista del jugador. Un cambio fuera de visión no modifica la ruta ofrecida, el orden de la lista ni su revisión visible. Una ficha recordada muestra la fecha de su última observación. Al recuperar visión se sustituye esa información.
 
 La autoridad de la partida mantiene separados el estado real y la vista de cada jugador. El cliente recibe sólo su vista, los datos propios y los hechos públicos. Una imagen completa del mapa detrás de una capa oscura expondría terreno desconocido. La ilustración del atlas es una referencia de arte con todos los elementos visibles.
 

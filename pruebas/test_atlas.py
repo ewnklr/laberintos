@@ -126,6 +126,21 @@ class AtlasTests(TestCase):
         self.assertEqual(tiles[10, 3], "#ice")
         return tiles
 
+    def test_inspection_chart(self):
+        article = self.document.split('<article id="consulta"')[1].split('</article>')[0]
+        self.assertIn('aria-label="Mapa de consulta"', article)
+        self.assertIn('role="status" aria-live="polite"', article)
+        self.assertNotIn('<!-- consulta -->', article)
+        self.assertIn('viewBox="-64 -112 128 128"', article)
+        for name in ("campo", "lectura"):
+            chart = ElementTree.parse(ROOT / f"web/{name}.svg").getroot()
+            self.assertEqual(chart.get("viewBox"), "0 0 252 188")
+        for name in ("ship", "horse", "visit", "unknown", "berth", "block", "eye"):
+            self.assertIn(f"i-{name}", self.refs.ids)
+        for name in ("vision", "rutas", "arte", "turnos", "glosario", "inventario"):
+            section = self.document.split(f'<article id="{name}"')[1].split('</article>')[0]
+            self.assertIn('href="#consulta"', section)
+
     def test_coast_contacts(self):
         tiles = self.coast_tiles()
 

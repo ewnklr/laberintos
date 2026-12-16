@@ -221,3 +221,11 @@ Ver la [ficha de propiedades del terreno](capitulos/propiedades.md).
 **Cota del héroe**. Distancia vertical desde el apoyo entre los cascos hasta la coronilla o la punta del pendón. Excluye sombra y margen transparente. Ver [referencias visuales](capitulos/arte.md).
 
 **Tamaño de mapa**. Extensión total del territorio en casillas. Los [formatos de escenario](capitulos/generacion.md) son S, M y L. La ventana muestra una parte del territorio a escala fija.
+
+## Consulta y órdenes
+
+**Consulta de destino**. Lectura gratuita de las acciones conocidas para una unidad y un objetivo. La [ficha de consulta](capitulos/consulta.md) muestra la acción, sus requisitos observables y el coste previsto sin modificar la partida.
+
+**Destino fijado**. Objetivo que mantiene abierta la ficha al retirar el puntero o levantar el dedo. Se puede reemplazar o descartar sin consecuencias.
+
+**Orden confirmada**. Instrucción que el jugador emite desde el control de una acción identificada. El juego comprueba su validez antes de ejecutarla. Una orden puede costar 0 PM.

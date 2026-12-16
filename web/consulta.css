@@ -1,0 +1,102 @@
+.inspect {
+  background:#f2f3e9;
+  border:1px solid #d3d9c9;
+  border-radius:10px;
+  overflow:hidden;
+  margin:22px 0 32px;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--green);
+  container-type:inline-size;
+}
+.inspect-bar,.inspect-bar [role=group],.inspect-pad,.inspect-heading,.inspect-body {
+  display:flex;align-items:center;
+}
+.inspect-bar {
+  justify-content:space-between;
+  padding:8px 20px;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  background:var(--green);
+  color:#fff9e9;
+}
+.inspect-bar [role=group]{gap:4px}
+.inspect-bar button{min-height:44px;padding:0 15px;border-radius:6px;gap:7px;font-weight:600}
+.inspect-bar button:hover:not(:disabled){color:#f8d593}
+.inspect-bar button[aria-pressed=true],.inspect-bar button[aria-pressed=true]:hover{background:#fff8df;color:#1b443a}
+.inspect-balance{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.inspect-body{align-items:stretch;padding:20px;gap:22px}
+.inspect-chart{width:252px;flex:none;align-self:center}
+.inspect-paper{width:252px;height:188px;position:relative;isolation:isolate}
+.inspect-paper img{display:block;user-select:none;pointer-events:none}
+.inspect-rider{position:absolute;top:24px;left:8px;pointer-events:none}
+.inspect-cells {
+  position:absolute;left:24px;top:24px;
+  display:grid;grid-template-columns:repeat(7,32px);grid-auto-rows:32px;
+  user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.inspect-cells button{width:32px;height:32px;position:relative;display:block;cursor:crosshair}
+.inspect-cells button.pointed,.inspect-cells button:focus-visible {
+  outline:2px solid #fff9d2;
+  outline-offset:-3px;
+  box-shadow:inset 0 0 0 4px #173c33;
+}
+.inspect-cells button[aria-pressed=true] {
+  outline:3px solid #ffd777;
+  outline-offset:-4px;
+  box-shadow:inset 0 0 0 5px #1f3829;
+  border-radius:6px;
+}
+.inspect-cells button.landing:before {
+  content:"";position:absolute;inset:6px;
+  border:3px solid #fff2b0;border-top-color:transparent;
+  border-radius:50%;filter:drop-shadow(0 1px 1px #152f25) drop-shadow(0 -1px 1px #152f25)
+}
+.inspect-cursor,.inspect-badge {
+  display:grid;place-items:center;border-radius:50%;background:var(--green);
+  color:#ffefbd;flex:none;
+}
+.inspect-cursor {
+  position:absolute;translate:24px 24px;pointer-events:none;z-index:1;
+  width:26px;height:26px;border:1px solid #fbf1cf;
+  box-shadow:0 2px 5px #1a271986;
+}
+.inspect-cursor .icon{width:18px;height:18px}
+.inspect-cursor.remembered:after {
+  content:"?";position:absolute;right:-5px;top:-5px;background:#ffedb0;
+  border-radius:50%;color:#162b24;font:bold 12px/15px sans-serif;text-align:center;width:15px;
+}
+.inspect-pad{gap:3px;justify-content:center;margin-top:10px}
+.inspect-pad button {
+  display:grid;place-items:center;min-width:44px;height:44px;
+  border-radius:6px;border:1px solid #c8d1c0;background:#fffef7;font-size:20px;
+}
+.inspect-pad .inspect-close{font-size:14px;width:64px}
+.inspect-pad button[aria-disabled=true]{color:#758578;background:transparent;cursor:default}
+.inspect-result {
+  border-left:1px solid #cdd5c5;
+  flex:1;min-width:0;align-self:stretch;
+  padding:6px 0 0 24px;min-height:235px;
+}
+.inspect-mode {
+  font-size:12px;font-weight:650;letter-spacing:.5px;
+  color:#6f5529;text-transform:uppercase;
+}
+.inspect-badge{width:36px;height:36px}
+.inspect-badge .icon{width:23px;height:23px}
+.inspect-heading{gap:10px;margin:12px 0 5px}
+.inspect-heading strong{font:normal 25px/1.1 Georgia,serif}
+.inspect-target{font-size:14px;color:#506453;margin-bottom:12px}
+.inspect-detail{color:var(--ink)}
+.inspect-outcome{font-size:15px;font-weight:620;margin-top:9px}
+.inspect-help{border-top:1px solid #d7ddcf;color:#48594e;font-size:14px;padding:11px 20px}
+@container (max-width:585px) {
+  .inspect-bar{justify-content:center;padding:8px 5px}
+  .inspect-balance{width:100%;text-align:center}
+  .inspect-body{flex-direction:column;padding:10px 6px 0;gap:12px}
+  .inspect-result{border-left:none;border-top:1px solid #cdd5c5;min-height:215px;padding:12px 10px}
+  .inspect-heading strong{font-size:23px}
+  .inspect-mode{letter-spacing:0;font-size:11px;text-transform:none}
+  .inspect-heading{margin-top:7px}
+  .inspect-target{margin-bottom:7px}
+  .inspect-help{padding:10px 16px}
+}
