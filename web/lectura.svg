@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="188" viewBox="0 0 252 188">
+  <title>El muelle y el camino</title>
+  <desc>El barco está en (6, 3). El agua llega hasta la playa y el muelle de (8, 5). El camino sale al sur. A los costados del muelle hay arena. Las rocas y el hielo están fuera de su reserva.</desc>
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#1a5360"/><stop offset="1" stop-color="#287582"/>
+    </linearGradient>
+    <pattern id="grass" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#829253"/>
+      <path fill="#babb6e" d="M4 6l5 4 -1 -7 4 9 -5 -1zM21 27l-3 -8 5 5 3 -7 1 8z"/>
+      <path stroke="#566335" stroke-width="1.5" d="M14 17l-4 -3m-4 10l4 -2m15 -12l4 2"/>
+    </pattern>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M.5 32V.5H32" stroke="#fff" opacity=".25" fill="none"/>
+    </pattern>
+    <g id="water">
+      <rect width="32" height="32" fill="url(#sea)"/>
+      <path d="M4 11q6 -5 12 0t12 0M3 22q6 -5 12 0t12 0" fill="none" stroke-linecap="round" stroke="#9bcad0" stroke-width="2"/>
+      <path d="M7 15h6m5 12h7" stroke="#174956" stroke-width="1.6"/>
+    </g>
+    <g id="ice">
+      <rect width="32" height="32" fill="#364e5b"/>
+      <path fill="#b0c7d2" d="M1 4L13 0l4 10 -8 8 -8 -3zM15 1l14 2 3 9 -6 8 -7 -9zM1 17l7 3 4 11H2zM11 19l7 -6 9 9 -2 9H14zM27 32l4 -13 1 11z"/>
+      <path fill="#edf7f4" d="M1 4l11 -3 3 8 -10 4zM16 2l12 2 1 8 -6 2zM12 19l6 -5 7 9 -9 3zM3 19l4 3 2 6 -6 1z"/>
+    </g>
+    <g id="cliff">
+      <rect width="32" height="32" fill="#303538"/>
+      <path fill="#60574a" d="M0 14l5 -7 6 1 6 -8 8 10 4 -3 3 4v21H0z"/>
+      <path fill="#89816e" d="M1 15l4 -7 5 1 -1 15 -6 4zM12 11l5 -9 6 9 -2 15 -8 4zM26 12l3 -4 3 5 -4 13z"/>
+      <path fill="#d0c6ac" d="M0 14l4 -8 7 3 -5 6zM11 10l6 -10 7 9 -5 5zM24 11l5 -6 3 6 -4 3z"/>
+      <path fill="#3d3d38" d="M6 15l4 -3 -2 15 -4 2zM18 15l6 -4 -2 15 -4 3zM30 15l2 -2v15l-5 1z"/>
+    </g>
+    <g id="beach">
+      <rect width="32" height="32" fill="url(#grass)"/>
+      <path fill="#bb9763" d="M0 0h32v21Q18 32 0 24z"/>
+      <path fill="#e4c58b" d="M0 0h32v15Q17 25 0 16z"/>
+      <path fill="none" stroke="#f7edca" stroke-width="2" d="M0 3q7 -3 16 0t16 0"/>
+      <path d="M1 6l5 1 2 3 6 -1 5 2 4 -3 7 1" stroke="#735535" stroke-width="2.6" fill="none" stroke-dasharray="3 1"/>
+      <path stroke="#99754c" d="M5 13h2m6 -4h4m4 5h2"/>
+    </g>
+    <g id="berth">
+      <rect width="32" height="32" fill="url(#grass)"/>
+      <path fill="#382b20" d="M2 2h28v28H2z"/>
+      <path fill="#ffdc90" d="M3 3h26v4H3zm0 5h26v4H3zm0 5h26v4H3zm0 5h26v4H3zm0 5h26v5H3z"/>
+      <path stroke="#604626" stroke-width="2" d="M6 2v27M26 2v27"/>
+      <g fill="#f5daa0" stroke="#3d2918" stroke-width="1.6">
+        <circle cx="5" cy="4" r="3.3"/><circle cx="27" cy="4" r="3.3"/>
+        <circle cx="5" cy="27" r="3.3"/><circle cx="27" cy="27" r="3.3"/>
+      </g>
+      <path d="M6 29h20v3H6z" fill="#d0ad72"/>
+      <g transform="translate(3 2) scale(.81)" stroke="#302117" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="16" cy="7" r="2.5"/>
+        <path d="M16 10V26M11 13H21M8 19Q9 24 16 26Q23 24 24 19M7 21L8 17 11 20M21 20L24 17 25 21"/>
+      </g>
+    </g>
+    <g id="ship">
+      <use href="#water"/>
+      <path d="M2 21l28 -2 -7 10H9z" fill="#b06c31" stroke="#332718" stroke-width="2"/>
+      <path d="M15 3v18" stroke="#372825" stroke-width="2.6"/>
+      <path d="M14 2L3 18l11 -1zM17 4l10 13h-10z" fill="#fff3cd" stroke="#fff8de" stroke-linejoin="round" stroke-width="1.2"/>
+      <path d="M7 23l17 -1" stroke="#fecb7d" stroke-width="1.8"/>
+    </g>
+    <g id="road">
+      <rect width="32" height="32" fill="url(#grass)"/>
+      <path fill="#d0ad72" d="M6 0h20l-2 9 3 9 -2 14H6l2 -9 -3 -9z"/>
+      <path stroke="#997345" fill="none" stroke-width="2" d="M10 0l1 10 -1 7m0 4l1 11M21 0l-1 8m0 4l2 8 -2 12"/>
+    </g>
+    <g id="field"><rect width="32" height="32" fill="url(#grass)"/></g>
+  </defs>
+  <g text-anchor="middle" font-size="13" font-family="Arial, sans-serif" fill="#355348">
+    <text x="40" y="16">5</text><text x="72" y="16">6</text><text x="104" y="16">7</text><text x="136" y="16">8</text><text x="168" y="16">9</text><text x="200" y="16">10</text><text x="232" y="16">11</text>
+    <text x="10" y="45">2</text><text x="10" y="77">3</text><text x="10" y="109">4</text><text x="10" y="141">5</text><text x="10" y="173">6</text>
+  </g>
+  <g transform="translate(24 24)">
+    <use href="#water" x="0" y="0"/><use href="#water" x="32" y="0"/><use href="#water" x="64" y="0"/><use href="#water" x="96" y="0"/><use href="#water" x="128" y="0"/><use href="#ice" x="160" y="0"/><use href="#water" x="192" y="0"/>
+    <use href="#water" x="0" y="32"/><use href="#ship" x="32" y="32"/><use href="#water" x="64" y="32"/><use href="#water" x="96" y="32"/><use href="#water" x="128" y="32"/><use href="#ice" x="160" y="32"/><use href="#ice" x="192" y="32"/>
+    <use href="#water" x="0" y="64"/><use href="#water" x="32" y="64"/><use href="#water" x="64" y="64"/><use href="#water" x="96" y="64"/><use href="#water" x="128" y="64"/><use href="#water" x="160" y="64"/><use href="#ice" x="192" y="64"/>
+    <use href="#beach" x="0" y="96"/><use href="#cliff" x="32" y="96"/><use href="#beach" x="64" y="96"/><use href="#berth" x="96" y="96"/><use href="#beach" x="128" y="96"/><use href="#beach" x="160" y="96"/><use href="#cliff" x="192" y="96"/>
+    <use href="#field" x="0" y="128"/><use href="#field" x="32" y="128"/><use href="#field" x="64" y="128"/><use href="#road" x="96" y="128"/><use href="#field" x="128" y="128"/><use href="#field" x="160" y="128"/><use href="#field" x="192" y="128"/>
+    <rect width="224" height="160" fill="url(#grid)" stroke="#40554c"/>
+  </g>
+</svg>

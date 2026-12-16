@@ -18,10 +18,10 @@ Catálogo de 131 tipos destinados a la producción de piezas independientes. Las
 | Posta enlazada (extensión futura) | produce | 1 de ámbar por cierre productivo | Varios recorridos al mismo lugar cuentan una vez |
 | Copa o arco | oculta | 0 o más apoyos | Ocultar no modifica ocupación |
 | Héroe | equipa | 0 o 1 par de botas | Una ranura de pies. La pala es una herramienta del inventario |
-| Margen | une | 1 casilla terrestre y 1 de agua | Sólo por lado cardinal. Un registro por contacto |
-| Margen | admite | 0 o 1 punto de atraque | Sólo si es amarrable. Ningún punto se comparte con otro lado |
-| Punto de atraque | conecta con | 0 o 1 salida a tierra | La salida pertenece a la casilla del margen |
-| Punto de atraque | reserva o aloja | 0 o 1 barco | La reserva se mantiene hasta amarrar o retirarse |
+| Margen | mezcla | 1 casilla terrestre y 1 de agua | Costura visual que conserva el uso de las dos casillas |
+| Casilla terrestre costera | admite | 0 o 1 muelle | Requiere una [reserva despejada de 3 × 3](generacion.md) y conexión por agua y tierra |
+| Muelle | recibe | 0 o 1 pasajero en tierra a la vez | La casilla de la plataforma es también la salida |
+| Muelle | da amarre a | 0 o 1 barco | El barco sigue en su casilla de agua hasta zarpar |
 
 ## Tipos visuales de base
 
@@ -121,7 +121,7 @@ Las alternativas sin peso indicado tienen peso 1 entre variantes de la misma hue
 | `relieve.ladera` | Ladera | suelo | según pendiente | herbosa, pedregosa |
 | `relieve.pie` | Pie de monte | borde | mezcla | cantos, arbustos bajos |
 | `relieve.talud` | Talud | borde | según desnivel | grava, piedra |
-| `relieve.cantil` | Acantilado | borde | bloquea cruce | roca, arenisca, hielo |
+| `relieve.cantil` | Acantilado | volumen | bloquea su casilla | roca, arenisca, hielo |
 | `relieve.paso` | Paso de montaña | vía | corredor | roca, tierra, nieve |
 | `relieve.desfiladero` | Desfiladero | conjunto | entre paredes | estrecho, ancho |
 | `relieve.colina` | Colina | suelo | conserva coste | hierba, roca baja |
@@ -194,12 +194,12 @@ La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tabl
 
 | Tipo | Nombre | Capa | Condición de montaje | Variantes de referencia |
 |---|---|---|---|---|
-| `costa.muelle` | Muelle | infraestructura | Alineado con un punto declarado y su salida | tablones, piedra |
-| `costa.poste` | Poste de amarre | apoyo | En el punto, fuera del centro navegable | madera clara, oscura |
-| `actor.barco` | Embarcación | actor | Apoyo en el centro del agua o en el punto | casco claro, casco oscuro |
-| `interfaz.amarre` | Indicador de acceso | interfaz | Representa el estado observado del lado y la acción | ancla, cabo, huellas |
+| `costa.muelle` | Muelle | infraestructura | Plataforma terrestre, dos pares de postes y ancla visibles | madera clara, madera oscura |
+| `costa.poste` | Poste de amarre | apoyo | Parte del muelle sin acción propia | madera clara, oscura |
+| `actor.barco` | Embarcación | actor | Apoyo en el centro del agua incluso al amarrar | casco claro, casco oscuro |
+| `interfaz.amarre` | Indicador de acceso | interfaz | Conserva la silueta del muelle e indica disponibilidad | ancla, cabo |
 
-La receta de la [lámina de amarre](propiedades.md) combina muelle → `costa.muelle`, poste → `costa.poste` y barco → `actor.barco`. El margen este de la ilustración usa pared → `relieve.cantil`. Una ribera natural amarrable puede usar sólo un poste. La colisión y la profundidad se fijan antes de elegir la variante visual.
+La receta de la [lámina de amarre](propiedades.md) combina muelle → `costa.muelle`, poste → `costa.poste` y barco → `actor.barco`. La pared → `relieve.cantil` se sitúa fuera de la reserva. En una ribera sin muelle se excluyen postes de amarre y anclas decorativas. El indicador → `interfaz.amarre` debe leerse a tamaño de juego sin activar la selección.
 
 ## Plantilla del héroe de exploración
 

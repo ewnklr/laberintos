@@ -17,7 +17,7 @@ Coordenadas desde (0, 0) en la esquina superior izquierda. La columna crece haci
 
 Cada nodo es una casilla conocida y transitable. Se admiten hasta ocho vecinos. Una diagonal requiere que las dos casillas laterales sean conocidas y transitables. No se puede recortar una esquina entre dos obstáculos ni atravesar el costado de un puente. Entrar o salir de un puente exige respetar su eje cardinal.
 
-Cuando un borde es infranqueable, se elimina ese paso en ambos sentidos. Una diagonal requiere los dos recorridos ortogonales de dos pasos libres de paredes y conexiones prohibidas.
+Una pared ocupa una casilla bloqueada. Para una diagonal deben ser legales ambos recorridos ortogonales de dos pasos. La continuidad visible del camino y el eje del puente determinan las conexiones físicas. La casilla de llegada conserva su función desde cualquier entrada válida.
 
 Cada arista dirigida cuesta lo que indica la tabla de movimiento para su destino y dirección. Entrar en campo desde un camino cuesta 2 y volver por el mismo paso cuesta 1. El coste de la ruta es la suma de sus pasos.
 
@@ -57,14 +57,8 @@ Un carro sólo recorre caminos conocidos y conectados por lados cardinales recí
 
 ## Conexiones de la costa
 
-Para analizar un escenario naval se distinguen tres posiciones en el grafo. El centro del agua permite navegar, el punto de atraque pertenece a un único margen y el destino terrestre recibe al pasajero. Las conexiones se consultan según las [propiedades del terreno](propiedades.md).
+El barco navega entre aguas abiertas libres por pasos horizontales o verticales. Si se elige agua, la ruta termina en esa casilla. Si se elige un [muelle](propiedades.md), la ruta termina en la única casilla de agua frente a la plataforma. La [reserva del muelle](generacion.md) garantiza que esa posición sea inequívoca. El barco nunca atraviesa tierra.
 
-| Desde | Hasta | Condición del enlace |
-|---|---|---|
-| Centro de agua | Centro de agua vecino por lado | Canal abierto, conexión habilitada, profundidad compatible y destino libre |
-| Centro de agua | Punto del margen compartido | Se permite arrimar y reservar ese punto |
-| Punto de atraque | Mismo punto | El barco arrimado confirma el amarre y cambia de estado |
-| Punto de atraque | Centro de agua correspondiente | El barco puede retirarse y liberar el punto |
-| Barco amarrado | Casilla terrestre del margen | Sólo se traslada al pasajero si puede desembarcar |
+**Ejemplo.** Desde (6, 3) se llega en tres pasos por (7, 3), (8, 3) y (8, 4). El barco amarra en (8, 4). Si ya estaba allí, amarra sin desplazarse. El pasajero puede bajar a (8, 5) y tomar el camino en (8, 6). Al zarpar, el primer paso por agua libera la plaza.
 
-Un lado no amarrable elimina el enlace de aproximación. Se conserva la conexión entre centros navegables, incluso si el barco pasa entre dos costas inaccesibles. La esquina no proporciona un enlace. Desembarcar habilita el cálculo terrestre desde la casilla de llegada. El viaje inverso requeriría una orden de embarque propia. El análisis naval comprueba conectividad y permisos, sin asignar PM ni alterar las rutas de carros.
+La ruta usa la [vista del jugador](vision.md). Una ruta a un muelle recordado es estimada. Al observar un acceso ocupado se detiene la orden antes de entrar. El jugador puede elegir otro destino.

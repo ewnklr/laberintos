@@ -38,6 +38,23 @@ all("dialog").forEach(d => d.addEventListener("click", e => {
   }
 }));
 
+// Una URL numérica guardada antes de reordenar estas filas debe llegar al título.
+// Las filas actuales tienen su propia versión para que no hereden esos enlaces.
+const revisedSections = new Set([
+  "rutas--conexiones-de-la-costa",
+  "propiedades--propiedades-del-terreno",
+  "propiedades--que-se-declara-en-el-mapa",
+  "propiedades--permisos-por-accion",
+  "propiedades--de-la-navegacion-al-desembarco",
+  "propiedades--casos-de-acceso",
+  "arte--lectura-de-la-costa",
+  "glosario--relieve-agua-y-escenarios",
+  "glosario--propiedades-y-acceso-costero",
+  "inventario--relaciones-de-la-ontologia",
+  "inventario--piezas-de-acceso-costero",
+  "casos--validacion-del-litoral",
+]);
+const rowSuffix = /--(?:v\d+-)?\d+$/;
 const index = [];
 for (const page of pages.slice(1)) {
   const title = page.querySelector("h1").textContent;
@@ -46,14 +63,26 @@ for (const page of pages.slice(1)) {
     if (node.matches("h1,h2,h3")) {
       section = node.id;
       offset = 0;
-    } else node.id = section + "--" + (++offset);
+    } else node.id = section + (revisedSections.has(section) ? "--v2-" : "--") + (++offset);
     const text = (node.matches("tr") ? Array.from(node.cells, c => c.textContent).join(" / ") : node.textContent).trim().replace(/\s+/g, " ");
     index.push({title, heading: node.matches("h1"), id: node.id, text, search: normalize(text)});
   }
 }
 
+// Los enlaces anteriores a la regla por casilla llevan a la sección que sustituyó la ficha.
+const renamedSections = new Map([
+  ["propiedades--una-casilla-con-dos-costas", "propiedades--el-muelle-y-su-entorno"],
+  ["propiedades--ficha-de-un-margen", "propiedades--ficha-de-la-casilla-costera"],
+  ["vision--observacion-de-un-margen", "vision--descubrimiento-del-muelle"],
+  ["generacion--reserva-de-margenes", "generacion--reserva-de-muelles"],
+]);
+function resolveAnchor(id) {
+  const section = id.replace(rowSuffix, "");
+  return byId(id) || byId(renamedSections.get(section) || section);
+}
+
 function renderPage() {
-  const anchor = byId(location.hash.slice(1));
+  const anchor = resolveAnchor(location.hash.slice(1));
   current = anchor?.closest("article") || byId("inicio");
   const chapter = !!current.dataset.group;
   pages.forEach(p => p.hidden = p !== current);
@@ -172,7 +201,13 @@ function refreshNotes() {
     show.onclick = () => {
       $("#notebook").close();
       if(n.image) openImage(n.image);
-      else go(n.id);
+      else {
+        const target = resolveAnchor(n.id);
+        // Una fila reescrita puede conservar número y tratar otro caso.
+        const changed = target && rowSuffix.test(n.id) && !target.textContent.includes(n.quote);
+        const section = changed && resolveAnchor(n.id.replace(rowSuffix, ""));
+        go(section?.id || target?.id || n.id);
+      }
     };
     const remove = dom("button","Eliminar");
     remove.onclick = () => {
