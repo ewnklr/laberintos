@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="188" viewBox="0 0 252 188">
+  <title>Camino al molino</title>
+  <desc>El camino atraviesa la fila 3 y pasa por la puerta del molino en la columna 3. La franja oscura al este sigue sin explorar.</desc>
+  <defs>
+    <pattern id="meadow" patternUnits="userSpaceOnUse" width="32" height="32">
+      <rect width="32" height="32" fill="#899950"/>
+      <path fill="#7e9049" d="M0 1l9 2 6-3 11 1 6 12-16 8-16-4ZM5 25l10-3 15 5-11 5H3Z"/>
+      <path stroke="#c2bb6d" stroke-width="1.5" d="M3 8l2 2m2 0 1-4m12 9 3 3 1-6M8 26l1 2 3-4m13 2h3"/>
+      <path stroke="#556a35" stroke-width="1.4" d="M4 13h5m-1 6 3 3m2 0 1-4m6-11 2-2m2 13h2"/>
+    </pattern>
+    <pattern id="fence" width="6" height="8" patternUnits="userSpaceOnUse">
+      <path stroke="#513829" stroke-width="2.3" d="M1 0v8M0 5h6"/>
+      <path stroke="#d5aa68" d="M2 0v6M0 3h6"/>
+    </pattern>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M.5 32V.5H32" stroke="#fff7d8" stroke-opacity=".32" fill="none"/>
+    </pattern>
+    <pattern id="mist" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#263d3b"/>
+      <path d="M-4 5Q0 2 4 5t8 0t8 0M-4 12q4-3 8 0t8 0t8 0" fill="none" stroke="#38534d" stroke-width="2"/>
+    </pattern>
+    <g id="rock">
+      <path fill="#384238" d="M1 22L6 9l7-2 5-6 10 8 3 15-10 6-18-3z"/>
+      <path fill="#787364" d="M2 20l6-10 5-1L19 3l7 8-3 11-16 3z"/>
+      <path fill="#c0b796" d="M3 19l5-9 5-1 5-6 7 7-10 4-3 4z"/>
+      <path fill="#a29c7f" d="M6 22l6-4-2 6zm14-8 5-2-4 10-7 1z"/>
+    </g>
+    <g id="blade">
+      <path fill="#fbe6ac" stroke="#543f2a" stroke-width="1.4" d="M0 0v-27h6v22z"/>
+      <path d="M0-10h5M0-16h5M0-22h5" stroke="#886846"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 9V0m0 6-3-3m3 4 3-4" stroke="#584628" stroke-width="1.2"/>
+      <path d="M0 4V0m-2 4-1-1m5 1 1-1" stroke="#e4c878" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <g text-anchor="middle" font-size="13" font-family="Arial, sans-serif" fill="#355348">
+    <text x="40" y="16">0</text><text x="72" y="16">1</text><text x="104" y="16">2</text><text x="136" y="16">3</text><text x="168" y="16">4</text><text x="200" y="16">5</text><text x="232" y="16">6</text>
+    <text x="10" y="45">0</text><text x="10" y="77">1</text><text x="10" y="109">2</text><text x="10" y="141">3</text><text x="10" y="173">4</text>
+  </g>
+  <g transform="translate(24 24)">
+    <rect width="192" height="160" fill="url(#meadow)"/>
+    <path d="M0 101q24 6 61 1t52-1 79 2v19q-34-3-80 0t-63-1-49 2" fill="#af8950"/>
+    <path d="M0 103q24 5 61 1t52-1 79 2v15q-34-2-80 0t-63-1-49 2" fill="#dcbe80"/>
+    <path stroke="#987342" fill="none" stroke-width="1.6" stroke-dasharray="10 2 5 1" d="M0 107q50 3 83 0t109 2M0 117q60-2 100 0t92-1"/>
+    <use href="#rock" x="160" y="64"/><use href="#rock" x="64" y="128"/>
+    <path fill="#496f62" d="M32 137l7-8 22 3 3 10-5 14-22 4-5-9z"/>
+    <path stroke="#a7c7a0" stroke-width="1.6" d="M36 143h11m-3 5h13m-18 5h7m4-14h11"/>
+    <use href="#sprig" x="41" y="131"/><use href="#sprig" x="54" y="142"/>
+    <ellipse cx="113" cy="91" rx="23" ry="6" fill="#3c432a" opacity=".5"/>
+    <path d="M90 85h11v8H90zm36 0h12v8h-12z" fill="url(#fence)"/>
+    <path d="M98 94l5-39h18l5 39z" fill="#f7dc9d" stroke="#523d27" stroke-width="2"/>
+    <path d="M115 58l2 36h8l-5-36" fill="#b88e55"/>
+    <path d="M96 60l16-22 16 22Z" stroke="#573927" fill="#ac4d31" stroke-width="2"/>
+    <path d="M96 60l16-22-6 22Z" fill="#d98248"/>
+    <path d="M107 95V83a5 5 0 0 1 10 0v12z" fill="#442e20"/>
+    <path d="M100 75h23M98 91h7M93 57h38" stroke="#745036" stroke-width="2"/>
+    <g transform="translate(112 55) rotate(35)">
+      <use href="#blade"/><use href="#blade" transform="rotate(90)"/>
+      <use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/>
+      <circle r="4" fill="#cb8f3e" stroke="#4b3625" stroke-width="2"/>
+    </g>
+    <path fill="#243c40" opacity=".46" d="M0 0h192v160h-64V32H0z"/>
+    <rect x="192" width="32" height="160" fill="url(#mist)"/>
+    <rect width="224" height="160" fill="url(#grid)" stroke="#40554c"/>
+  </g>
+</svg>

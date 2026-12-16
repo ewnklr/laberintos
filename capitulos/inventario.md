@@ -1,6 +1,6 @@
 # Inventario visual
 
-Catálogo de 131 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
+Catálogo de 132 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
 
 ## Relaciones de la ontología
 
@@ -163,6 +163,7 @@ Las alternativas sin peso indicado tienen peso 1 entre variantes de la misma hue
 | `detalle.caja` | Caja | detalle | decoración | tablas |
 | `detalle.tonel` | Tonel | detalle | decoración | madera |
 | `interfaz.niebla` | Límite de visión | interfaz | memoria | recorte por casilla |
+| `interfaz.consulta` | [Indicador de acción](consulta.md) | interfaz | unidad, objetivo y observación | caballo, caballo con puerta, mano, velero, ancla, pasarela, pala, cruz, interrogación |
 
 ## Recetas de referencia
 

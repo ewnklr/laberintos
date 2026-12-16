@@ -1,0 +1,37 @@
+<section class="inspect" aria-label="Lámina de consulta gratuita">
+  <div class="inspect-bar">
+    <div role="group" aria-label="Ejemplos">
+      <button type="button" data-actor="hero" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-horse"/></svg>Héroe</button>
+      <button type="button" data-actor="ship" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-ship"/></svg>Barco</button>
+    </div>
+    <span class="inspect-balance">Día 3 / 3 PM disponibles</span>
+  </div>
+  <div class="inspect-body">
+    <div class="inspect-chart">
+      <div class="inspect-paper">
+        <img src="web/campo.svg" width="252" height="188" alt="">
+        <svg class="inspect-rider" width="128" height="128" viewBox="-64 -112 128 128" aria-hidden="true">{{RIDER}}</svg>
+        <div class="inspect-cells" role="group" aria-label="Mapa de consulta"></div>
+        <span class="inspect-cursor" hidden aria-hidden="true"><svg class="icon"><use href="#i-horse"/></svg></span>
+      </div>
+      <div class="inspect-pad" role="group" aria-label="Ajustar una casilla">
+        <button type="button" data-step="ArrowLeft" aria-label="Izquierda">←</button>
+        <button type="button" data-step="ArrowUp" aria-label="Arriba">↑</button>
+        <button type="button" data-step="ArrowDown" aria-label="Abajo">↓</button>
+        <button type="button" data-step="ArrowRight" aria-label="Derecha">→</button>
+        <button type="button" class="inspect-close">Cerrar</button>
+      </div>
+    </div>
+    <div class="inspect-result" role="status" aria-live="polite" aria-atomic="true">
+      <span class="inspect-mode"></span>
+      <div class="inspect-heading">
+        <span class="inspect-badge"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>
+        <strong></strong>
+      </div>
+      <div class="inspect-target"></div>
+      <div class="inspect-detail"></div>
+      <div class="inspect-outcome"></div>
+    </div>
+  </div>
+  <div class="inspect-help">Pasá el puntero para consultar. Tocá o hacé clic para fijar. Las flechas ajustan la casilla. Esta lámina no ejecuta órdenes.</div>
+</section>

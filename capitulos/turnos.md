@@ -29,7 +29,7 @@ El día 1 se abre sin producción previa. Al terminar el día 7 se cobra el día
 
 ## Qué consume tiempo
 
-Moverse y excavar gastan PM. Seleccionar una ruta, leer el mapa, asignar equipo, capturar un lugar desde su acceso o consultar la ciudad cuestan 0 PM. Al quedar sin movimiento todavía se pueden realizar acciones gratuitas.
+Moverse y excavar gastan PM. [Consultar el mapa](consulta.md), seleccionar una ruta, asignar equipo, capturar un lugar desde su acceso o consultar la ciudad cuestan 0 PM. Al quedar sin movimiento todavía se pueden realizar acciones gratuitas.
 
 **Terminar turno** es una orden explícita. Antes de confirmarla se ven los PM que se perderán y el ingreso por productor. La orden espera a que termine el desplazamiento activo. Cuando un escenario finaliza por una acción, la partida queda cerrada sin una liquidación posterior.
 

@@ -18,6 +18,10 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 - Abrir una lámina, pulsar **Marcar punto** y señalar el detalle con el cursor o el dedo. También se puede mover la marca con las flechas y confirmar con Enter.
 - Usar **Notas** para volver a una referencia, copiar los comentarios o descargarlos. Las notas se guardan en el navegador para la dirección utilizada. No se sincronizan con el repositorio ni con otros dispositivos.
 
+## Consultar sin gastar movimiento
+
+Abrir [Consulta del mapa](http://127.0.0.1:5091/#consulta). Probar el recorrido al molino y cambiar a Barco para comparar agua y muelle. La lámina sólo mantiene la selección de lectura. No ejecuta órdenes ni guarda una partida.
+
 ## Lectura del terreno
 
 En [Propiedades del terreno](http://127.0.0.1:5091/#propiedades) se puede comprobar la lectura del mapa a escala fija. Identificar el muelle y el agua de llegada antes de desplegar la respuesta. La opción **Ver sin color** permite comprobar si las siluetas bastan para orientarse. **Ver reserva de 3 × 3** muestra el espacio que se debe proteger al [colocar el muelle](capitulos/generacion.md).
@@ -32,7 +36,7 @@ Consultar la [lámina acotada del mapa](http://127.0.0.1:5091/#arte--la-escala-d
 |---|---|
 | Diseño | [Marco narrativo](capitulos/marco.md), [alcance](capitulos/alcance.md) y [glosario](glosario.md) |
 | Economía | [Calendario](capitulos/turnos.md), [recursos](capitulos/recursos.md) y [eventos](capitulos/eventos.md) |
-| Exploración | [Movimiento](capitulos/movimiento.md), [visibilidad](capitulos/vision.md) y [rutas](capitulos/rutas.md) |
+| Exploración | [Movimiento](capitulos/movimiento.md), [visibilidad](capitulos/vision.md), [consulta](capitulos/consulta.md) y [rutas](capitulos/rutas.md) |
 | Geografía | [Propiedades del terreno](capitulos/propiedades.md), [agua](capitulos/agua.md), [relieve](capitulos/relieve.md), [transiciones](capitulos/terreno.md) y [generación](capitulos/generacion.md) |
 | Arte | [Facciones](capitulos/facciones.md), [referencias](capitulos/arte.md) e [inventario](capitulos/inventario.md) |
 | Validación | [Casos de prueba](capitulos/casos.md) y [revisión del lector](pruebas/revision.md) |
@@ -46,6 +50,12 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python generar.py
 .venv/bin/python -m unittest discover -s pruebas
+```
+
+Para verificar también la lámina de consulta, ejecutar con Node.js 22 o posterior desde la raíz del atlas.
+
+```sh
+node --test pruebas/consulta.test.js
 ```
 
 Los cambios de contenido deben incluir el `index.html` resultante. Los nombres de capítulo y los títulos de sección forman los enlaces directos. Al reorganizarlos, comprobar las referencias existentes. Las pruebas verifican el documento y sus ejemplos. La evaluación del equilibrio requiere una partida futura.

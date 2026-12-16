@@ -16,6 +16,7 @@ CHAPTERS = {
         ("recursos", "Recursos", "coins", "bienes", "Productores, recogida e ingresos diarios."),
         ("movimiento", "Movimiento del héroe", "horse", "jinete", "Puntos diarios, tropas, equipo y terreno."),
         ("vision", "Niebla de guerra", "eye", "tundra", "Visibilidad, descubrimiento y memoria."),
+        ("consulta", "Consulta del mapa", "pin", "interfaz", "Anticipar una acción con el puntero, el teclado o un toque."),
         ("rutas", "Búsqueda de rutas", "route", "caminos", "Costes, accesos y rutas para carros."),
         ("eventos", "Eventos y excavación", "shovel", "lugares", "Condiciones, recompensas y acciones."),
     ],
@@ -76,6 +77,12 @@ def chapter(key, group):
     content = re.sub(r'href="(?:capitulos/)?([a-z]+)\.md"', r'href="#\1"', content)
     content = content.replace(' id="', f' id="{key}--')
     content = content.replace("<table>", '<div class="table-wrap" tabindex="0"><table>').replace("</table>", "</table></div>")
+    if key == "consulta":
+        sample = (ROOT / "web/consulta.html").read_text(encoding="utf8")
+        # Usar directamente el dibujo acotado, incluso al abrir index.html sin servidor.
+        scale = (ROOT / "web/escala.svg").read_text(encoding="utf8")
+        rider = re.search(r'<g id="rider"[^>]*>(.*?)</g>', scale, re.S)[1]
+        content = content.replace('<!-- consulta -->', sample.replace('{{RIDER}}', rider))
     return (f'<article id="{key}" data-group="{group}" hidden><div class="eyebrow">{group}</div>'
             f'{content}</article>')
 
