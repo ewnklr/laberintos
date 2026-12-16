@@ -2,6 +2,12 @@
 
 La semilla de geografía determina el tablero, los accesos y el coste de las rutas. La semilla de apariencia sólo elige piezas compatibles y detalles sin colisión. Repetir ambas semillas y las versiones debe reproducir las mismas instancias. El plano resuelto se conserva con la partida.
 
+## Tamaños de mapa
+
+El escenario admite tres tamaños de mapa, **S** (pequeño), **M** (mediano) y **L** (grande). El tamaño determina la extensión del territorio en casillas. Quedan por definir las filas y columnas de cada formato.
+
+Los tres conservan la [escala de exploración](arte.md). Cada casilla mide 32 × 32 px y el héroe conserva sus dimensiones. Para recorrer un mapa mayor se desplaza la cámara, sin zoom.
+
 ## Preparación del escenario
 
 Definir primero las regiones y las reservas de movimiento. Las zonas aptas para pantanos y eventos se declaran antes de trazar vías. La posición definitiva se elige entre las casillas compatibles. No colocar un depósito obligatorio bajo una huella ni una carga dispersa sobre un acceso. Los elementos narrativos deben conservar su identificador aunque cambie el dibujo.
@@ -12,7 +18,7 @@ La disposición de continentes, montañas y agua queda a cargo del futuro genera
 
 | Paso del asistente propuesto | Entrada | Resultado que se valida |
 |---|---|---|
-| 1. Escenario | Dimensiones, semilla y objetivos | Reservas de inicio, destino y condiciones de victoria |
+| 1. Escenario | Tamaño (S, M o L), semilla y objetivos | Reservas de inicio, destino y condiciones de victoria |
 | 2. Zonas | Biomas permitidos, proporciones y vecindades | Regiones conectadas y transiciones válidas |
 | 3. Geografía | Relieve, cuencas, temperatura y límites marinos | Cumbres, pasos, cauces y perfiles de costa |
 | 4. Objetos | Familias permitidas, cantidad, separación y dependencias | Productores, cargas, eventos y vegetación compatibles |
@@ -33,7 +39,7 @@ Cada zona declara el terreno base, la cota relativa, la humedad, la temperatura,
 
 Las bandas, coordenadas y distancias de esta receta son datos de prueba para un único escenario sin litoral. Las plantillas con agua definen sus propios límites y relaciones. Las dimensiones y el orden cardinal siguientes no se trasladan al resto de los mapas.
 
-La versión de trabajo usa 48 columnas y 32 filas. El objetivo es repetir la geografía con la misma receta y versiones fijadas. El plano resuelto forma parte de la partida. Las nuevas recetas de equilibrio deberán versionar sus umbrales y pruebas.
+La prueba usa 48 columnas y 32 filas. Este recorte queda sin asignar a un formato. El objetivo es repetir la geografía con la misma receta y versiones fijadas. El plano resuelto forma parte de la partida. Las nuevas recetas de equilibrio deberán versionar sus umbrales y pruebas.
 
 1. Numerar los intentos de 0 a 15. Ordenar candidatos por fila y columna. Los sorteos geográficos usan peso uno por candidato salvo indicación expresa y claves de celda con fila y columna de dos dígitos. En el ámbito mundo, anteponer al anclaje el número de intento seguido de una barra. La salida está en (24,20), con sus cuatro vecinos reservados para tránsito.
 2. Distribuir de oeste a este los núcleos de nieve, tundra, pradera y desierto en las bandas de columnas 2 a 7, 14 a 19, 26 a 31 y 38 a 43. Sortear una celda por banda en filas 8 a 23, usando núcleo seguido de barra y nombre del terreno. Asignar cada casilla al núcleo que minimiza la suma de los cuadrados de las diferencias de fila y columna. Para empates de proximidad preferir desierto, pradera, tundra y nieve, en ese orden. En la pasada simultánea de suavizado gana la frecuencia mayor entre los ocho vecinos sin contar la propia casilla. Ante empate conservar el terreno propio si es candidato, después aplicar el mismo orden. Omitir vecinos exteriores.
