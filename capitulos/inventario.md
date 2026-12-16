@@ -1,6 +1,6 @@
 # Inventario visual
 
-Catálogo de 127 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
+Catálogo de 131 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
 
 ## Relaciones de la ontología
 
@@ -18,6 +18,10 @@ Catálogo de 127 tipos destinados a la producción de piezas independientes. Las
 | Posta enlazada (extensión futura) | produce | 1 de ámbar por cierre productivo | Varios recorridos al mismo lugar cuentan una vez |
 | Copa o arco | oculta | 0 o más apoyos | Ocultar no modifica ocupación |
 | Héroe | equipa | 0 o 1 par de botas | Una ranura de pies. La pala es una herramienta del inventario |
+| Margen | une | 1 casilla terrestre y 1 de agua | Sólo por lado cardinal. Un registro por contacto |
+| Margen | admite | 0 o 1 punto de atraque | Sólo si es amarrable. Ningún punto se comparte con otro lado |
+| Punto de atraque | conecta con | 0 o 1 salida a tierra | La salida pertenece a la casilla del margen |
+| Punto de atraque | reserva o aloja | 0 o 1 barco | La reserva se mantiene hasta amarrar o retirarse |
 
 ## Tipos visuales de base
 
@@ -27,7 +31,7 @@ El peso se escribe entre paréntesis. Primero se filtran opciones compatibles co
 |---|---|---|---|---|
 | `actor.jinete` | Jinete y capa | actor | móvil | capa corta (1) |
 | `actor.montura` | Caballo | actor | móvil | castaño (3), alazán (1) |
-| `agua.laguna` | Laguna | suelo | bloquea | turquesa (3), agua oscura (2) |
+| `agua.laguna` | Laguna | medio | sin paso terrestre libre | turquesa (3), agua oscura (2) |
 | `agua.orilla` | Orilla | borde | mezcla | barro (3), cantos (2) |
 | `artefacto.brujula` | Brújula | interfaz | equipable | rosa de latón (1) |
 | `artefacto.herradura` | Herradura | interfaz | equipable | lazo azul (1) |
@@ -126,8 +130,8 @@ Las alternativas sin peso indicado tienen peso 1 entre variantes de la misma hue
 | `relieve.volcan` | Volcán | conjunto | futuro | cráter, ladera |
 | `peligro.lava` | Lava | superficie | futuro | flujo, costra |
 | `peligro.grieta_larga` | Grieta de dos casillas | volumen | bloquea | recta, partida |
-| `agua.mar` | Mar | medio | sin tránsito | profundo, somero |
-| `agua.lago` | Lago | medio | sin tránsito | claro, oscuro |
+| `agua.mar` | Mar | medio | sin paso terrestre libre | verde, azul |
+| `agua.lago` | Lago | medio | sin paso terrestre libre | claro, oscuro |
 | `agua.rio` | Río | medio | curso dirigido | recta, meandro |
 | `agua.afluente` | Afluente | medio | confluencia | estrecho, ancho |
 | `agua.hielo_parcial` | Placas de hielo | superficie | bloquean | placas, bordes |
@@ -185,3 +189,14 @@ La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tabl
 - El tablero de puente sustituye la superficie sobre agua en una hilera recta de hasta tres casillas. Permite entrar y salir sólo por sus dos extremos cardinales. Verificar ambos extremos antes de situarlo. Los puentes sobre el agua nunca admiten un salto diagonal. Los arcos de orilla y vallas dejan el vano libre. Los caminos sobre suelo firme permiten al jinete salir al campo.
 - Producir cada orientación con idéntica luz. Una máscara por dirección de empalme. Los canales de lecho, rodadura y banquina se recortan con el mismo perfil en los dos lados del empalme. En una intersección de tres suelos recortar las máscaras por prioridad antes de mezclar, sin sumar opacidades dos veces. El borde exterior prolonga la textura bajo el marco.
 - No voltear, deformar ni recolorear al cargar. La talla permitida pertenece a la receta y se conserva por instancia. Un recorte transparente deja al menos 6 % libre a cada borde. Las sombras se componen por separado. El panel, las marcas de alcance y las luces de visita quedan fuera del cálculo de tránsito. El umbral y su señal se pueden seleccionar por teclado aunque se oculte su volumen.
+
+## Piezas de acceso costero
+
+| Tipo | Nombre | Capa | Condición de montaje | Variantes de referencia |
+|---|---|---|---|---|
+| `costa.muelle` | Muelle | infraestructura | Alineado con un punto declarado y su salida | tablones, piedra |
+| `costa.poste` | Poste de amarre | apoyo | En el punto, fuera del centro navegable | madera clara, oscura |
+| `actor.barco` | Embarcación | actor | Apoyo en el centro del agua o en el punto | casco claro, casco oscuro |
+| `interfaz.amarre` | Indicador de acceso | interfaz | Representa el estado observado del lado y la acción | ancla, cabo, huellas |
+
+La receta de la [lámina de amarre](propiedades.md) combina muelle → `costa.muelle`, poste → `costa.poste` y barco → `actor.barco`. El margen este de la ilustración usa pared → `relieve.cantil`. Una ribera natural amarrable puede usar sólo un poste. La colisión y la profundidad se fijan antes de elegir la variante visual.

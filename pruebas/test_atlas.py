@@ -102,3 +102,41 @@ class AtlasTests(TestCase):
             for shift, factor in ((16, 0x85ebca6b), (13, 0xc2b2ae35)):
                 n = (n ^ (n >> shift)) * factor % (1 << 32)
             self.assertIn(f"{seed} se obtiene {n ^ (n >> 16)}", example)
+
+    def test_coast_contacts(self):
+        source = (ROOT / "capitulos/propiedades.md").read_text(encoding="utf8")
+        x, y = map(int, re.search(r"La tierra está en \((\d+), (\d+)\)", source).groups())
+        offsets = {"Norte": (0, -1), "Este": (1, 0), "Noreste": (1, -1)}
+        contacts = re.findall(r"^\| (\w+) \| \((\d+), (\d+)\) \| ([^|]+) \|", source, re.M)
+        self.assertCountEqual([row[0] for row in contacts], offsets.keys())
+        for direction, col, row, profile in contacts:
+            self.assertEqual((int(col) - x, int(row) - y), offsets[direction])
+            if direction == "Noreste":
+                self.assertIn("esquina", profile)
+            else:
+                expected = "Amarrable" if direction == "Norte" else "No amarrable"
+                self.assertEqual(profile.split(",")[0], expected)
+
+    def test_coast_access_matrix(self):
+        source = (ROOT / "capitulos/propiedades.md").read_text(encoding="utf8")
+        section = source.split("## Casos de acceso\n")[1].split("\n## ")[0]
+        rows = [line.strip("|").strip().split(" | ") for line in section.splitlines()
+                if line.startswith("| ")][1:]
+        required = {
+            "Costa no amarrable": 0, "Margen compatible, punto libre y salida libre": 3,
+            "Margen compatible sin salida a tierra": 2, "Salida terrestre ocupada": 2,
+            "Punto reservado por otro barco": 0, "Punto ocupado por otro barco": 0,
+            "Entrada cerrada": 0, "Canal profundo, punto somero y gran calado": 0,
+        }
+        self.assertCountEqual([row[0] for row in rows], required.keys())
+        for case, *answers in rows:
+            allowed = required[case]
+            self.assertEqual(answers, ["Sí"] * allowed + ["No"] * (3 - allowed), case)
+
+    def test_coast_reader(self):
+        self.assertIn('href="#propiedades"', self.document)
+        self.assertIn('propiedades--casos-de-acceso', self.refs.ids)
+        self.assertEqual(self.document.count('data-image="amarre"'), 2)
+        for chapter in ("agua", "generacion", "rutas", "vision", "glosario"):
+            article = self.document.split(f'<article id="{chapter}"')[1].split('</article>')[0]
+            self.assertIn('href="#propiedades"', article, chapter)

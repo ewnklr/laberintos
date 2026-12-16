@@ -63,3 +63,19 @@ Las marcas estimadas incluyen un signo de interrogación. La cobertura opaca de 
 Ocho direcciones pintadas, cada una con una postura quieta y seis fases de trote. Son 56 poses por montura, con capa y pendón registrados al mismo apoyo. Dos apoyos diagonales alternos, transferencia de peso y suspensión breve. Una zancada completa cubre dos casillas rectas. Avanzar una en 125 ms y una diagonal en 177 ms. Interpolar por distancia y terminar en reposo en la última dirección.
 
 La visita y la bandera de captura duran hasta 240 ms, la actualización de cifras 180 ms y el cierre del día 320 ms. En movimiento reducido se muestra el resultado final sin transición. El estado se resuelve paso a paso antes de visualizar los efectos. Omitir la animación conserva los ingresos y los bloqueos. La vegetación, las aspas y el agua quedan estáticas en esta fase.
+
+## Lectura de la costa
+
+En la [lámina de amarre](propiedades.md), los postes y el extremo del muelle indican dónde cabe el barco. La abertura del sendero muestra por dónde saldría el pasajero. La pared del este mantiene un perfil continuo, sin escalón ni plataforma. Conservar esos rasgos al reducir la imagen al tamaño de juego.
+
+| Estado observado al consultar el lado | Señal sobre el margen | Texto de la acción |
+|---|---|---|
+| Costa no amarrable | Ancla tachada alineada con ese lado | No se puede arrimar |
+| Atraque libre y compatible | Ancla abierta | Arrimar |
+| Barco propio arrimado | Cabo hacia el poste | Amarrar o retirarse |
+| Barco propio amarrado, salida libre y pasajero a bordo | Cabo tenso y huellas hacia tierra | Desembarcar |
+| Salida bloqueada | Huellas tachadas sin tachar el ancla | Desembarco bloqueado |
+| Punto ocupado por otro barco | Silueta en el punto | Punto ocupado |
+| Última observación | Signo de interrogación y día | Acceso estimado |
+
+Los símbolos aparecen al consultar el margen y llevan texto accesible con orientación y motivo. Un cambio de color por sí solo es insuficiente. El amarre se señala en el lado, sin cubrir el centro del canal ni extender la marca al lado vecino. La profundidad insuficiente y el hielo se explican en la acción afectada. No se dibujan indicadores de un margen sin descubrir.

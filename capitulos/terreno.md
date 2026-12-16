@@ -6,7 +6,7 @@ Cada casilla tiene un suelo base y puede incorporar superficies locales, infraes
 
 ## Pantano y agua
 
-El pantano transitable se distingue por agua somera, barro y juncos espaciados. Es una condición local de pradera o tundra. Los tablones habilitan una vía rápida. La turbera profunda muestra agua continua y bordes hundidos. Su huella bloquea al héroe. El agua abierta sólo se atraviesa por un puente. Para el agua congelada se aplican las reglas del [litoral](agua.md).
+El pantano transitable se distingue por agua somera, barro y juncos espaciados. Es una condición local de pradera o tundra. Los tablones habilitan una vía rápida. La turbera profunda muestra agua continua y bordes hundidos. Su huella bloquea al héroe. El héroe a pie o montado sólo cruza el agua abierta por un puente. El [acceso desde un barco](propiedades.md) se evalúa por margen. Para el agua congelada se aplican las reglas del [litoral](agua.md).
 
 ## Transiciones entre suelos
 
@@ -54,4 +54,4 @@ Reservar primero accesos y caminos. Alrededor de un árbol madre se admiten de c
 
 ### Primer plano
 
-Los arbustos bajos, flores, líquenes y cantos son detalles transitables. Juncos en tierra húmeda, nenúfares sobre agua dulce tranquila. El agua impide el paso incluso con plantas. Dejar libres las puertas, el centro de las rodadas y la base de los hitos. Si un detalle parece una barrera, reducir su volumen.
+Los arbustos bajos, flores, líquenes y cantos son detalles transitables. Juncos en tierra húmeda, nenúfares sobre agua dulce tranquila. El agua sin cruce impide el paso terrestre incluso con plantas. Dejar libres las puertas, el centro de las rodadas y la base de los hitos. Si un detalle parece una barrera, reducir su volumen.

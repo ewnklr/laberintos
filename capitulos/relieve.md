@@ -1,6 +1,6 @@
 # Relieve y obstáculos
 
-Una montaña es una forma del relieve. **Obstáculo** describe su efecto sobre un movimiento concreto. El mismo macizo puede bloquear varias casillas, contener una mina visitable y dejar abierto un paso de montaña.
+Una montaña es una forma del relieve. Las [propiedades del terreno](propiedades.md) definen los usos de cada casilla y de sus lados. **Obstáculo** describe su efecto sobre un movimiento concreto. El mismo macizo puede bloquear varias casillas, contener una mina visitable y dejar abierto un paso de montaña.
 
 ![Relieve montañoso, sendero y acceso a una mina. El recorrido válido debe definirse por casillas.](../arte/montanas.png)
 

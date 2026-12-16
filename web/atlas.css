@@ -47,6 +47,8 @@ article:not(#inicio,#laminas),footer{max-width:820px;font-size:17px;line-height:
 .collection h2{margin:31px 0 17px;font-size:28px;display:flex;align-items:center;gap:20px}
 .collection h2:after{content:"";flex:1;height:1px;background:var(--line)}
 .cards,.gallery{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1001px){.collection:first-of-type .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1250px){.collection:first-of-type .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 .card{display:block;overflow:hidden;border-radius:9px;border:1px solid var(--line);background:#fffefa;color:var(--green);transition:.18s}
 .card img{width:100%;aspect-ratio:2.12;object-fit:cover;display:block}
 .card.jinete img{object-position:center top}
@@ -154,6 +156,6 @@ article .open-image[data-image="heraldica"] img{aspect-ratio:2}
   #zoom .dialog-head{flex-wrap:wrap}
 }
 @media(min-width:591px) and (max-width:1000px){
-  .collection:not(:nth-of-type(2)) .card:last-child{grid-column:1/-1;display:grid;grid-template-columns:46% 1fr;align-items:stretch;gap:0}
-  .collection:not(:nth-of-type(2)) .card:last-child img{height:100%;min-height:126px;object-fit:cover}
+  .collection .card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:46% 1fr;align-items:stretch;gap:0}
+  .collection .card:last-child:nth-child(odd) img{height:100%;min-height:126px;object-fit:cover}
 }

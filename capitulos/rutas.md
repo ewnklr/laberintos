@@ -54,3 +54,17 @@ El recorrido recto cuesta 4 + 4 + 4 + 1 = 13 PM. El camino por la fila superior 
 ## Rutas de abastecimiento
 
 Un carro sólo recorre caminos conocidos y conectados por lados cardinales recíprocos. Se confirma la ruta cuando existe una cadena de tramos observados entre los dos accesos. Si falta información se indica «Conexión sin confirmar». Se vuelve a evaluar ante observaciones nuevas. El escenario de introducción tiene infraestructura fija tras generar el mapa. Varias conexiones con un productor nunca multiplican su rendimiento.
+
+## Conexiones de la costa
+
+Para analizar un escenario naval se distinguen tres posiciones en el grafo. El centro del agua permite navegar, el punto de atraque pertenece a un único margen y el destino terrestre recibe al pasajero. Las conexiones se consultan según las [propiedades del terreno](propiedades.md).
+
+| Desde | Hasta | Condición del enlace |
+|---|---|---|
+| Centro de agua | Centro de agua vecino por lado | Canal abierto, conexión habilitada, profundidad compatible y destino libre |
+| Centro de agua | Punto del margen compartido | Se permite arrimar y reservar ese punto |
+| Punto de atraque | Mismo punto | El barco arrimado confirma el amarre y cambia de estado |
+| Punto de atraque | Centro de agua correspondiente | El barco puede retirarse y liberar el punto |
+| Barco amarrado | Casilla terrestre del margen | Sólo se traslada al pasajero si puede desembarcar |
+
+Un lado no amarrable elimina el enlace de aproximación. Se conserva la conexión entre centros navegables, incluso si el barco pasa entre dos costas inaccesibles. La esquina no proporciona un enlace. Desembarcar habilita el cálculo terrestre desde la casilla de llegada. El viaje inverso requeriría una orden de embarque propia. El análisis naval comprueba conectividad y permisos, sin asignar PM ni alterar las rutas de carros.
