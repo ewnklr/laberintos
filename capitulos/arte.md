@@ -31,6 +31,8 @@ Fijar **96 píxeles por pulgada (PPI)** en los dos ejes de cada entrega ráster 
 
 La cámara se desplaza sin variar la escala. Cuando cambia el espacio disponible, aparecen o se recortan casillas en los bordes. Con 960 × 640 px útiles entran 30 × 20 casillas completas si el origen coincide con la cuadrícula. Un panel que ocupe 320 px de ese ancho deja visibles 20 × 20. El terreno, las construcciones, los actores, las sombras, las señales de ruta y la niebla mantienen su registro.
 
+En las [cuatro láminas del muelle](#laminas--costa-pradera), **Medidas** superpone la cuadrícula y las cotas sobre una ventana de 736 × 480 px. Al cambiar de terreno se conserva el encuadre. El fondo pintado es una referencia de composición. El jinete, el barco y el muelle se superponen como piezas independientes, siempre en las mismas coordenadas.
+
 ## Alcance por vista
 
 | Vista | Criterio de producción |

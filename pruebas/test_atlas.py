@@ -59,7 +59,9 @@ class AtlasTests(TestCase):
             if ".venv" in source.parts:
                 continue
             for ref in re.findall(r"\]\(([^)]+)\)", source.read_text(encoding="utf8")):
-                if not ref.startswith("http://127.0.0.1:"):
+                if ref.startswith("#"):
+                    self.assertIn(ref[1:], self.refs.ids)
+                elif not ref.startswith("http://127.0.0.1:"):
                     self.assertTrue((source.parent / ref).is_file(), (source, ref))
 
     def test_gallery(self):
@@ -211,7 +213,11 @@ class AtlasTests(TestCase):
     def test_coast_reader(self):
         self.assertIn('href="#propiedades"', self.document)
         self.assertIn('propiedades--casos-de-acceso', self.refs.ids)
-        self.assertEqual(self.document.count('data-image="amarre"'), 2)
+        self.assertEqual(self.document.count('data-image="amarre"'), 1)
+        archive = self.document.split('<details id="archivo">')[1].split("</details>")[0]
+        self.assertIn('data-image="amarre"', archive)
+        self.assertIn("fuera de escala", archive)
+        self.assertEqual(self.document.count('src="arte/amarre.png"'), 1)
         self.assertIn('<details>\n      <summary>Ver respuesta</summary>', self.document)
         self.assertIn('class="coast-gray"> Ver sin color', self.document)
         self.assertIn('class="coast-area"> Ver reserva de 3 × 3', self.document)

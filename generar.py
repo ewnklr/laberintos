@@ -21,7 +21,7 @@ CHAPTERS = {
         ("eventos", "Eventos y excavación", "shovel", "lugares", "Condiciones, recompensas y acciones."),
     ],
     "Geografía": [
-        ("propiedades", "Propiedades del terreno", "grid", "amarre", "Cómo reconocer el paso, el muelle y los obstáculos."),
+        ("propiedades", "Propiedades del terreno", "grid", "costas", "Cómo reconocer el paso, el muelle y los obstáculos."),
         ("agua", "Agua y litoral", "waves", "hidrografia", "Fiordos, deltas, estuarios y costas por terreno."),
         ("relieve", "Relieve y obstáculos", "mountain", "montanas", "Cordilleras, pasos y restricciones de tránsito."),
         ("terreno", "Terrenos y transiciones", "layers", "ecotonos", "Suelos, vegetación y bordes entre casillas."),
@@ -44,7 +44,7 @@ GALLERY = {
     "ecotonos": "Transiciones", "caminos": "Caminos", "naturaleza": "Vegetación y relieve",
     "jinete": "Estudio de héroe y montura", "despiece": "Módulos de ciudad", "lugares": "Lugares visitables",
     "bienes": "Recursos y objetos", "interfaz": "Estudio de interfaz",
-    "amarre": "Estudio de materiales del muelle y del acantilado",
+    "amarre": "Boceto del muelle y del acantilado, fuera de escala",
 }
 
 
@@ -87,6 +87,29 @@ def chapter(key, group):
             f'{content}</article>')
 
 
+def coast_reader():
+    directory = ROOT / "web/costa"
+    template = (directory / "visor.html").read_text(encoding="utf8")
+    scene = (directory / "escena.svg").read_text(encoding="utf8")
+    choices, backgrounds = [], []
+    for key, detail in (
+        ("pradera", "Juncos, flores y arena entre dos salientes de roca."),
+        ("tundra", "La turba llega a la playa entre paredes de basalto."),
+        ("nieve", "El hielo queda mar adentro. Hay agua abierta frente al muelle."),
+        ("desierto", "El camino cruza las dunas y baja a una playa de arenisca."),
+    ):
+        name = escape(GALLERY[key])
+        selected = key == "pradera"
+        ref = f"laminas--costa-{key}"
+        choices.append(f'<a id="{ref}" href="#{ref}" data-detail="{detail}"'
+                       f' aria-current="{str(selected).lower()}">{name}</a>')
+        hidden = "" if selected else " hidden"
+        backgrounds.append(f'<img src="web/costa/{key}.png" width="736" height="480"'
+                           f' alt="{name}. Muelle con barco amarrado y jinete en el camino al sur."{hidden}>')
+    return (template.replace("{{TERRENOS}}", "".join(choices))
+            .replace("{{FONDOS}}", "".join(backgrounds)).replace("{{ESCENA}}", scene))
+
+
 def render():
     navigation, home, chapters = [], [], []
     for group, items in CHAPTERS.items():
@@ -99,9 +122,10 @@ def render():
                          f'<div><h3>{title}{icon("arrow")}</h3><p>{description}</p></div></a>')
         if group != "Introducción":
             home.append(f'<section class="collection"><h2>{group}</h2><div class="cards">{"".join(cards)}</div></section>')
-    gallery = "".join(picture(key, escape(caption)) for key, caption in GALLERY.items())
+    gallery = "".join(picture(key, escape(caption)) for key, caption in GALLERY.items() if key != "amarre")
     template = (ROOT / "web/atlas.html").read_text(encoding="utf8")
     values = {"NAV": "".join(navigation), "HOME": "".join([home[1],home[0],*home[2:]]), "PAGES": "\n".join(chapters),
+              "LITORAL": coast_reader(), "AMARRE": picture("amarre", GALLERY["amarre"]),
               "GALLERY": gallery, "ICONS": (ROOT / "web/iconos.svg").read_text(encoding="utf8")}
     return re.sub(r"\{\{([A-Z]+)}}", lambda m: values[m[1]], template)
 

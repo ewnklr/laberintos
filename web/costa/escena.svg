@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="480" viewBox="0 0 736 480" aria-hidden="true">
+  <defs>
+    <linearGradient id="tabla" x1="0" x2=".13" y1="0" y2="1">
+      <stop stop-color="#fff0a4"/><stop offset=".24" stop-color="#c68b48"/>
+      <stop offset=".72" stop-color="#a96430"/><stop offset="1" stop-color="#542d18"/>
+    </linearGradient>
+    <linearGradient id="poste" x2="1" y2=".1">
+      <stop stop-color="#84461f"/><stop offset=".25" stop-color="#edba68"/>
+      <stop offset=".6" stop-color="#8a4b1f"/><stop offset="1" stop-color="#391f12"/>
+    </linearGradient>
+    <g id="pilon" stroke="#3b2413" stroke-width=".8">
+      <path d="M-2.4 0v6q2.4 2 4.8 0V0Z" fill="url(#poste)"/>
+      <path d="M-2.7 2q2.7 2 5.4 0" fill="none" stroke="#efd594"/>
+      <ellipse rx="2.5" ry="1.65" fill="#ffda88"/><ellipse rx="1.25" ry=".72" fill="#925126" stroke="none"/>
+    </g>
+    <g id="ancla" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="16" cy="10" r="1.7"/>
+      <path d="M16 12v10m-4-8h8m-11 3q7 10 14 0m-14 2v-2l2 1m10 0 2-1v2"/>
+    </g>
+    <radialGradient id="reflejo"><stop stop-color="#031e29" stop-opacity=".9"/><stop offset="1" stop-color="#062136" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- La llegada está en el agua. Las ondas y el cabo no cambian la huella. -->
+  <ellipse cx="371" cy="184" rx="43" ry="10" fill="url(#reflejo)"/>
+  <g stroke="#e1fffd" stroke-linecap="round" fill="none">
+    <path d="M325 181q6-3 12 0m-4 3q7 4 17 3m31-1q14 1 22-4m-53 8 14 1m38-12 7-1" opacity=".86"/>
+    <path d="M322 185l10 1m4 3 6 1m47-1 10-2m3-3 11-1m-18-7 11-1" opacity=".73"/>
+  </g>
+  <image href="web/costa/barco.png" x="320" y="103" width="96" height="96"/>
+  <path d="M355 209l29-14 7 23-8 8-23-3Z" fill="#462411" opacity=".39"/>
+  <g id="muelle" transform="translate(352 192)">
+    <path d="M2 3h28v25l-3 2H4l-2-2Z" fill="#382011"/>
+    <path d="M4 24h24v4l-3 3H7l-3-3Z" fill="#995622"/>
+    <g fill="url(#tabla)" stroke="#421e0b" stroke-width=".65">
+      <rect x="3" y="3" width="26" height="4"/>
+      <rect x="2" y="7" width="28" height="4"/>
+      <rect x="2" y="11" width="28" height="4"/>
+      <rect x="2" y="15" width="28" height="4"/>
+      <rect x="2" y="19" width="28" height="4"/>
+      <rect x="3" y="23" width="26" height="4"/>
+      <path d="M8 27h16l2 4H6Z"/>
+    </g>
+    <path d="M7 5h8m5 4h5M3 13l7-.5m13 1h5M5 17h3m-2 4h5m9 4h4M9 29h10" stroke="#ffd58b" stroke-width=".65"/>
+    <use href="#pilon" x="4" y="2.2"/><use href="#pilon" x="28" y="2.2"/>
+    <use href="#pilon" x="4" y="23"/><use href="#pilon" x="28" y="23"/>
+    <use href="#ancla" stroke="#251a13" stroke-width="3.6"/>
+    <use href="#ancla" stroke="#fff3bf" stroke-width="1.65"/>
+  </g>
+  <path d="M394 177q-2 15-14 20" fill="none" stroke="#362218" stroke-width="3.2"/>
+  <path d="M394 177q-2 15-14 20" fill="none" stroke="#ffe9ac" stroke-width="1.6"/>
+  <path d="M370 363q28-8 55-2l24 6 5 6-12 2-16-3-31 4-12-3-12 1Z" fill="#172323" opacity=".36"/>
+  <ellipse cx="400" cy="368" rx="12" ry="4.5" fill="#221c12" opacity=".63"/>
+  <image href="web/costa/jinete.png" x="336" y="256" width="128" height="128"/>
+</svg>

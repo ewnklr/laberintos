@@ -80,4 +80,16 @@ Ver [rutas](rutas.md) y [pruebas de litoral](casos.md). Los costes navales y el 
 
 ## Estudio del litoral
 
-![Estudio de materiales del muelle y del acantilado. Las distancias de colocación se comprueban en la cuadrícula de la reserva.](../arte/amarre.png)
+[Comparar el muelle en cuatro terrenos](#laminas--costa-pradera). En estas láminas el barco ya está amarrado. La plataforma, los cuatro postes y el ancla caben en una casilla. La vela puede sobresalir de la plaza sin impedir el paso por el agua vecina.
+
+El recorte mide 23 × 15 casillas. La primera es (0, 0), arriba a la izquierda. Las posiciones de esta muestra sirven para comparar los fondos y no condicionan al generador.
+
+| Elemento | Casilla o intervalo | Lectura |
+|---|---|---|
+| Reserva | (10, 5) a (12, 7) | Tres casillas de agua al norte y seis de suelo al sur, incluida la plataforma |
+| Llegada | (11, 5) | Un barco con el cabo sujeto al poste |
+| Muelle | (11, 6) | Una plataforma de 32 × 32 px |
+| Salida | (11, 7) | Camino libre |
+| Jinete | (12, 11) | Apoyo en el píxel (400, 368) |
+
+El tamaño dibujado de este barco es una prueba de proporción. La capacidad del muelle y la casilla ocupada en el agua se mantienen en los cuatro terrenos.

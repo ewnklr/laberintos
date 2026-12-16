@@ -22,6 +22,12 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 
 Abrir [Consulta del mapa](http://127.0.0.1:5091/#consulta). Probar el recorrido al molino y cambiar a Barco para comparar agua y muelle. La lámina sólo mantiene la selección de lectura. No ejecuta órdenes ni guarda una partida.
 
+## Comparar las costas
+
+Abrir [El muelle](http://127.0.0.1:5091/#laminas--costa-pradera). Activar **Medidas** y cambiar de terreno. En pantallas angostas se puede desplazar la lámina y volver al muelle con **Centrar**. Las notas se identifican por terreno. El boceto anterior está en el archivo al final de Láminas.
+
+Los fondos y las dos figuras de `web/costa/` se usan a tamaño nativo. `generar.py` incorpora `escena.svg` en el documento para que las figuras usen las mismas rutas locales incluso sin servidor. `medidas.svg` es una capa opcional del lector.
+
 ## Lectura del terreno
 
 En [Propiedades del terreno](http://127.0.0.1:5091/#propiedades) se puede comprobar la lectura del mapa a escala fija. Identificar el muelle y el agua de llegada antes de desplegar la respuesta. La opción **Ver sin color** permite comprobar si las siluetas bastan para orientarse. **Ver reserva de 3 × 3** muestra el espacio que se debe proteger al [colocar el muelle](capitulos/generacion.md).
@@ -52,10 +58,10 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s pruebas
 ```
 
-Para verificar también la lámina de consulta, ejecutar con Node.js 22 o posterior desde la raíz del atlas.
+Para verificar también la consulta y el encuadre del litoral, ejecutar con Node.js 22 o posterior desde la raíz del atlas.
 
 ```sh
-node --test pruebas/consulta.test.js
+node --test pruebas/*.test.js
 ```
 
 Los cambios de contenido deben incluir el `index.html` resultante. Los nombres de capítulo y los títulos de sección forman los enlaces directos. Al reorganizarlos, comprobar las referencias existentes. Las pruebas verifican el documento y sus ejemplos. La evaluación del equilibrio requiere una partida futura.
