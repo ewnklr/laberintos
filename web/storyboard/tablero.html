@@ -8,7 +8,6 @@
     <a href="#storyboard">Todas</a>{{CATEGORIES}}
   </div>
   <div id="sb-index">
-    <div class="sb-intro">Abrí una pieza para comentar una zona del dibujo.</div>
     {{CARDS}}
   </div>
   <section id="sb-review" aria-label="Revisar pieza" hidden>
@@ -18,33 +17,18 @@
       <a id="sb-prev" aria-label="Pieza anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a id="sb-next" aria-label="Pieza siguiente"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="sb-title" tabindex="-1" role="heading" aria-level="2" aria-live="polite"></div>
+    <div class="sb-heading">
+      <div class="sb-title" tabindex="-1" role="heading" aria-level="2" aria-live="polite"></div>
+      <span id="sb-size"></span>
+    </div>
     <div id="sb-detail"></div>
-    <div class="sb-work">
-      <div class="sb-canvas">
-        <div class="sb-tools">
-          <button id="sb-add" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-area"/></svg><span>Marcar zona</span></button>
-          <button id="sb-center">Centrar</button>
-          <span id="sb-size"></span>
-        </div>
-        <div id="sb-help" role="status"></div>
-        <div id="sb-port" tabindex="0" role="region" aria-label="Vista desplazable de la pieza">
-          <div id="sb-frame" tabindex="-1" aria-label="Zona de dibujo" role="group" aria-describedby="sb-help">
-            <div id="sb-marks"></div>
-            <div id="sb-selection" hidden></div>
-            <span id="sb-cursor" hidden></span>
-          </div>
-        </div>
-        <div class="sb-links">
-          <a id="sb-reference">Ver referencia del atlas</a>
-          <button id="sb-link">Copiar enlace</button>
-        </div>
-      </div>
-      <div class="sb-comments">
-        <div class="sb-comment-head">Comentarios <span id="sb-number"></span></div>
-        <div id="sb-list"></div>
-        <div class="sb-local">Se guardan en este navegador. Desde <button id="sb-export">Notas</button> podés copiarlos o descargarlos.</div>
-      </div>
+    <div id="sb-port" tabindex="0" role="region" aria-label="Vista desplazable de la pieza">
+      <div id="sb-frame" role="img"></div>
+    </div>
+    <div class="sb-links">
+      <a id="sb-reference">Ver referencia del atlas</a>
+      <button id="sb-center">Centrar</button>
+      <button id="sb-link">Copiar enlace</button>
     </div>
   </section>
 </article>

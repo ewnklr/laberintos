@@ -22,11 +22,11 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 
 En el [índice visual](http://127.0.0.1:5091/#storyboard), filtrar por Escenas, Assets, Pantallas o Animaciones. Los planos del muelle forman una secuencia. Las pantallas son propuestas de composición. Las animaciones tienen referencias estáticas pendientes de producción.
 
-1. Abrir una pieza y pulsar **Marcar zona**. Arrastrar o señalar dos esquinas. Con teclado, mover el cursor con las flechas, usar Mayús para pasos de 16 px y confirmar cada esquina con Enter. Escape cancela.
-2. Escribir el comentario y guardar. Pulsar su número para leerlo o la caja de texto para localizar la zona. **Editar** cambia el texto y **Redibujar** reemplaza el rectángulo al guardar.
-3. Usar **Notas** para volver a la pieza, copiar las observaciones o descargar el archivo JSON. **Copiar enlace** sólo comparte la referencia visual. Los comentarios permanecen en el navegador y la dirección donde se crearon.
+Abrir una pieza y usar la herramienta de anotación del navegador integrado para comentar sobre la imagen. **Copiar enlace** copia la dirección de la pieza. El visor mantiene la escala fija de las escenas y permite desplazarlas cuando falta ancho.
 
-El catálogo se compone en `storyboard.py`. Cada pieza conserva su clave al reordenarse. Una nueva composición incompatible debe recibir otra clave. Las anotaciones guardan el identificador, la referencia y un rectángulo `box` con origen superior izquierdo, coordenadas `x`, `y` y dimensiones `w`, `h`. Las escenas usan el lienzo de 736 × 480 px, las piezas del mapa una mesa de 224 × 192 px con el sprite centrado a escala nativa y los estudios las dimensiones originales de cada imagen o recorte.
+Las notas locales de versiones anteriores se consultan desde **Notas** en Láminas o en otro capítulo. **Ver referencia** abre la pieza y centra el área guardada cuando sus coordenadas son válidas. El cuaderno del atlas y las anotaciones del navegador se conservan por separado.
+
+El catálogo se compone en `storyboard.py`. Para preservar los enlaces y las referencias anteriores, cada pieza conserva su clave al reordenarse. Una composición incompatible recibe otra clave.
 
 ## Consultar sin gastar movimiento
 

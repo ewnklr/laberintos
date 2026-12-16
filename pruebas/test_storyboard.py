@@ -80,3 +80,16 @@ class StoryboardTests(TestCase):
         gold, food = re.search(r"\| Cierre 2 \| (\d+) \| \d+ \| \d+ \| (\d+) \|", cases).groups()
         self.assertIn(f"Saldo de oro {gold} / Provisiones {food}", panel("cierre"))
         self.assertIn(panel("cierre"), self.board)
+
+    def test_unobstructed_viewer(self):
+        self.assertIn('id="sb-frame" role="img"', self.board)
+        for old in ("sb-add", "sb-count", "sb-marks", "sb-selection", "sb-cursor",
+                    "sb-comments", "sb-export", "Marcar zona", "Redibujar"):
+            self.assertNotIn(old, self.page)
+        self.assertIn('id="sb-link"', self.board)
+        self.assertIn('id="sb-reference"', self.board)
+        js = (ROOT / "web/storyboard/tablero.js").read_text(encoding="utf8")
+        self.assertNotRegex(js, r"onpointer|setPointerCapture|localStorage|\.preventDefault\(")
+        self.assertNotIn("touch-action:none", (ROOT / "web/storyboard/tablero.css").read_text(encoding="utf8"))
+        self.assertIn('id="notebook"', self.page)
+        self.assertIn('id="pin"', self.page)
