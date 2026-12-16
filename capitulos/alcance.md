@@ -9,7 +9,7 @@ El atlas define el diseño de un juego de estrategia por turnos para una persona
 | Regla base | Comportamiento común | Un turno equivale a un día y una carga se recoge una sola vez |
 | Parámetro propuesto | Valor inicial para ajustar | 24 PM base, 4 PM por excavar y radio visual de 2 casillas |
 | Escenario | Distribución, historia y objetivos concretos | Una crecida interrumpe el camino directo al molino |
-| Referencia visual | Escala, composición y materiales | El héroe sobre el mapa mide entre 88 y 96 unidades con su estandarte |
+| Regla visual | [Escala fija del mapa](arte.md) | Casilla de 32 × 32 px, héroe montado de 64 px y 96 px con pendón. Archivos a 96 PPI |
 | Caso de prueba | Resultado que debería reproducirse | Con una mina capturada el primer cierre suma 250 de oro |
 
 Los nombres funcionales identifican el comportamiento. Las facciones F01 a F04 describen identidad y entorno de referencia. Ni los nombres ni los colores determinan la propiedad, el coste de paso o la visibilidad.
@@ -25,4 +25,4 @@ Los nombres funcionales identifican el comportamiento. Las facciones F01 a F04 d
 
 ## Límites de la edición
 
-El atlas funciona como documentación web independiente. Los ejemplos describen el comportamiento deseado. El combate táctico, los rivales activos y las campañas quedan fuera de alcance. Las cifras de balance y la distribución de semillas requieren pruebas de juego futuras.
+La vista de exploración se desplaza a escala fija, sin zoom. La vista del castillo o refugio y la vista de batalla quedan por definir. El atlas funciona como documentación web independiente. Los ejemplos describen el comportamiento deseado. El combate táctico, los rivales activos y las campañas quedan fuera de alcance. Las cifras de balance y la distribución de semillas requieren pruebas de juego futuras.

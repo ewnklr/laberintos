@@ -6,7 +6,7 @@ Las cuatro facciones iniciales usan identificadores estables F01 a F04. Cada una
 
 ## Identificación visual
 
-Cada facción lleva el mismo signo al jinete, la puerta y la posta. El estandarte grande admite bordado. A 24 píxeles se conserva la forma del paño y el signo. A 12 píxeles se usa sólo la silueta simplificada con fondo de contraste. El minimapa agrega un contorno propio a los lugares ocupados.
+Cada facción lleva el mismo signo al jinete, la puerta y la posta. El estandarte grande admite bordado. En la interfaz, la insignia de 24 px conserva el paño y el signo. El icono de 12 px usa una silueta simplificada con fondo de contraste. En el mapa el héroe con pendón siempre mide 96 px de alto. El minimapa agrega un contorno propio a los lugares ocupados.
 
 ## F01 / Pradera
 
@@ -16,7 +16,7 @@ Las comunidades agrícolas mantienen caminos, graneros y mercados. Un molino ais
 
 Tres torres redondas, tejados cónicos de pizarra azul y piedra crema. Un león dorado sobre paño azul con corte en V. En la distancia mandan los tres remates y la capa. En una posta basta el toldo rayado y la enseña.
 
-Hierba corta, calvas ocres, trébol y manchas florales. Pinos y robles en grupos, abedules en claros húmedos. Los afloramientos y los troncos cierran el paso. El pasto cuesta 2 puntos de movimiento y la calzada cuesta 1. Los claros deben seguir visibles al alejar la cámara.
+Hierba corta, calvas ocres, trébol y manchas florales. Pinos y robles en grupos, abedules en claros húmedos. Los afloramientos y los troncos cierran el paso. El pasto cuesta 2 puntos de movimiento y la calzada cuesta 1. Los claros deben distinguirse a la escala fija de exploración.
 
 ## F02 / Tundra
 

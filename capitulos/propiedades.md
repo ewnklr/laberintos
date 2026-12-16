@@ -6,7 +6,7 @@
 
 ## Una casilla con dos costas
 
-En este ejemplo de diseño el norte queda arriba. La tierra está en (8, 5). Cada lado se identifica desde tierra hacia el agua. La lámina muestra el entorno a mayor escala que el esquema lógico.
+En este ejemplo de diseño el norte queda arriba. La tierra está en (8, 5). Cada lado se identifica desde tierra hacia el agua. La ilustración de costa es un estudio del entorno. Las coordenadas corresponden al esquema lógico.
 
 | Contacto | Agua vecina | Propiedad del lado | Resultado para un bote de poco calado |
 |---|---|---|---|

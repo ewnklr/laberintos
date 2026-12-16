@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import TestCase
+from xml.etree import ElementTree
 import json
 import re
 
@@ -140,3 +141,48 @@ class AtlasTests(TestCase):
         for chapter in ("agua", "generacion", "rutas", "vision", "glosario"):
             article = self.document.split(f'<article id="{chapter}"')[1].split('</article>')[0]
             self.assertIn('href="#propiedades"', article, chapter)
+
+    def test_fixed_map_scale(self):
+        article = self.document.split('<article id="arte"')[1].split('</article>')[0]
+        self.assertIn("arte--la-escala-del-mapa", self.refs.ids)
+        self.assertIn("Escala fija 1:1, sin zoom", article)
+        self.assertIn("96 PPI", article)
+        self.assertIn(f"{round(96 / 0.0254)} píxeles por metro", article)
+        for width, height in [(1536, 1024), (960, 640)]:
+            self.assertIn(f"{width} × {height} px", article)
+            self.assertIn(f"{width // 32} × {height // 32} casillas", article)
+        self.assertIn(f"{(960 - 320) // 32} × {640 // 32}", article)
+        for view in ("Castillo o refugio", "Batalla"):
+            self.assertIn(f"<td>{view}</td>\n<td>Vista propia pendiente de definición", article)
+        self.assertNotRegex(self.document, r"50, 100 y 200|a media escala|al alejar la cámara|88 (a|y) 96")
+
+    def test_fixed_scale_diagram(self):
+        svg = ElementTree.parse(ROOT / "web/escala.svg").getroot()
+        width, height = (int(svg.get(k)) for k in ("width", "height"))
+        self.assertEqual((width, height), (608, 256))
+        self.assertEqual(svg.get("viewBox"), f"0 0 {width} {height}")
+        self.assertIn(f'<img src="web/escala.svg" width="{width}" height="{height}"', self.document)
+        grid = svg.find(".//*[@id='grid']")
+        self.assertEqual((grid.get("width"), grid.get("height")), ("32", "32"))
+        self.assertEqual(grid.get("patternUnits"), "userSpaceOnUse")
+        shadow = svg.find(".//*[@id='contact']")
+        self.assertEqual([float(shadow.get(k)) * 2 for k in ("rx", "ry")], [24, 9])
+        for item, col in (("rider", 3), ("gate", 9), ("oak", 15)):
+            group = svg.find(f".//*[@id='{item}']")
+            self.assertEqual(group.get("transform"), f"translate({32 * col + 16} 176)")
+
+    def test_rider_template(self):
+        template = (ROOT / "capitulos/inventario.md").read_text(encoding="utf8").split(
+            "## Plantilla del héroe de exploración")[1]
+        self.assertIn("128 × 128 px", template)
+        self.assertIn("96 PPI", template)
+        self.assertIn(f"{round(96 / 0.0254)} píxeles por metro", template)
+        anchor = (64, 112)
+        self.assertIn(f"en {anchor}", template)
+        center = (3 * 32 + 16, 5 * 32 + 16)
+        self.assertIn(f"centro es {center}", template)
+        self.assertIn(f"lienzo queda en {(center[0] - anchor[0], center[1] - anchor[1])}", template)
+        for size in (64, 96):
+            self.assertIn(f"y = {anchor[1] - size}", template)
+            self.assertIn(f"y = {center[1] - size}", template)
+        self.assertGreaterEqual(min(128 - anchor[1], anchor[1] - 96), 128 * 0.06)
