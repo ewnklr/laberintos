@@ -69,6 +69,12 @@ for (const page of pages.slice(1)) {
   }
 }
 
+for (const card of all(".sb-card")) {
+  const text = Array.from(card.querySelector(".sb-caption").children, el => el.textContent).join(" / ");
+  const detail = text + " / " + card.dataset.detail;
+  index.push({title:"Storyboard",id:card.id,text:detail,search:normalize(detail)});
+}
+
 // Los enlaces anteriores a la regla por casilla llevan a la sección que sustituyó la ficha.
 const renamedSections = new Map([
   ["propiedades--una-casilla-con-dos-costas", "propiedades--el-muelle-y-su-entorno"],
@@ -130,6 +136,11 @@ function renderPage() {
     }
   }
   $("#quote").hidden = true;
+  if (current.id === "storyboard") {
+    board.open(anchor);
+    return;
+  }
+  board.cancel();
   if (current.id === "laminas") {
     fitCoast();
     selectCoast(terrains.includes(anchor) ? anchor : terrains[0]);
@@ -209,6 +220,10 @@ function refreshNotes() {
     const show = dom("button","Ver referencia");
     show.onclick = () => {
       $("#notebook").close();
+      if (board.has(n.id)) {
+        board.reveal(n);
+        return;
+      }
       const coast = terrains.find(link => n.image === link.id);
       if (coast) {
         if (location.hash !== coast.hash) history.pushState(null,"",coast.hash);
@@ -236,6 +251,7 @@ function refreshNotes() {
   }
   studies.draw();
   coasts.draw();
+  board.refresh();
 }
 function persist() {
   refreshNotes();
@@ -246,10 +262,13 @@ function persist() {
     feedback("Sin almacenamiento. Descargá las notas antes de salir.");
   }
 }
-function edit(value) {
+let replacing;
+function edit(value, previous = null) {
+  replacing = previous;
   draft = {label:current.querySelector("h1").textContent,...value};
+  $("#entry h2").textContent = previous ? "Editar nota" : "Agregar nota";
   $("#context").textContent = value.quote;
-  $("#entry textarea").value = "";
+  $("#entry textarea").value = previous ? previous.comment : "";
   $("#editor").showModal();
   $("#entry textarea").focus();
 }
@@ -257,7 +276,10 @@ $("#entry").onsubmit = event => {
   event.preventDefault();
   const comment = $("#entry textarea").value.trim();
   if(!comment) return;
-  notes.push({...draft,comment});
+  const updated = {...draft,comment};
+  if (replacing) notes = notes.map(n => n === replacing ? updated : n);
+  else notes.push(updated);
+  board.saved(updated);
   $("#editor").close();
   window.getSelection().removeAllRanges();
   persist();
@@ -276,7 +298,7 @@ async function copy(text) {
     else feedback("Seleccioná y copiá el texto");
   }
 }
-$("#copy").onclick = () => copy(notes.map((n,i) => (i+1)+". "+n.label+" / "+n.id+"\n"+n.quote+"\n"+n.comment).join("\n\n"));
+$("#copy").onclick = () => copy(notes.map((n,i) => (i+1)+". "+n.label+" / "+(n.link || n.id)+"\n"+n.quote+"\n"+n.comment).join("\n\n"));
 $("#download").onclick = () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:"application/json"}));
@@ -465,5 +487,8 @@ try {
   const saved = JSON.parse(localStorage.getItem(noteKey));
   if(Array.isArray(saved)) notes = saved.filter(n=>n && typeof n.comment === "string" && typeof n.id === "string");
 } catch { feedback("No se pudieron recuperar las notas guardadas."); }
+// El lector puede conservar una copia de la portada previa al actualizar sus archivos.
+const board = typeof createStoryboard === "function" && $("#storyboard") ? createStoryboard() :
+  {has:() => false, cancel(){}, refresh(){}, saved(){}};
 refreshNotes();
 renderPage();
