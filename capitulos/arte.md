@@ -1,28 +1,57 @@
 # Referencias visuales
 
-Las láminas muestran materiales, proporciones y relaciones entre piezas. Los recortes individuales, sus máscaras y los ciclos de marcha requieren producción independiente.
+El mapa de exploración tiene **escala fija, sin zoom**. La lámina acotada de este capítulo reúne las medidas de producción. Las demás ilustraciones son estudios de materiales, luz y composición.
 
 ## Influencias y cámara
 
 La estrategia de aventuras por turnos de fines de los noventa inspira la lectura de destinos a distancia y la decisión de desviarse antes de cerrar el día. Las miniaturas pintadas guían la proporción entre edificios, árboles y personajes. La ilustración botánica orienta la comparación de especies.
 
-Cámara ortográfica elevada 45°, norte arriba, sin horizonte. Luz cálida desde arriba a la izquierda, sombra corta hacia la derecha y abajo. A escala de trabajo una casilla equivale a 32 unidades. La ventana de referencia de 1536 × 1024 abarca 48 × 32 casillas.
+Cámara ortográfica elevada 45°, norte arriba, sin horizonte. Luz cálida desde arriba a la izquierda, sombra corta hacia la derecha y abajo. Cada casilla mide 32 × 32 px. El área útil de referencia de 1536 × 1024 px, descontados los paneles, abarca 48 × 32 casillas.
+
+## La escala del mapa
+
+**Escala fija 1:1, sin zoom.** Una unidad de mapa ocupa un píxel del archivo final y un píxel CSS en el mapa. Los archivos se entregan a 96 PPI. Toda composición que muestre al héroe en exploración usa la misma escala, desde la primera prueba sobre terreno hasta la captura con interfaz.
+
+![Una casilla mide 32 × 32 px. Los puntos marcan el apoyo. Si falta ancho, desplazá la lámina horizontalmente.](../web/escala.svg)
+
+| Medida de producción | Valor fijo | Cómo comprobarla |
+|---|---|---|
+| Casilla | 32 × 32 px | Medir entre dos líneas consecutivas de la cuadrícula |
+| Héroe montado | 64 px | Desde el apoyo entre los cascos hasta la coronilla, dos casillas |
+| Héroe con pendón | 96 px | Desde el mismo apoyo hasta la punta del asta, tres casillas |
+| Sombra de contacto | 24 × 9 px | Centrada bajo los cascos. La sombra proyectada va en otra capa |
+| Apoyo en reposo | (16, 16) px | Desde la esquina superior izquierda de su casilla |
+| Densidad del archivo ráster | 96 PPI en ambos ejes | Comprobar los metadatos y el tamaño en píxeles por separado |
+
+Las cotas del héroe se miden antes de cualquier oclusión. El margen transparente del archivo queda fuera de la medición. La silueta puede cubrir varias casillas y el héroe ocupa una sola. La [plantilla del inventario](inventario.md) fija el lienzo de 128 × 128 px y el apoyo en (64, 112). El esquema compara tamaños. El roble de 128 px es un ejemplar de referencia dentro de la familia de [terrenos y vegetación](terreno.md).
+
+### Archivos y pantalla
+
+Fijar **96 píxeles por pulgada (PPI)** en los dos ejes de cada entrega ráster del mapa. En PNG corresponde a 3780 píxeles por metro en cada eje, redondeados al entero más próximo. Cambiar sólo ese dato de densidad conserva el número de píxeles de la imagen. El tamaño en pantalla se fija con la correspondencia 1:1 y puede medir distintos centímetros en diferentes monitores.
+
+La cámara se desplaza sin variar la escala. Cuando cambia el espacio disponible, aparecen o se recortan casillas en los bordes. Con 960 × 640 px útiles entran 30 × 20 casillas completas si el origen coincide con la cuadrícula. Un panel que ocupe 320 px de ese ancho deja visibles 20 × 20. El terreno, las construcciones, los actores, las sombras, las señales de ruta y la niebla mantienen su registro.
+
+## Alcance por vista
+
+| Vista | Criterio de producción |
+|---|---|
+| Exploración | Escala fija en todos los biomas, facciones, direcciones y fotogramas. Incluye el exterior del castillo o refugio colocado sobre el mapa |
+| Castillo o refugio | Vista propia pendiente de definición, incluida su escala |
+| Batalla | Vista propia pendiente de definición, incluida su escala |
+
+El retrato del panel y los símbolos del minimapa son piezas de interfaz con dibujo propio. La ampliación del lector permite examinar bocetos y hacer anotaciones. Los ajustes de accesibilidad del navegador siguen disponibles.
 
 ## Escala y apoyo del héroe
 
-![Escala ambiental y estudio de posturas](../arte/jinete.png)
-
-### La escala del mapa
-
-A 100 %, una unidad equivale a un píxel de la ilustración. El caballo con jinete ocupa de 60 a 68 unidades de alto, de 88 a 96 con pendón. Apoyo entre los cascos, sombra de contacto de 24 por 9 y proyección suave hacia el sudeste. La cara se sugiere con una mancha. El retrato detallado se reserva al panel.
+![Estudio de posturas y pincelada. Para medir al jinete se usa la lámina acotada.](../arte/jinete.png)
 
 ### Igualar la pincelada
 
-El retrato del héroe admite más detalle que su representación en el mapa. Pintar el cuerpo a la escala del mundo, con grupos de luz de 2 a 4 unidades, como la corteza y las piedras vecinas. Preparar al mismo tiempo las escalas de 50, 100 y 200 % de todos los planos. Evitar afilar sólo al héroe o invertir la dirección de la luz al girar.
+El retrato del héroe admite más detalle que su representación en el mapa. La cara del jinete se sugiere con una mancha. Pintar el cuerpo a la escala del mundo, con grupos de luz de 2 a 4 unidades, como la corteza y las piedras vecinas. Producir una sola versión a tamaño final de cada pieza, con una única densidad de detalle para todas las capas. Evitar afilar sólo al héroe o invertir la dirección de la luz al girar.
 
 ### Prueba junto a la puerta
 
-En dos praderas distintas, fijar cámara, suelo, árbol y arco. Comparar quieto y al paso. Rechazar contorno blanco, sombras dobles, riendas más nítidas que una rama, cascos que patinan o capa invisible sobre la copa. Corregir primero escala, apoyo y valores de luz. Las poses son estudios, faltan los fotogramas finales.
+En dos praderas distintas, fijar cámara, suelo, árbol y arco. Comparar quieto y al paso. Rechazar contorno blanco, sombras dobles, riendas más nítidas que una rama, cascos que patinan o capa invisible sobre la copa. Corregir primero escala, apoyo y valores de luz. Comprobar las ocho direcciones con las mismas guías de altura. Las poses ilustradas son estudios previos a los fotogramas finales.
 
 ## Piezas de la ciudad
 
@@ -38,7 +67,7 @@ Fijar antes el recinto, el vano practicable y un acceso exterior. Puerta de al m
 
 ### Prueba de montaje
 
-Armar dos versiones con igual entrada y distinta cubierta. Al tocar el techo se selecciona la ciudad. Al tocar el hueco del arco se ofrece el acceso. Un travesaño por delante del caballo admite oclusión parcial. La puerta, el jinete y la escalera deben seguir leyéndose a media escala.
+Armar dos versiones con igual entrada y distinta cubierta. Al tocar el techo se selecciona la ciudad. Al tocar el hueco del arco se ofrece el acceso. Un travesaño por delante del caballo admite oclusión parcial. El vano mínimo de 76 px supera en 12 px la altura del jinete y queda 20 px por debajo de la punta del pendón. Al atravesarlo, el arco puede tapar parte del asta. Conservar el tamaño del héroe y el apoyo de sus cascos.
 
 ## Lugares e interacciones
 
@@ -60,13 +89,13 @@ Las marcas estimadas incluyen un signo de interrogación. La cobertura opaca de 
 
 ## Animación del desplazamiento
 
-Ocho direcciones pintadas, cada una con una postura quieta y seis fases de trote. Son 56 poses por montura, con capa y pendón registrados al mismo apoyo. Dos apoyos diagonales alternos, transferencia de peso y suspensión breve. Una zancada completa cubre dos casillas rectas. Avanzar una en 125 ms y una diagonal en 177 ms. Interpolar por distancia y terminar en reposo en la última dirección.
+Ocho direcciones pintadas, cada una con una postura quieta y seis fases de trote. Son 56 poses por montura, con capa y pendón registrados al mismo apoyo. Dos apoyos diagonales alternos, transferencia de peso y suspensión breve. Cada fotograma conserva el mismo lienzo y las cotas de 64 y 96 px respecto del apoyo local. Durante el trote se desplaza el conjunto, sin ajustar cada silueta a su caja de píxeles visibles. Una zancada completa cubre dos casillas rectas. Avanzar una en 125 ms y una diagonal en 177 ms. Interpolar por distancia y terminar en reposo en la última dirección.
 
 La visita y la bandera de captura duran hasta 240 ms, la actualización de cifras 180 ms y el cierre del día 320 ms. En movimiento reducido se muestra el resultado final sin transición. El estado se resuelve paso a paso antes de visualizar los efectos. Omitir la animación conserva los ingresos y los bloqueos. La vegetación, las aspas y el agua quedan estáticas en esta fase.
 
 ## Lectura de la costa
 
-En la [lámina de amarre](propiedades.md), los postes y el extremo del muelle indican dónde cabe el barco. La abertura del sendero muestra por dónde saldría el pasajero. La pared del este mantiene un perfil continuo, sin escalón ni plataforma. Conservar esos rasgos al reducir la imagen al tamaño de juego.
+En la [lámina de amarre](propiedades.md), los postes y el extremo del muelle indican dónde cabe el barco. La abertura del sendero muestra por dónde saldría el pasajero. La pared del este mantiene un perfil continuo, sin escalón ni plataforma. Conservar esos rasgos al producir la costa sobre la cuadrícula fija.
 
 | Estado observado al consultar el lado | Señal sobre el margen | Texto de la acción |
 |---|---|---|

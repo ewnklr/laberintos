@@ -28,7 +28,7 @@ CHAPTERS = {
     "Mundo y arte": [
         ("facciones", "Facciones", "flag", "heraldica", "Cuatro identidades visuales y sus entornos."),
         ("generacion", "Generación del mapa", "map", "desierto", "Semillas, geografía y variaciones."),
-        ("arte", "Referencias visuales", "image", "interfaz", "Cámara, escala, animación e interfaz."),
+        ("arte", "Referencias visuales", "image", "interfaz", "Escala fija, cámara, animación e interfaz."),
     ],
     "Referencia": [
         ("glosario", "Glosario técnico", "library", "naturaleza", "Definiciones del modelo de juego."),
@@ -41,8 +41,8 @@ GALLERY = {
     "comarca": "Mapa regional", "pradera": "Pradera", "tundra": "Tundra",
     "nieve": "Nieve", "desierto": "Desierto", "heraldica": "Emblemas",
     "ecotonos": "Transiciones", "caminos": "Caminos", "naturaleza": "Vegetación y relieve",
-    "jinete": "Héroe y montura", "despiece": "Módulos de ciudad", "lugares": "Lugares visitables",
-    "bienes": "Recursos y objetos", "interfaz": "Interfaz de juego",
+    "jinete": "Estudio de héroe y montura", "despiece": "Módulos de ciudad", "lugares": "Lugares visitables",
+    "bienes": "Recursos y objetos", "interfaz": "Estudio de interfaz",
     "amarre": "Dos márgenes de una misma casilla",
 }
 
@@ -64,6 +64,11 @@ def chapter(key, group):
     content = markdown.markdown(source.read_text(encoding="utf8"), extensions=["tables", "toc"])
     content = re.sub(r'<p><img alt="([^"]+)" src="\.\./arte/([a-z-]+)\.png" /></p>',
                      lambda m: picture(m[2], m[1]), content)
+    content = re.sub(r'<p><img alt="([^"]+)" src="\.\./web/escala\.svg" /></p>',
+                     r'<figure class="scale"><div tabindex="0" role="region" aria-label="Escala fija del mapa">'
+                     r'<img src="web/escala.svg" width="608" height="256" '
+                     r'alt="Héroe de 64 px, 96 con pendón, vano de 44 por 76 px y roble de 128 px.">'
+                     r'</div><figcaption>\1</figcaption></figure>', content)
     content = re.sub(r'href="(?:capitulos/)?([a-z]+)\.md"', r'href="#\1"', content)
     content = content.replace(' id="', f' id="{key}--')
     content = content.replace("<table>", '<div class="table-wrap" tabindex="0"><table>').replace("</table>", "</table></div>")

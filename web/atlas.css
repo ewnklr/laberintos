@@ -159,3 +159,9 @@ article .open-image[data-image="heraldica"] img{aspect-ratio:2}
   .collection .card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:46% 1fr;align-items:stretch;gap:0}
   .collection .card:last-child:nth-child(odd) img{height:100%;min-height:126px;object-fit:cover}
 }
+
+/* Las cotas del plano se leen a tamaño real incluso en un panel angosto. */
+.scale{max-width:610px}
+.scale>div{overflow-x:auto;border:1px solid #c8d1be;border-radius:8px}
+.scale img{display:block;max-width:none}
+.study-label{margin:-4px 0 10px;color:var(--dim);font-size:14px}

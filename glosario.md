@@ -203,3 +203,15 @@ _Evitar_: centro para indicar dónde plantar un árbol.
 **Retirarse del atraque**. Regresar al centro navegable adyacente y liberar el punto en la misma operación.
 
 Ver la [ficha de propiedades del terreno](capitulos/propiedades.md).
+
+## Escala de exploración
+
+**Escala fija 1:1**. Cada unidad del mapa ocupa un píxel del archivo final y un píxel CSS en la vista de exploración. La cámara puede desplazarse y mantiene esa relación.
+
+**PPI**. Píxeles por pulgada que declara el archivo ráster en cada eje. La convención de producción es 96 PPI. Los monitores pueden tener otras densidades físicas.
+
+**Píxel CSS**. Unidad de tamaño que usa la interfaz web. La pantalla puede emplear varios píxeles físicos para mostrarlo.
+
+**Área útil del mapa**. Parte de la ventana disponible para ver terreno después de descontar la interfaz. Su tamaño determina cuántas casillas se ven.
+
+**Cota del héroe**. Distancia vertical desde el apoyo entre los cascos hasta la coronilla o la punta del pendón. Excluye sombra y margen transparente. Ver [referencias visuales](capitulos/arte.md).

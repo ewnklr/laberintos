@@ -184,11 +184,11 @@ La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tabl
 
 ## Reglas de montaje
 
-- Un archivo por variante y dirección. Registrar identificador, versión, SHA-256, ancho, alto, límites alfa, apoyo en píxeles desde la esquina superior izquierda, tamaño en el mundo, terreno, clase, familia, huella relativa, accesos, conectores, orden de pintado, peso y estados compatibles. Registrar el punto de unión de la pieza hija y el que ofrece la pieza madre. Ambos deben coincidir tras situarlas.
+- Un archivo por variante y dirección. Registrar identificador, versión, SHA-256, vista, ancho y alto en píxeles, PPI por eje para archivos ráster, límites alfa, apoyo en píxeles desde la esquina superior izquierda, tamaño en el mundo, terreno, clase, familia, huella relativa, accesos, conectores, orden de pintado, peso y estados compatibles. Registrar el punto de unión de la pieza hija y el que ofrece la pieza madre. Ambos deben coincidir tras situarlas.
 - Una celda (x,y) tiene centro (32x + 16, 32y + 16) en unidades de mapa. El exterior del tablero nunca es destino. Los apoyos de árbol, roca pequeña bloqueante y actor quedan en su centro. Masa de roca grande y grieta alargada ocupan dos celdas contiguas. Los adornos carecen de huella bloqueante. Ninguna raíz sobre acceso, calzada, agua o punto de partida. El héroe ocupa temporalmente su propio destino.
 - El tablero de puente sustituye la superficie sobre agua en una hilera recta de hasta tres casillas. Permite entrar y salir sólo por sus dos extremos cardinales. Verificar ambos extremos antes de situarlo. Los puentes sobre el agua nunca admiten un salto diagonal. Los arcos de orilla y vallas dejan el vano libre. Los caminos sobre suelo firme permiten al jinete salir al campo.
 - Producir cada orientación con idéntica luz. Una máscara por dirección de empalme. Los canales de lecho, rodadura y banquina se recortan con el mismo perfil en los dos lados del empalme. En una intersección de tres suelos recortar las máscaras por prioridad antes de mezclar, sin sumar opacidades dos veces. El borde exterior prolonga la textura bajo el marco.
-- No voltear, deformar ni recolorear al cargar. La talla permitida pertenece a la receta y se conserva por instancia. Un recorte transparente deja al menos 6 % libre a cada borde. Las sombras se componen por separado. El panel, las marcas de alcance y las luces de visita quedan fuera del cálculo de tránsito. El umbral y su señal se pueden seleccionar por teclado aunque se oculte su volumen.
+- No voltear, deformar ni recolorear al cargar. La variante fija las dimensiones de la pieza antes de colocarla. El héroe conserva las mismas cotas en todas sus variantes. Un recorte transparente deja al menos 6 % libre a cada borde. Las sombras se componen por separado. El panel, las marcas de alcance y las luces de visita quedan fuera del cálculo de tránsito. El umbral y su señal se pueden seleccionar por teclado aunque se oculte su volumen.
 
 ## Piezas de acceso costero
 
@@ -200,3 +200,20 @@ La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tabl
 | `interfaz.amarre` | Indicador de acceso | interfaz | Representa el estado observado del lado y la acción | ancla, cabo, huellas |
 
 La receta de la [lámina de amarre](propiedades.md) combina muelle → `costa.muelle`, poste → `costa.poste` y barco → `actor.barco`. El margen este de la ilustración usa pared → `relieve.cantil`. Una ribera natural amarrable puede usar sólo un poste. La colisión y la profundidad se fijan antes de elegir la variante visual.
+
+## Plantilla del héroe de exploración
+
+El [plano de escala fija](arte.md) rige en cada entrega de la receta **heroe**, incluidas las pruebas junto a otras piezas del mapa. La densidad de todos los archivos ráster de exploración es 96 PPI en ambos ejes.
+
+- Usar un lienzo transparente de 128 × 128 px por fotograma. Origen arriba a la izquierda, eje vertical hacia abajo. El apoyo local entre los cascos está en (64, 112). La coronilla queda en y = 48 y la punta del asta en y = 16. El ancho visible depende de la orientación del caballo.
+- Registrar montura, jinete, capa y pendón sobre el mismo lienzo y apoyo. Dejar al menos 8 px transparentes por borde. Medir el conjunto antes de superponer copas o arcos. Componer la sombra de contacto de 24 × 9 px por separado.
+- En reposo, alinear el apoyo con el centro de la casilla. Por ejemplo, para (3, 5) el centro es (112, 176). La esquina superior izquierda del lienzo queda en (48, 64), la coronilla en y = 112 y el extremo del asta en y = 80. La figura sigue ocupando una casilla.
+- Al variar dirección, terreno, facción, postura o semilla conservar cotas, apoyo y escala. Rechazar recortes automáticos, estiramientos, ajustes al ancho disponible y cambios de tamaño para compensar una puerta baja.
+
+### Encargo de arte para el mapa
+
+Componer a tamaño final con casillas de 32 × 32 px. Mantener 64 px entre cascos y coronilla y 96 px entre cascos y punta del pendón. Entregar a 96 PPI. Conservar estas medidas al variar el encuadre o añadir la interfaz. Usar la ilustración de concepto para la luz, el material y la pincelada. Comprobar las proporciones con el plano acotado.
+
+### Control de entrega
+
+Revisar la pieza en reposo y al paso dentro de una escena a tamaño final, junto a un árbol y una entrada. Exigir coordenadas de apoyo y cotas en la ficha de cada fotograma. Para PNG comprobar el bloque `pHYs` con 3780 píxeles por metro en ambos ejes y unidad metro. Se rechazan archivos con medidas incorrectas o sin la densidad especificada. Las láminas de concepto previas quedan fuera del catálogo de sprites aprobados.

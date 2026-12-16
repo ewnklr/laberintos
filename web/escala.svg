@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="608" height="256" viewBox="0 0 608 256">
+  <title>Escala fija de exploración</title>
+  <desc>Casillas de 32 píxeles. Desde los cascos, 64 hasta la coronilla y 96 hasta la punta del pendón. Vano de 44 por 76 y roble de 128 de alto. Apoyos en la línea de suelo a 176 píxeles.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M.5 32V.5H32" fill="none" stroke="#bfcabc" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="stone" width="24" height="16" patternUnits="userSpaceOnUse">
+      <rect width="24" height="16" fill="#c0b594"/>
+      <path d="M0 0H24M0 8H24M12 0V8M0 8V16" stroke="#8e876e" stroke-width="1.2"/>
+      <path d="M1 1H10M13 1H22M2 9H21" stroke="#ede4c7"/>
+    </pattern>
+    <style>
+      text { font-family: "Arial", "Liberation Sans", sans-serif; fill:#234b43; text-anchor:middle }
+      .measure { stroke:#8c4e20; stroke-width:1.3; fill:none }
+      .guide { stroke:#967856; stroke-dasharray:3 3; fill:none }
+      .value { font-size:13px; font-weight:700 }
+      .value text { fill:#814a20 }
+      .name {font-size:15px; font-weight:700}
+      .detail {font-size:13px}
+    </style>
+  </defs>
+  <rect width="608" height="256" fill="#f3f4ea"/>
+  <rect width="608" height="192" fill="url(#grid)"/>
+  <rect y="192" width="608" height="64" fill="#e6ecdf"/>
+  <path d="M0 176H608" stroke="#54726a"/>
+  <rect x="96" y="160" width="32" height="32" fill="#d9aa46" fill-opacity=".21" stroke="#ae7519"/>
+  <g class="guide">
+    <path d="M26 80H127M111 112H169M236 100H282M400 48H495"/>
+    <path d="M282 177V186M326 177V186"/>
+  </g>
+  <g class="measure">
+    <path d="M21 80H31M26 80V176M21 176H31M164 112H174M169 112V176M164 176H174"/>
+    <path d="M231 100H241M236 100V176M231 176H241M282 180V190M282 185H326M326 180V190"/>
+    <path d="M395 48H405M400 48V176M395 176H405"/>
+  </g>
+  <g class="value">
+    <text x="26" y="72">96</text><text x="169" y="104">64</text>
+    <text x="236" y="92">76</text><text x="341" y="189">44</text><text x="400" y="40">128</text>
+  </g>
+  <g id="rider" transform="translate(112 176)">
+    <ellipse id="contact" rx="12" ry="4.5" fill="#4c4838" opacity=".4"/>
+    <path fill="#2f302a" d="M-17 -25L-13 -18 -18 -9 -16 -2 -12 -1 -14 -9 -6 -20Z M11 -25L15 -14 12 -6 15 -1 19 -1 15 -7 20 -17 17 -30Z"/>
+    <path fill="#513427" d="M-20 -34Q-32 -38 -34 -25T-43 -16Q-33 -10 -29 -23T-19 -29Z"/>
+    <path fill="#985736" stroke="#513427" stroke-width="1.5" stroke-linejoin="round" d="M-24 -30Q-21 -39 -9 -35Q8 -31 17 -43L23 -52 25 -46 30 -50 30 -44 38 -34Q37 -29 33 -30L25 -34 20 -19 27 -9 30 -3 27 -3 21 -12 14 -18 8 -25Q0 -19 -10 -23L-16 -18 -23 -5 -22 -1 -26 -1 -26 -6 -21 -20Q-28 -24 -24 -30Z"/>
+    <path fill="#e8ae65" d="M-23 -29Q-20 -37 -12 -34L-10 -32Q-19 -33 -23 -26Z M9 -30L22 -46 28 -44 24 -40 17 -30 15 -24Z"/>
+    <path fill="#3b3328" d="M6 -35Q13 -47 22 -47L19 -41 10 -31Z M32 -32L36 -35 38 -33 36 -30Z M27 -4L30 -5 33 0H27Z M-27 0L-26 -4 -23 -4 -20 0Z"/>
+    <path d="M-15 -35L10 -36 8 -22 -3 -18 -16 -23Z" fill="#254e62" stroke="#f7ca6e" stroke-width="1.3"/>
+    <path d="M-3 -37L7 -34 5 -19 10 -17 1 -17 0 -31 -9 -32Z" fill="#402e22"/>
+    <path d="M-5 -55L-13 -43 -27 -38 -17 -36 -4 -40Z" fill="#285971"/>
+    <path d="M-6 -56L2 -55 6 -38 -10 -36 -11 -49Z" fill="#274962" stroke="#193548"/>
+    <path d="M-10 -50L-6 -55 0 -54 -3 -46 -6 -43Z" fill="#90a6a7"/>
+    <path d="M-9 -39L5 -42M-2 -53L6 -45 15 -47" stroke="#e6b65b" stroke-width="3" fill="none"/>
+    <path d="M15 -45Q30 -30 34 -36M27 -44L31 -34" fill="none" stroke="#463323"/>
+    <path d="M-5 -61L2 -61 2 -57 -1 -54 -5 -56Z" fill="#c78e59"/>
+    <path d="M-7 -57V-61L-4 -64H0L3 -61V-59H-2L-3 -55Z" fill="#354f59"/>
+    <path d="M-6 -60L-3 -63H0L2 -61Z" fill="#d6dfd2"/>
+    <path d="M15 -38V-93" stroke="#7a4821" stroke-width="2"/>
+    <path d="M15 -96L17 -92 15 -90 13 -92Z" fill="#b3791f"/>
+    <path d="M14 -90C4 -96 -6 -83 -21 -88L-12 -80 -20 -71C-4 -63 5 -81 14 -75Z" fill="#205878" stroke="#be8834" stroke-width="1.2"/>
+    <path d="M2 -87L4 -83 8 -82 4 -80 2 -77 0 -80 -4 -81 0 -83Z" fill="#f7d37e"/>
+  </g>
+  <g id="gate" transform="translate(304 176)">
+    <path fill="url(#stone)" stroke="#776b51" stroke-width="1.5" d="M-45 0V-92H-39V-102H-29V-92H-20V-102H-10V-92H-5V-102H5V-92H10V-102H20V-92H29V-102H39V-92H45V0H22V-54A22 22 0 0 0 -22 -54V0Z"/>
+    <path d="M-46 -89H46M-46 -85H46M-45 -4H-22M22 -4H45" stroke="#776b51" stroke-width="3"/>
+    <path d="M-26 0V-54A26 26 0 0 1 26 -54V0" stroke="#776b51" stroke-width="9" fill="none"/>
+    <path d="M-26 0V-54A26 26 0 0 1 26 -54V0" stroke="#eee1b9" stroke-dasharray="9 1.4" stroke-width="7" fill="none"/>
+    <path d="M-45 -84V-6L-35 -9V-81ZM32 -84V-6L45 -6V-84Z" fill="#544f40" opacity=".18"/>
+    <path d="M-38 -69V-57M38 -69V-57" stroke="#554b3a" stroke-width="4"/>
+    <path d="M-6 -82H6L4 -76H-4Z" fill="#ead094"/>
+    <path d="M-22 0V-54A22 22 0 0 1 22 -54V0" fill="none" stroke="#804a25"/>
+  </g>
+  <g id="oak" transform="translate(496 176)">
+    <ellipse rx="32" ry="5" fill="#c6cbb2"/>
+    <path d="M-20 0Q-6 -9 -9 -37L-29 -63 -12 -54 -4 -44 -4 -78 5 -63 7 -47 27 -71 22 -51 6 -35Q5 -6 20 0L2 -4 -3 0 -5 -4Z" fill="#6c502e"/>
+    <path d="M-13 -4L-6 -17 -7 -40 -3 -37 -3 -15Z" fill="#af874a"/>
+    <path d="M-39 -49Q-60 -52 -49 -71Q-64 -90 -44 -97Q-45 -116 -25 -113Q-15 -128 -5 -128H5Q22 -128 24 -115Q43 -119 49 -98Q64 -92 55 -77Q68 -57 48 -54Q43 -38 24 -46Q13 -37 3 -51Q-16 -41 -23 -50Z" fill="#254f3a"/>
+    <path d="M-45 -64Q-58 -79 -43 -89Q-50 -103 -36 -106Q-32 -119 -14 -113Q-12 -127 6 -126Q19 -125 21 -112Q45 -113 40 -97Q58 -89 43 -78Q34 -66 24 -72Q16 -55 -3 -65Q-16 -50 -26 -65Z" fill="#54743e"/>
+    <path d="M-49 -84Q-47 -100 -36 -99Q-40 -113 -22 -109Q-13 -126 5 -125L17 -115 5 -116 2 -109 -14 -112 -18 -101 -34 -98 -37 -90Z M-21 -81Q-17 -103 -2 -100Q8 -108 21 -94L9 -96 -4 -89 -9 -91Z M22 -81L33 -92 40 -86 28 -82Z" fill="#99a351"/>
+    <path d="M-35 -103L-21 -108 -23 -103ZM-12 -117L-2 -123 4 -120 -5 -119ZM-39 -92L-43 -86 -45 -91ZM-14 -91L-6 -97 -3 -94Z" fill="#d5c67b"/>
+  </g>
+  <g fill="#9d511e" stroke="#fff" stroke-width="1.5">
+    <circle cx="112" cy="176" r="3.5"/><circle cx="304" cy="176" r="3.5"/><circle cx="496" cy="176" r="3.5"/>
+  </g>
+  <g class="name"><text x="112" y="217">Héroe montado</text><text x="304" y="217">Vano mínimo</text><text x="496" y="217">Roble de referencia</text></g>
+  <g class="detail"><text x="112" y="238">64 px / 96 con pendón</text><text x="304" y="238">44 × 76 px</text><text x="496" y="238">128 px</text></g>
+</svg>
