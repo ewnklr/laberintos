@@ -42,12 +42,12 @@ class CoastPlateTests(TestCase):
             self.assertEqual((svg.get("width"), svg.get("height")), ("736", "480"))
             self.assertEqual(svg.get("viewBox"), "0 0 736 480")
         actors = {node.get("href"): tuple(int(node.get(k)) for k in ("x", "y", "width", "height"))
-                  for node in scene.findall("{*}image")}
+                  for node in scene.findall(".//{*}image")}
         self.assertEqual(actors["web/costa/jinete.png"], (400-64, 368-112, 128, 128))
         self.assertEqual(actors["web/costa/barco.png"], (368-48, 176-73, 96, 96))
-        shadow = scene.find("{*}ellipse[@cy='368']")
+        shadow = scene.find(".//{*}ellipse[@cy='368']")
         self.assertEqual((shadow.get("cx"), shadow.get("rx"), shadow.get("ry")), ("400", "12", "4.5"))
-        pier = scene.find("{*}g[@id='muelle']")
+        pier = scene.find(".//{*}g[@id='muelle']")
         self.assertEqual(pier.get("transform"), f"translate({11*32} {6*32})")
         self.assertEqual(len(pier.findall("{*}use[@href='#pilon']")), 4)
         self.assertIsNotNone(pier.find("{*}use[@href='#ancla']"))

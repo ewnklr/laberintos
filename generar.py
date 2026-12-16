@@ -5,6 +5,8 @@ import re
 
 import markdown
 
+from storyboard import storyboard
+
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = {
     "Introducción": [
@@ -125,7 +127,7 @@ def render():
     gallery = "".join(picture(key, escape(caption)) for key, caption in GALLERY.items() if key != "amarre")
     template = (ROOT / "web/atlas.html").read_text(encoding="utf8")
     values = {"NAV": "".join(navigation), "HOME": "".join([home[1],home[0],*home[2:]]), "PAGES": "\n".join(chapters),
-              "LITORAL": coast_reader(), "AMARRE": picture("amarre", GALLERY["amarre"]),
+              "STORYBOARD": storyboard(ROOT, GALLERY), "LITORAL": coast_reader(), "AMARRE": picture("amarre", GALLERY["amarre"]),
               "GALLERY": gallery, "ICONS": (ROOT / "web/iconos.svg").read_text(encoding="utf8")}
     return re.sub(r"\{\{([A-Z]+)}}", lambda m: values[m[1]], template)
 

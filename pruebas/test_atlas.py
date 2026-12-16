@@ -51,7 +51,7 @@ class AtlasTests(TestCase):
         sources = {p.stem for p in (ROOT / "capitulos").glob("*.md")} | {"glosario"}
         keys = {chapter[0] for section in CHAPTERS.values() for chapter in section}
         self.assertEqual(keys, sources)
-        self.assertCountEqual(self.refs.articles, keys | {"inicio", "laminas"})
+        self.assertCountEqual(self.refs.articles, keys | {"inicio", "laminas", "storyboard"})
         self.assertNotIn("{{", self.document)
 
     def test_markdown_links(self):

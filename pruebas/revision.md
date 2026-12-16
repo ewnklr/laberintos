@@ -4,6 +4,13 @@ Usar un perfil de prueba con almacenamiento local habilitado. El lector aprueba 
 
 | Prueba | Procedimiento | Resultado esperado |
 |---|---|---|
+| Índice del storyboard | Abrir Storyboard desde el menú a 320, 390 y 1280 px. Filtrar Assets, abrir Madera y volver con Índice | Se conserva el filtro y el foco regresa a la pieza. Las cinco categorías de navegación, incluida Todas, están al alcance sin desbordar el documento |
+| Búsqueda desde una pieza | Desde Amarre, buscar Recursos y elegir el encabezado del Storyboard | El foco se sitúa sobre Recursos |
+| Encuadre manual | Desplazarse hasta la izquierda en Amarre a 320 px y pasar a 390 px. Abrir el plano siguiente | Se conserva a la vista el borde de la costa. Una anotación elegida desde Notas tiene precedencia sobre el encuadre manual |
+| Secuencia | Pasar de Aproximación a Amarre, Salida a tierra y Camino al interior. Pasar a otras costas | El barco se acerca y queda unido al poste, el jinete aparece en tierra. Las escenas mantienen escala y desplazamiento. La plataforma ocupa 32 × 32 px |
+| Comentarios | Marcar una zona por arrastre y otra por dos esquinas. Editar, redibujar y cancelar. Recargar y abrir la referencia desde Notas | Las dos marcas se corresponden con sus cajas, cada edición conserva una única nota. Cancelar deja intacta la anterior. Las notas de otras piezas quedan separadas |
+| Teclado y escala | En Amarre, pulsar Centrar, Marcar zona, Mayús con izquierda y tres veces arriba, Enter, Mayús dos veces a la derecha y dos abajo, Enter | La zona empieza en (352, 192) y mide 32 × 32 px. Al volver a la nota con otra anchura se mantiene sobre el muelle |
+| Pantallas y animaciones | Comprobar el cierre del día 2 y anotar la referencia de trote | Los saldos coinciden con el caso de dos días. La animación está pendiente y admite anotaciones estáticas |
 | Navegación | Abrir Agua y litoral, entrar en Agua congelada y cruces, visitar otro tema y volver | Se recupera la sección seleccionada |
 | Búsqueda | Escribir «laminas» sin tilde, confirmar el primer resultado y repetir con «excavacion» | Se abren la galería y el capítulo o fragmento coincidente |
 | Glosario | Buscar «fiordo» y «obstaculo» | Se encuentran la definición y sus usos en la geografía |

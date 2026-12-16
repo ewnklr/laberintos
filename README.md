@@ -18,6 +18,16 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 - Abrir una lámina, pulsar **Marcar punto** y señalar el detalle con el cursor o el dedo. También se puede mover la marca con las flechas y confirmar con Enter.
 - Usar **Notas** para volver a una referencia, copiar los comentarios o descargarlos. Las notas se guardan en el navegador para la dirección utilizada. No se sincronizan con el repositorio ni con otros dispositivos.
 
+## Storyboard
+
+En el [índice visual](http://127.0.0.1:5091/#storyboard), filtrar por Escenas, Assets, Pantallas o Animaciones. Los planos del muelle forman una secuencia. Las pantallas son propuestas de composición. Las animaciones tienen referencias estáticas pendientes de producción.
+
+1. Abrir una pieza y pulsar **Marcar zona**. Arrastrar o señalar dos esquinas. Con teclado, mover el cursor con las flechas, usar Mayús para pasos de 16 px y confirmar cada esquina con Enter. Escape cancela.
+2. Escribir el comentario y guardar. Pulsar su número para leerlo o la caja de texto para localizar la zona. **Editar** cambia el texto y **Redibujar** reemplaza el rectángulo al guardar.
+3. Usar **Notas** para volver a la pieza, copiar las observaciones o descargar el archivo JSON. **Copiar enlace** sólo comparte la referencia visual. Los comentarios permanecen en el navegador y la dirección donde se crearon.
+
+El catálogo se compone en `storyboard.py`. Cada pieza conserva su clave al reordenarse. Una nueva composición incompatible debe recibir otra clave. Las anotaciones guardan el identificador, la referencia y un rectángulo `box` con origen superior izquierdo, coordenadas `x`, `y` y dimensiones `w`, `h`. Las escenas usan el lienzo de 736 × 480 px, las piezas del mapa una mesa de 224 × 192 px con el sprite centrado a escala nativa y los estudios las dimensiones originales de cada imagen o recorte.
+
 ## Consultar sin gastar movimiento
 
 Abrir [Consulta del mapa](http://127.0.0.1:5091/#consulta). Probar el recorrido al molino y cambiar a Barco para comparar agua y muelle. La lámina sólo mantiene la selección de lectura. No ejecuta órdenes ni guarda una partida.
