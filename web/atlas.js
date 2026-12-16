@@ -458,9 +458,7 @@ function fitCoast() {
 coastWindow.addEventListener("scroll", () => {
   const {scrollLeft,clientWidth} = coastWindow;
   const width = $("#escena").offsetWidth;
-  if (clientWidth && Math.abs(scrollLeft - coastOffset(coastFocus,width,clientWidth)) > 1) {
-    coastFocus = (scrollLeft + clientWidth/2) * 100/width;
-  }
+  coastFocus = focusAfterScroll(coastFocus,width,coastWidth,clientWidth,scrollLeft);
 });
 new ResizeObserver(fitCoast).observe(coastWindow);
 try {

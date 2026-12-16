@@ -6,4 +6,11 @@ function coastOffset(percent, width, visible) {
   return Math.max(0, Math.min(width - visible, centered));
 }
 
-if (typeof module !== "undefined") module.exports = {coastOffset};
+// Un evento pendiente del encuadre anterior puede llegar antes del nuevo tamaño.
+function focusAfterScroll(percent, width, previousWidth, visible, left) {
+  if (!visible || visible !== previousWidth) return percent;
+  if (Math.abs(left - coastOffset(percent,width,visible)) <= 1) return percent;
+  return (left + visible/2) * 100/width;
+}
+
+if (typeof module !== "undefined") module.exports = {coastOffset, focusAfterScroll};
