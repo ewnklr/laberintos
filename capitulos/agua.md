@@ -41,11 +41,11 @@ Las plantillas de delta y estuario representan dos perfiles diferenciables a esc
 | Paso sobre hielo habilitado | 4 PM recto y 5 en diagonal legal | No cruza | Superficie compacta y marcas de paso |
 | Puente habilitado | 1 PM axial | Sólo si enlaza dos extremos de camino | Tablero, estribos y dos bocas |
 
-El hielo describe el estado del agua. Para cruzarlo se necesita un paso explícito con continuidad entre orillas. El hielo visual carece de efecto mecánico por sí solo. En esta etapa el estado se fija al generar el escenario. Los [permisos de aproximación y amarre](propiedades.md) se especifican por margen. La navegación jugable, los deshielos diarios y la rotura dinámica del hielo quedan fuera de esta edición.
+El hielo describe el estado del agua. Para cruzarlo se necesita un paso explícito con continuidad entre orillas. El hielo visual carece de efecto mecánico por sí solo. En esta etapa el estado se fija al generar el escenario. El [muelle](propiedades.md) identifica la casilla donde amarrar. La navegación jugable, los deshielos diarios y la rotura dinámica del hielo quedan fuera de esta edición.
 
 ## Unión entre dos márgenes
 
-Cada lado compartido entre tierra y agua tiene un único perfil de costa. Se combinan suelo de la margen, pendiente, tipo de agua, estado y orientación. El par ordenado de coordenadas y la semilla de apariencia fijan el dibujo. Sólo una pieza compone la costura. La superficie de agua conserva su continuidad al cambiar el suelo vecino.
+La unión gráfica entre tierra y agua combina suelo, pendiente, tipo de agua, estado y orientación. Los bordes se dibujan según los vecinos y nunca asignan permisos de interacción. El par ordenado de coordenadas y la semilla de apariencia fijan el dibujo. Sólo una pieza compone la costura. La superficie de agua conserva su continuidad al cambiar el suelo vecino.
 
 En un río entre pradera y desierto, el lado oeste puede llevar juncos y el este arena. Dentro de la curva se reserva una margen de sedimento y el lado escarpado admite roca. Nunca se siembra una planta en el tablero del puente ni se extiende la arena al centro del canal para permitir el cruce.
 
@@ -55,6 +55,6 @@ Un volcán sería una forma de relieve con cráter y laderas. La lava sería una
 
 ## Acceso desde el agua
 
-La forma geográfica orienta la siembra de [márgenes amarrables](propiedades.md). En un fiordo, un rellano puede servir de atraque entre dos paredes inaccesibles. En el desierto dos playas de arena idéntica pueden diferir por un banco sumergido. En un delta se comprueba cada brazo hasta su desembocadura. En un estuario, que el canal sea profundo permite pasar por él, aunque ambas orillas sean demasiado someras para cierto barco.
+En un fiordo sólo cabe un [muelle](propiedades.md) si hay un rellano suficiente para su [reserva de 3 × 3](generacion.md) entre las paredes. En el desierto la playa se puede recorrer por tierra, pero sólo los tablones y el ancla identifican el lugar de amarre. En un delta se comprueba cada brazo hasta su desembocadura. En un estuario la variación de profundidad da riqueza al dibujo sin introducir restricciones invisibles.
 
-Una costa no amarrable carece de punto de contacto, incluso para un bote de poco calado. La casilla de agua que tiene delante conserva las condiciones de navegación que le correspondan. Una ribera amarrable junto al hielo puede quedar inutilizable sin perder su clasificación.
+Todo barco puede navegar por agua abierta libre. La costa sin muelle impide incluso arrimar el barco. En la costa amarrable se elige el muelle entero. Si el hielo corta la conexión naval prevista, se descarta ese emplazamiento durante la generación.

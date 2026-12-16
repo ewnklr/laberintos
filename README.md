@@ -18,6 +18,10 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 - Abrir una lámina, pulsar **Marcar punto** y señalar el detalle con el cursor o el dedo. También se puede mover la marca con las flechas y confirmar con Enter.
 - Usar **Notas** para volver a una referencia, copiar los comentarios o descargarlos. Las notas se guardan en el navegador para la dirección utilizada. No se sincronizan con el repositorio ni con otros dispositivos.
 
+## Lectura del terreno
+
+En [Propiedades del terreno](http://127.0.0.1:5091/#propiedades) se puede comprobar la lectura del mapa a escala fija. Identificar el muelle y el agua de llegada antes de desplegar la respuesta. La opción **Ver sin color** permite comprobar si las siluetas bastan para orientarse. **Ver reserva de 3 × 3** muestra el espacio que se debe proteger al [colocar el muelle](capitulos/generacion.md).
+
 ## Escala de producción
 
 Consultar la [lámina acotada del mapa](http://127.0.0.1:5091/#arte--la-escala-del-mapa) y la [especificación visual](capitulos/arte.md). La exploración usa una única escala 1:1. Las casillas miden 32 × 32 px y el héroe montado 64 px, 96 px con pendón. La densidad de los archivos ráster de producción es de 96 PPI en cada eje. Las ilustraciones de concepto de `arte/` se conservan como estudios, sin valor de medición.

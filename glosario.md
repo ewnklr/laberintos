@@ -154,15 +154,17 @@ _Evitar_: centro para indicar dónde plantar un árbol.
 
 **Zona**. Área de extensión variable a la que se asignan condiciones de terreno, clima, relieve y población de objetos.
 
-**Relieve**. Forma del terreno que condiciona los bordes transitables, las pendientes y los lugares compatibles.
+**Relieve**. Forma del terreno que condiciona las casillas transitables, las pendientes y los lugares compatibles.
 
 **Obstáculo**. Restricción de paso para un tipo de viajero sobre una casilla o una conexión concreta.
+
+**Reserva de colocación**. Espacio que debe quedar disponible para que un objeto se pueda usar. El muelle ocupa una casilla de tierra y requiere una [reserva de 3 × 3](capitulos/generacion.md) sin obstáculos ni otras interacciones. Un camino es compatible.
 
 **Corredor**. Secuencia reservada de casillas entre dos zonas que debe permanecer libre de bloqueos incompatibles.
 
 **Cuerpo de agua**. Extensión conectada de agua con identidad y propiedades comunes que puede tocar varias zonas.
 
-**Margen**. Lado de una casilla terrestre en contacto con agua. Sus materiales dependen del terreno y la pendiente locales.
+**Margen**. Lado de una casilla terrestre en contacto con agua. Sus materiales dependen del terreno y la pendiente locales. Es una referencia gráfica. Las interacciones corresponden a la casilla.
 
 **Litoral**. Conjunto de márgenes y formas de contacto entre la tierra y un cuerpo de agua.
 
@@ -182,27 +184,29 @@ _Evitar_: centro para indicar dónde plantar un árbol.
 
 **Objeto del mapa**. Instancia o conjunto situado en el escenario, con una posición y una función. Una mina ocupa una huella y ofrece una visita en su acceso.
 
-**Perfil de movilidad**. Conjunto de condiciones que un actor necesita para usar una superficie o conexión. Por ejemplo, un carro exige continuidad de camino y un barco requiere profundidad suficiente.
+**Perfil de movilidad**. Conjunto de condiciones que un actor necesita para usar una superficie o conexión. Por ejemplo, un carro exige continuidad de camino y un barco requiere agua abierta libre.
 
 **Permiso de paso**. Autorización para cruzar una conexión desde un origen en un modo de desplazamiento determinado. El coste se calcula después de comprobar el permiso.
 
-**Costa amarrable**. Margen con un punto de atraque declarado. La disponibilidad depende del barco, el agua y la ocupación actual.
+**Costa amarrable**. Casilla terrestre con muelle. Tiene una única casilla de agua frente a la plataforma.
 
-**Costa no amarrable**. Margen que prohíbe el contacto del barco con tierra. El tránsito por el canal contiguo se evalúa por separado.
+**Costa no amarrable**. Casilla de costa sin muelle. Impide arrimar el barco, aunque se pueda navegar por delante.
 
-**Punto de atraque**. Posición de contacto asociada a un único lado de costa. Se distingue del centro de la casilla de agua.
+**Muelle**. Destino de amarre y desembarco identificado por tablones, cuatro postes y un ancla. Tiene una sola plaza para barcos y una casilla de tierra para el pasajero.
 
-**Calado**. Profundidad que necesita una embarcación para transitar por el canal y aproximarse al punto de atraque.
+**Calado**. Profundidad que necesita una embarcación. En esta edición, todos los barcos comparten la misma red de agua abierta.
 
-**Arrimar**. Llevar el barco desde el centro de agua hasta el punto de atraque y reservarlo.
+**Arrimar**. Aproximar el barco al muelle dentro de la orden de amarre. Mantiene la posición lógica en el agua.
 
-**Amarrar**. Sujetar el barco ya arrimado. El punto queda ocupado por esa embarcación.
+**Amarrar**. Ocupar la plaza del muelle elegido. El barco permanece en la casilla de agua desde la que llegó.
 
-**Desembarcar**. Transferir a un pasajero desde el barco amarrado hasta la salida terrestre habilitada para ese margen.
+**Desembarcar**. Pasar al pasajero desde el barco amarrado a la casilla terrestre del muelle cuando está libre.
 
-**Retirarse del atraque**. Regresar al centro navegable adyacente y liberar el punto en la misma operación.
+**Zarpar**. Dejar el amarre al completar el primer paso por agua desde la posición del barco.
 
 Ver la [ficha de propiedades del terreno](capitulos/propiedades.md).
+
+**Perfil de uso**. Funciones reconocibles de una casilla para un actor dado. Se mantienen con independencia de la dirección de llegada. Un cierre temporal o la presencia de otro actor pueden limitar la disponibilidad.
 
 ## Escala de exploración
 

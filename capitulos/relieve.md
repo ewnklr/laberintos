@@ -1,6 +1,6 @@
 # Relieve y obstáculos
 
-Una montaña es una forma del relieve. Las [propiedades del terreno](propiedades.md) definen los usos de cada casilla y de sus lados. **Obstáculo** describe su efecto sobre un movimiento concreto. El mismo macizo puede bloquear varias casillas, contener una mina visitable y dejar abierto un paso de montaña.
+Una montaña es una forma del relieve. Las [propiedades del terreno](propiedades.md) definen los usos de cada casilla. **Obstáculo** describe su efecto sobre un movimiento concreto. El mismo macizo puede bloquear varias casillas, contener una mina visitable y dejar abierto un paso de montaña.
 
 ![Relieve montañoso, sendero y acceso a una mina. El recorrido válido debe definirse por casillas.](../arte/montanas.png)
 
@@ -16,22 +16,22 @@ Una montaña es una forma del relieve. Las [propiedades del terreno](propiedades
 | Instancia | Árbol, carga, mina o ciudad | Qué ocupa, qué oculta y qué acción ofrece |
 | Conocimiento | Desconocida, visible o recordada | Qué puede consultar ese jugador |
 
-No se deduce la colisión de los píxeles del dibujo. La huella ocupa casillas, el borde puede bloquear una dirección y el volumen puede ocultar imágenes vecinas. Una copa que tapa visualmente una casilla no limita la visión estratégica de esta edición.
+No se deduce la colisión de los píxeles del dibujo. La huella bloquea casillas completas y el volumen puede ocultar imágenes vecinas. Un paso se reconoce por el hueco visible entre las huellas. Una copa que tapa visualmente una casilla no limita la visión estratégica de esta edición.
 
 ## Tipos de restricción
 
 | Elemento | Héroe | Carro | Interacción |
 |---|---|---|---|
 | Cima o roca maciza | Huella bloqueada | Bloqueado | Inspección |
-| Acantilado | Bloquea cruzar su borde | Igual | Se puede rodear si existe paso |
+| Acantilado | Casilla de roca bloqueada | Igual | Se puede rodear si existe paso |
 | Paso de montaña | Coste de su superficie | Sólo por camino continuo | Tránsito |
-| Desfiladero | Sólo por las entradas declaradas | Exige además vía compatible | Tránsito |
+| Desfiladero | Por el corredor visible entre las paredes | Exige además vía compatible | Tránsito |
 | Mina en ladera | La roca bloquea, el acceso es libre | Acceso por camino | Visitar y capturar |
 | Pantano | Coste alto | Exige tablones conectados | Tránsito |
 | Árbol | El tronco bloquea | El tronco bloquea | Inspección |
 | Hierba o flores | Conserva el coste del suelo | Conserva la vía si existe | Decoración |
 | Carga dispersa | Permite entrar y recoger | No abre una vía | Recogida |
-| Laguna, mar o río | Bloqueo salvo cruce habilitado | Sólo puente apto | Inspección |
+| Laguna, mar o río | Bloqueo salvo cruce habilitado | Sólo puente apto | Agua abierta para barcos, muelle para desembarcar |
 
 ## Montaña, cordillera y paso
 

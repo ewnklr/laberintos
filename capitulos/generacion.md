@@ -26,7 +26,7 @@ Cada zona declara el terreno base, la cota relativa, la humedad, la temperatura,
 - Sembrar primero los objetos obligatorios y las conexiones. Elegir una casilla únicamente entre candidatos compatibles. Si no hay ninguno, reintentar la zona o rechazar el mapa, sin saltarse una condición obligatoria.
 - Una mina puede anclarse al pie de una ladera y necesita un acceso libre. Un molino requiere suelo firme y espacio para su huella. Las palmeras del desierto sólo se siembran cerca de agua dulce u oasis. Ninguna raíz cierra un acceso reservado.
 - Trazar el agua desde la cuenca hasta su destino. Reservar los brazos de un delta antes de distribuir las islas. En un estuario reservar la salida ancha al mar. Una entrada de fiordo debe seguir conectada al mar entre flancos de relieve alto.
-- Resolver cada margen por separado y aplicar la congelación sólo en zonas compatibles. Comprobar continuidad de los pasos sobre hielo, de los puentes y de sus accesos. No activar lava ni volcanes.
+- Resolver los materiales de cada margen por separado y aplicar la congelación sólo en zonas compatibles. Comprobar continuidad de los pasos sobre hielo, de los puentes y de sus accesos. No activar lava ni volcanes.
 - Un cambio de apariencia no desplaza un río, seca un paso ni altera el coste. Cambiar una zona vuelve a validar los contactos, caminos, instancias dependientes y objetivos afectados.
 
 ## Ejemplo acotado de receta terrestre
@@ -86,13 +86,32 @@ Elegir las ruinas lleva al acceso oeste en (32,17) por 16. Al cerrar esa casilla
 
 Bloquear la columna 30 entre las filas 12 y 17 inclusive eleva el viaje al molino a 34 y desconecta al carro. El trazado vuelve a su coste anterior al reabrir.
 
-## Reserva de márgenes
+## Reserva de muelles
 
-Si un escenario requiere desembarcar, el asistente debe recibir el origen en agua, el perfil del barco, la zona de llegada y el objetivo terrestre. La posición exacta se resuelve con la semilla de geografía.
+**Cada muelle necesita una franja de costa despejada.** La plataforma ocupa una casilla. Su reserva mide 3 × 3, centrada en la plataforma. La plantilla tiene cuatro orientaciones y se gira de a 90 grados. La [lámina de lectura](propiedades.md) muestra la orientación con el agua al norte.
 
-1. Enumerar los lados tierra–agua una sola vez por fila, columna de tierra y orientación norte, este, sur, oeste. Asignar el [perfil del margen](propiedades.md) según la zona, el relieve y el agua. Para el objetivo, descartar paredes, esquinas y candidatos incompatibles con el calado previsto.
-2. Antes de sembrar las huellas, reservar canal, punto de atraque, salida y corredor al objetivo. Conservar los márgenes sin salida para los usos que sólo requieran amarre. Rechazar una salida sin punto o un punto en un lado no amarrable.
-3. Después de colocar los objetos, validar el recorrido completo desde el origen por agua navegable y desde la salida hasta el objetivo por pasos terrestres legales. Comprobar la ocupación inicial y que el jugador pueda descubrir el acceso. Si falla una conexión obligatoria, reintentar o rechazar el escenario.
-4. Guardar la ficha de cada lado. La semilla visual puede cambiar madera, piedra, espuma o vegetación compatible. Debe conservar profundidad, permisos, orientación, puntos, huellas y rutas.
+| Izquierda | Centro | Derecha |
+|---|---|---|
+| Agua abierta | Agua abierta | Agua abierta |
+| Tierra transitable | Muelle | Tierra transitable |
+| Tierra transitable | Tierra transitable | Tierra transitable |
 
-Una partida de exploración terrestre puede tener costas sin ningún atraque. Los objetivos de la primera edición deben poder resolverse por tierra.
+1. **Espacio.** Las nueve casillas deben estar dentro del mapa. Las reservas de dos muelles no pueden superponerse, ni siquiera en una esquina. Dos muelles en la misma fila o columna dejan al menos dos casillas libres entre ellos. Una punta entre dos canales queda descartada.
+2. **Accesos.** Comprobar que la casilla de agua frente al muelle pertenece a la red navegable prevista y que la plataforma permite continuar hasta el destino terrestre. Reservar ambas rutas. Una laguna aislada o una playa encerrada pueden cumplir la plantilla y fallar esta prueba.
+3. **Siembra.** Admitir camino, playa y decoración baja que conserve el paso y la visibilidad. Excluir obstáculos, hielo, rocas, edificios, cargas y otros destinos en la reserva. Verificar de nuevo las rutas y el área al terminar la siembra. Ninguna variante de apariencia puede tapar la plataforma o simular una segunda entrada.
+
+En un escenario con navegación se indican las redes de agua y los destinos terrestres que se deben conectar. Si falta sitio, probar el siguiente candidato en el orden determinado por la semilla de geografía. Si se agotan, omitir el muelle opcional o regenerar la zona cuando sea obligatorio. Rechazar el mapa si sigue faltando una conexión obligatoria. Los escenarios terrestres pueden tener costas sin muelles.
+
+## Restricciones por tipo de objeto
+
+La misma comprobación se aplica al colocar a mano y al sembrar por zona. Cada tipo declara el suelo compatible, la huella, el espacio que debe quedar libre y las conexiones que necesita. La reserva se comprueba antes de aceptar el objeto y al completar el mapa.
+
+| Tipo | Entorno que se protege | Motivo de rechazo |
+|---|---|---|
+| Muelle | La reserva de 3 × 3 y sus dos rutas | Otra reserva de muelle se superpone o una salida queda aislada |
+| Puente | Tablero y accesos en las dos orillas | Un extremo termina en roca o queda sin conexión terrestre |
+| Mina o molino | Huella, entrada y camino de abastecimiento si se exige | Una carga o una raíz cierra el único acceso |
+| Paso de montaña | Corredor entre las dos zonas previstas | Un bloque de roca interrumpe el paso |
+| Recurso disperso | Casilla de recogida alcanzable | Ocupa una entrada reservada o queda encerrado por obstáculos |
+
+Una vía puede atravesar una reserva compatible. Una reserva mantiene el espacio utilizable y no aumenta la huella del objeto. La plantilla de 3 × 3 es propia del muelle.

@@ -17,7 +17,7 @@ Los nombres funcionales identifican el comportamiento. Las facciones F01 a F04 d
 ## Dependencias de diseño
 
 1. El calendario ordena movimientos, visitas e ingresos.
-2. Las [propiedades del terreno](propiedades.md) definen qué acciones admite cada casilla y cada lado según el actor. El mapa fija los costes y los accesos de cada lugar.
+2. Las [propiedades del terreno](propiedades.md) definen qué acción ofrece cada destino según el actor. La casilla se reconoce antes de seleccionarla y conserva su función desde cualquier llegada legal. El mapa fija los costes y los accesos de cada lugar.
 3. La visibilidad limita qué parte de ese mapa se puede consultar.
 4. La búsqueda de rutas opera con el conocimiento de cada jugador.
 5. Los pasos confirmados producen descubrimientos, recogidas y eventos. La visita y el control requieren una orden al acceso.

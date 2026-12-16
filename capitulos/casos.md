@@ -52,18 +52,24 @@ Al llegar a la columna 3 se ve la barrera. El héroe se detiene en 3 tras gastar
 
 ## Validación del litoral
 
-Usar la [casilla con dos costas](propiedades.md) como ejemplo independiente del escenario terrestre. Salvo indicación contraria, el centro de agua es navegable, el punto norte está libre y la salida a tierra está despejada. Cada fila restablece estas condiciones.
+En la [prueba de lectura](propiedades.md) las coordenadas indican columna y fila. Cada prueba parte de la misma costa. Para comprobar la [reserva](generacion.md), activar el recuadro de 3 × 3.
 
-| Caso | Acción | Resultado esperado |
-|---|---|---|
-| Dos lados | Navegar de (9, 5) a (9, 4) y luego a (8, 4) | Se puede pasar frente a la pared este. Sólo desde (8, 4) se admite arrimar a la cara norte |
-| Esquina | Intentar arrimar desde (9, 4) a (8, 5) | No existe punto diagonal |
-| Gran calado | Llegar por el canal profundo a un punto somero | Puede pasar por el canal. El punto sigue disponible para un bote compatible |
-| Hielo | Sustituir el agua norte por hielo parcial o por un paso sobre hielo | Se excluye el centro de la red naval. El paso habilitado admite al héroe por tierra |
-| Dos barcos | A reserva el punto. B entra al centro libre e intenta arrimar | Se rechaza a B. A conserva su reserva si intenta retirarse, puede amarrar y puede desembarcar al pasajero |
-| Retirada | B ocupa el centro cuando A quiere retirarse del punto | A conserva su sitio y sus amarras. Al quedar libre el centro, A puede volver y liberar el punto |
-| Salida ocupada | Un héroe ocupa (8, 5) | Se admite el amarre. Se impide desembarcar hasta que el héroe se retire |
-| Casilla aislada | Cerrar todas las salidas terrestres posteriores al desembarco | Se puede bajar, pero se rechaza la siembra si la misión exige llegar a una ciudad inaccesible |
-| Barco sin pasajero | El héroe desembarca y se aleja fuera de alcance de la costa. La ciudad queda lejos | El barco propio sigue viendo ambos extremos del margen y puede retirarse al centro libre |
-| Memoria | Sin barco propio ni otra fuente cercana, comparar dos mapas recordados idénticos y ocupar un punto fuera de visión en uno solo | Misma previsión estimada hasta observar de nuevo el margen |
-| Apariencia | Repetir la geografía y cambiar sólo la semilla visual | Se conservan ambos perfiles, la profundidad, la salida y los recorridos |
+| Caso de generación | Resultado esperado |
+|---|---|
+| Muelle en (8, 5) | Aceptar. Reserva de columnas 7 a 9 y filas 4 a 6. Agua abierta arriba y sendero abajo |
+| Segundo muelle en (9, 5) o (9, 6) | Rechazar incluso en diagonal |
+| Segundo muelle en (10, 5) | Rechazar. Ambas reservas incluyen la columna 9 |
+| Dos muelles en una costa recta despejada, separados por tres columnas | Aceptar si ambas reservas caben y las rutas conectan |
+| Roca en (7, 4), árbol bloqueante en (9, 6) o hielo en (8, 4) | Rechazar cada caso por separado |
+| Agua en (9, 5) | Rechazar. La plataforma quedaría entre dos frentes de agua |
+| Reserva cortada por el borde del mapa | Rechazar. Se requieren las nueve casillas |
+| Costa con reserva válida pero sin conexión al mar previsto o al objetivo en tierra | Rechazar incluso si la plataforma está libre |
+| Otra semilla de apariencia | Conservar ubicación, accesos y lectura de la plataforma |
+
+| Caso de partida | Resultado esperado |
+|---|---|
+| Elegir el muelle desde (6, 3) | Tres pasos hasta (8, 4). El pasajero baja a (8, 5) y puede seguir a (8, 6) |
+| Elegir el agua en (8, 4) | Navegar sin amarrar. Elegir luego el muelle permite amarrar sin otro paso |
+| Otro barco amarrado | El cabo indica que la plaza ya está ocupada |
+| Otro héroe sobre los tablones | Puede amarrar un barco si hay plaza. El pasajero espera para bajar |
+| Muelle recordado | La vista mantiene el último estado observado hasta recuperar la visión |

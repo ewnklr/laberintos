@@ -95,16 +95,18 @@ La visita y la bandera de captura duran hasta 240 ms, la actualización de cifra
 
 ## Lectura de la costa
 
-En la [lámina de amarre](propiedades.md), los postes y el extremo del muelle indican dónde cabe el barco. La abertura del sendero muestra por dónde saldría el pasajero. La pared del este mantiene un perfil continuo, sin escalón ni plataforma. Conservar esos rasgos al producir la costa sobre la cuadrícula fija.
+El [ejercicio de navegación](propiedades.md) muestra las señales principales a 32 × 32 px por casilla. El jugador debe reconocer los destinos sin seleccionar, abrir una ficha o pasar el cursor. En la ilustración de referencia el muelle, la playa y la pared son casillas distintas.
 
-| Estado observado al consultar el lado | Señal sobre el margen | Texto de la acción |
+| Señal permanente | Qué anticipa | Acción o estado |
 |---|---|---|
-| Costa no amarrable | Ancla tachada alineada con ese lado | No se puede arrimar |
-| Atraque libre y compatible | Ancla abierta | Arrimar |
-| Barco propio arrimado | Cabo hacia el poste | Amarrar o retirarse |
-| Barco propio amarrado, salida libre y pasajero a bordo | Cabo tenso y huellas hacia tierra | Desembarcar |
-| Salida bloqueada | Huellas tachadas sin tachar el ancla | Desembarco bloqueado |
-| Punto ocupado por otro barco | Silueta en el punto | Punto ocupado |
-| Última observación | Signo de interrogación y día | Acceso estimado |
+| Roca con picos o playa sin tablones | Costa no amarrable | Se puede pasar por el agua vecina |
+| Plataforma de tablones, postes y ancla sin barco | Muelle libre | Elegir el muelle para amarrar |
+| Ondas continuas sin obstáculos | Agua navegable | Elegir el agua para navegar |
+| Barco junto al muelle y cabo sujeto al poste | Amarre en uso | El dueño puede zarpar o desembarcar si hay salida |
+| Figura en la salida | Muelle ocupado en tierra | Se puede amarrar, el pasajero debe esperar |
+| Placas angulosas con grietas | Agua helada | Impide navegar. Sólo las marcas de paso habilitan el cruce terrestre |
+| Sombreado y signo de interrogación | Última observación | Ruta estimada |
 
-Los símbolos aparecen al consultar el margen y llevan texto accesible con orientación y motivo. Un cambio de color por sí solo es insuficiente. El amarre se señala en el lado, sin cubrir el centro del canal ni extender la marca al lado vecino. La profundidad insuficiente y el hielo se explican en la acción afectada. No se dibujan indicadores de un margen sin descubrir.
+En el mapa se distinguen **el ancla y el cabo sujeto** por su silueta. El ancla sigue visible si hay una figura sobre la salida. Si el barco queda oculto por la niebla se conserva sólo la señal de ocupación conocida del muelle. Los textos accesibles nombran casilla, acción y motivo de bloqueo.
+
+La misma regla se aplica fuera del litoral. El camino muestra dos roderas, el puente un tablero continuo, la mina una abertura con un umbral despejado y el paso de montaña un hueco entre siluetas de roca. Al reducir la saturación deben seguir siendo distinguibles. Una copa, bandera o sombra que tape la señal principal requiere corregir el montaje.

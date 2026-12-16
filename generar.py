@@ -20,7 +20,7 @@ CHAPTERS = {
         ("eventos", "Eventos y excavación", "shovel", "lugares", "Condiciones, recompensas y acciones."),
     ],
     "Geografía": [
-        ("propiedades", "Propiedades del terreno", "grid", "amarre", "Paso, amarre y desembarco por lado de casilla."),
+        ("propiedades", "Propiedades del terreno", "grid", "amarre", "Cómo reconocer el paso, el muelle y los obstáculos."),
         ("agua", "Agua y litoral", "waves", "hidrografia", "Fiordos, deltas, estuarios y costas por terreno."),
         ("relieve", "Relieve y obstáculos", "mountain", "montanas", "Cordilleras, pasos y restricciones de tránsito."),
         ("terreno", "Terrenos y transiciones", "layers", "ecotonos", "Suelos, vegetación y bordes entre casillas."),
@@ -43,7 +43,7 @@ GALLERY = {
     "ecotonos": "Transiciones", "caminos": "Caminos", "naturaleza": "Vegetación y relieve",
     "jinete": "Estudio de héroe y montura", "despiece": "Módulos de ciudad", "lugares": "Lugares visitables",
     "bienes": "Recursos y objetos", "interfaz": "Estudio de interfaz",
-    "amarre": "Dos márgenes de una misma casilla",
+    "amarre": "Estudio de materiales del muelle y del acantilado",
 }
 
 
@@ -69,6 +69,10 @@ def chapter(key, group):
                      r'<img src="web/escala.svg" width="608" height="256" '
                      r'alt="Héroe de 64 px, 96 con pendón, vano de 44 por 76 px y roble de 128 px.">'
                      r'</div><figcaption>\1</figcaption></figure>', content)
+    if key == "propiedades":
+        exercise = (ROOT / "web/lectura.html").read_text(encoding="utf8")
+        content = re.sub(r'<p><img alt="[^"]+" src="\.\./web/lectura\.svg" /></p>',
+                         lambda _: exercise, content)
     content = re.sub(r'href="(?:capitulos/)?([a-z]+)\.md"', r'href="#\1"', content)
     content = content.replace(' id="', f' id="{key}--')
     content = content.replace("<table>", '<div class="table-wrap" tabindex="0"><table>').replace("</table>", "</table></div>")
