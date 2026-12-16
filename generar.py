@@ -20,6 +20,7 @@ CHAPTERS = {
         ("eventos", "Eventos y excavación", "shovel", "lugares", "Condiciones, recompensas y acciones."),
     ],
     "Geografía": [
+        ("propiedades", "Propiedades del terreno", "grid", "amarre", "Paso, amarre y desembarco por lado de casilla."),
         ("agua", "Agua y litoral", "waves", "hidrografia", "Fiordos, deltas, estuarios y costas por terreno."),
         ("relieve", "Relieve y obstáculos", "mountain", "montanas", "Cordilleras, pasos y restricciones de tránsito."),
         ("terreno", "Terrenos y transiciones", "layers", "ecotonos", "Suelos, vegetación y bordes entre casillas."),
@@ -42,6 +43,7 @@ GALLERY = {
     "ecotonos": "Transiciones", "caminos": "Caminos", "naturaleza": "Vegetación y relieve",
     "jinete": "Héroe y montura", "despiece": "Módulos de ciudad", "lugares": "Lugares visitables",
     "bienes": "Recursos y objetos", "interfaz": "Interfaz de juego",
+    "amarre": "Dos márgenes de una misma casilla",
 }
 
 

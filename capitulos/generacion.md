@@ -85,3 +85,14 @@ Malla de 48 por 32. Origen en la esquina superior izquierda, columnas hacia la d
 Elegir las ruinas lleva al acceso oeste en (32,17) por 16. Al cerrar esa casilla se ofrece el sur en (35,19) por 21. Si ambos se cierran, el destino queda tachado. Un solo cofre pertenece a las ruinas. Llegar por el segundo lado después de abrirlo deja el mismo cofre vacío.
 
 Bloquear la columna 30 entre las filas 12 y 17 inclusive eleva el viaje al molino a 34 y desconecta al carro. El trazado vuelve a su coste anterior al reabrir.
+
+## Reserva de márgenes
+
+Si un escenario requiere desembarcar, el asistente debe recibir el origen en agua, el perfil del barco, la zona de llegada y el objetivo terrestre. La posición exacta se resuelve con la semilla de geografía.
+
+1. Enumerar los lados tierra–agua una sola vez por fila, columna de tierra y orientación norte, este, sur, oeste. Asignar el [perfil del margen](propiedades.md) según la zona, el relieve y el agua. Para el objetivo, descartar paredes, esquinas y candidatos incompatibles con el calado previsto.
+2. Antes de sembrar las huellas, reservar canal, punto de atraque, salida y corredor al objetivo. Conservar los márgenes sin salida para los usos que sólo requieran amarre. Rechazar una salida sin punto o un punto en un lado no amarrable.
+3. Después de colocar los objetos, validar el recorrido completo desde el origen por agua navegable y desde la salida hasta el objetivo por pasos terrestres legales. Comprobar la ocupación inicial y que el jugador pueda descubrir el acceso. Si falla una conexión obligatoria, reintentar o rechazar el escenario.
+4. Guardar la ficha de cada lado. La semilla visual puede cambiar madera, piedra, espuma o vegetación compatible. Debe conservar profundidad, permisos, orientación, puntos, huellas y rutas.
+
+Una partida de exploración terrestre puede tener costas sin ningún atraque. Los objetivos de la primera edición deben poder resolverse por tierra.

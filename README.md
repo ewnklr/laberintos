@@ -25,7 +25,7 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 | Diseño | [Marco narrativo](capitulos/marco.md), [alcance](capitulos/alcance.md) y [glosario](glosario.md) |
 | Economía | [Calendario](capitulos/turnos.md), [recursos](capitulos/recursos.md) y [eventos](capitulos/eventos.md) |
 | Exploración | [Movimiento](capitulos/movimiento.md), [visibilidad](capitulos/vision.md) y [rutas](capitulos/rutas.md) |
-| Geografía | [Agua](capitulos/agua.md), [relieve](capitulos/relieve.md), [transiciones](capitulos/terreno.md) y [generación](capitulos/generacion.md) |
+| Geografía | [Propiedades del terreno](capitulos/propiedades.md), [agua](capitulos/agua.md), [relieve](capitulos/relieve.md), [transiciones](capitulos/terreno.md) y [generación](capitulos/generacion.md) |
 | Arte | [Facciones](capitulos/facciones.md), [referencias](capitulos/arte.md) e [inventario](capitulos/inventario.md) |
 | Validación | [Casos de prueba](capitulos/casos.md) y [revisión del lector](pruebas/revision.md) |
 

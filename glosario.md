@@ -44,7 +44,7 @@ Términos del mapa de aventura. Las fórmulas y los casos de prueba se definen e
 
 **Excavación**. Acción explícita del héroe sobre su propia casilla que permite resolver hallazgos enterrados.
 
-**Objeto**. Entidad individual del inventario del héroe, con identidad propia, como unas botas o una pala.
+**Objeto de inventario**. Entidad individual que lleva el héroe, con identidad propia, como unas botas o una pala.
 
 **Equipo activo**. Objetos equipados cuyos modificadores están vigentes durante el día actual.
 
@@ -177,3 +177,29 @@ _Evitar_: centro para indicar dónde plantar un árbol.
 **Siembra**. Distribución de instancias en posiciones compatibles con las condiciones del escenario.
 
 **Escenario**. Combinación de zonas, estado inicial, lugares, restricciones, eventos y objetivos de una partida.
+
+## Propiedades y acceso costero
+
+**Objeto del mapa**. Instancia o conjunto situado en el escenario, con una posición y una función. Una mina ocupa una huella y ofrece una visita en su acceso.
+
+**Perfil de movilidad**. Conjunto de condiciones que un actor necesita para usar una superficie o conexión. Por ejemplo, un carro exige continuidad de camino y un barco requiere profundidad suficiente.
+
+**Permiso de paso**. Autorización para cruzar una conexión desde un origen en un modo de desplazamiento determinado. El coste se calcula después de comprobar el permiso.
+
+**Costa amarrable**. Margen con un punto de atraque declarado. La disponibilidad depende del barco, el agua y la ocupación actual.
+
+**Costa no amarrable**. Margen que prohíbe el contacto del barco con tierra. El tránsito por el canal contiguo se evalúa por separado.
+
+**Punto de atraque**. Posición de contacto asociada a un único lado de costa. Se distingue del centro de la casilla de agua.
+
+**Calado**. Profundidad que necesita una embarcación para transitar por el canal y aproximarse al punto de atraque.
+
+**Arrimar**. Llevar el barco desde el centro de agua hasta el punto de atraque y reservarlo.
+
+**Amarrar**. Sujetar el barco ya arrimado. El punto queda ocupado por esa embarcación.
+
+**Desembarcar**. Transferir a un pasajero desde el barco amarrado hasta la salida terrestre habilitada para ese margen.
+
+**Retirarse del atraque**. Regresar al centro navegable adyacente y liberar el punto en la misma operación.
+
+Ver la [ficha de propiedades del terreno](capitulos/propiedades.md).

@@ -41,7 +41,7 @@ Las plantillas de delta y estuario representan dos perfiles diferenciables a esc
 | Paso sobre hielo habilitado | 4 PM recto y 5 en diagonal legal | No cruza | Superficie compacta y marcas de paso |
 | Puente habilitado | 1 PM axial | Sólo si enlaza dos extremos de camino | Tablero, estribos y dos bocas |
 
-El hielo describe el estado del agua. Para cruzarlo se necesita un paso explícito con continuidad entre orillas. El hielo visual carece de efecto mecánico por sí solo. En esta etapa el estado se fija al generar el escenario. Quedan fuera los deshielos diarios, la navegación y la rotura dinámica del hielo.
+El hielo describe el estado del agua. Para cruzarlo se necesita un paso explícito con continuidad entre orillas. El hielo visual carece de efecto mecánico por sí solo. En esta etapa el estado se fija al generar el escenario. Los [permisos de aproximación y amarre](propiedades.md) se especifican por margen. La navegación jugable, los deshielos diarios y la rotura dinámica del hielo quedan fuera de esta edición.
 
 ## Unión entre dos márgenes
 
@@ -52,3 +52,9 @@ En un río entre pradera y desierto, el lado oeste puede llevar juncos y el este
 ## Extensión futura
 
 Un volcán sería una forma de relieve con cráter y laderas. La lava sería una superficie de peligro distinta del agua, con bordes propios de roca enfriada. Ambos se reservan como tipos inactivos. No se generan en el escenario inicial ni heredan congelación, riberas o puentes de agua.
+
+## Acceso desde el agua
+
+La forma geográfica orienta la siembra de [márgenes amarrables](propiedades.md). En un fiordo, un rellano puede servir de atraque entre dos paredes inaccesibles. En el desierto dos playas de arena idéntica pueden diferir por un banco sumergido. En un delta se comprueba cada brazo hasta su desembocadura. En un estuario, que el canal sea profundo permite pasar por él, aunque ambas orillas sean demasiado someras para cierto barco.
+
+Una costa no amarrable carece de punto de contacto, incluso para un bote de poco calado. La casilla de agua que tiene delante conserva las condiciones de navegación que le correspondan. Una ribera amarrable junto al hielo puede quedar inutilizable sin perder su clasificación.

@@ -49,3 +49,21 @@ Al llegar a la columna 3 se ve la barrera. El héroe se detiene en 3 tras gastar
 | Acceso alternativo | Cerrar la entrada más barata observada | Se propone la siguiente conocida y se espera confirmación |
 | Memoria | Recargar fuera de visión | Se conserva la última observación y su fecha |
 | Presentación | Repetir con animaciones reducidas | Mismos saldos, descubrimientos y activaciones |
+
+## Validación del litoral
+
+Usar la [casilla con dos costas](propiedades.md) como ejemplo independiente del escenario terrestre. Salvo indicación contraria, el centro de agua es navegable, el punto norte está libre y la salida a tierra está despejada. Cada fila restablece estas condiciones.
+
+| Caso | Acción | Resultado esperado |
+|---|---|---|
+| Dos lados | Navegar de (9, 5) a (9, 4) y luego a (8, 4) | Se puede pasar frente a la pared este. Sólo desde (8, 4) se admite arrimar a la cara norte |
+| Esquina | Intentar arrimar desde (9, 4) a (8, 5) | No existe punto diagonal |
+| Gran calado | Llegar por el canal profundo a un punto somero | Puede pasar por el canal. El punto sigue disponible para un bote compatible |
+| Hielo | Sustituir el agua norte por hielo parcial o por un paso sobre hielo | Se excluye el centro de la red naval. El paso habilitado admite al héroe por tierra |
+| Dos barcos | A reserva el punto. B entra al centro libre e intenta arrimar | Se rechaza a B. A conserva su reserva si intenta retirarse, puede amarrar y puede desembarcar al pasajero |
+| Retirada | B ocupa el centro cuando A quiere retirarse del punto | A conserva su sitio y sus amarras. Al quedar libre el centro, A puede volver y liberar el punto |
+| Salida ocupada | Un héroe ocupa (8, 5) | Se admite el amarre. Se impide desembarcar hasta que el héroe se retire |
+| Casilla aislada | Cerrar todas las salidas terrestres posteriores al desembarco | Se puede bajar, pero se rechaza la siembra si la misión exige llegar a una ciudad inaccesible |
+| Barco sin pasajero | El héroe desembarca y se aleja fuera de alcance de la costa. La ciudad queda lejos | El barco propio sigue viendo ambos extremos del margen y puede retirarse al centro libre |
+| Memoria | Sin barco propio ni otra fuente cercana, comparar dos mapas recordados idénticos y ocupar un punto fuera de visión en uno solo | Misma previsión estimada hasta observar de nuevo el margen |
+| Apariencia | Repetir la geografía y cambiar sólo la semilla visual | Se conservan ambos perfiles, la profundidad, la salida y los recorridos |

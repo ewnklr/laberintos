@@ -35,3 +35,11 @@ En un tablero de 9 columnas, con un héroe en (2, 2), radio 2 y sin otra fuente 
 La búsqueda, el minimapa, el texto accesible, la lista de lugares, los precios de ruta y los mensajes usan la misma vista del jugador. Un cambio fuera de visión no modifica la ruta ofrecida, el orden de la lista ni su revisión visible. Una ficha recordada muestra la fecha de su última observación. Al recuperar visión se sustituye esa información.
 
 La autoridad de la partida mantiene separados el estado real y la vista de cada jugador. El cliente recibe sólo su vista, los datos propios y los hechos públicos. Una imagen completa del mapa detrás de una capa oscura expondría terreno desconocido. La ilustración del atlas es una referencia de arte con todos los elementos visibles.
+
+## Observación de un margen
+
+Un margen se observa cuando ambas casillas son visibles a la vez. Hasta observarlo por primera vez, el buscador de rutas lo trata como desconocido, aunque se hayan visto sus dos extremos en días distintos. El borde de la niebla recorta las señales de amarre y las piezas que revelarían la conexión.
+
+Al perder de vista un extremo se conservan el perfil, la última ocupación observada y el día. La opción se marca como estimada. Si llega otro barco fuera de visión, la vista previa permanece igual. Para confirmar una maniobra de costa se exige ver el margen y se comprueban las [condiciones de cada acción](propiedades.md). Sólo entonces se informa, por ejemplo, «Punto ocupado».
+
+Para los escenarios navales se propone que cada barco propio observe su casilla de agua y sus vecinas cardinales mientras navega. Al arrimarse o amarrar observa las dos casillas del margen, incluso sin pasajeros. Esta fuente se actualiza al cambiar de posición y se suma a las demás. Para navegar entre centros de agua se comprueba la conexión visible entre ellos. La maniobra no exige descubrir una costa.
