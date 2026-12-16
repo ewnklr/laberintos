@@ -2,6 +2,30 @@
 
 La ciudad depende de un molino que dejó de enviar provisiones. El último carro regresó vacío, con el eje cubierto de barro. El informe del carretero sitúa el corte al este del cruce, pero nadie volvió a recorrer ese tramo.
 
+## El pan de los ausentes
+
+*Prólogo en revisión*
+
+La mañana en que volvió el carro vacío, la panadera recibió el pedido de treinta y dos hogazas para el pueblo de San Jerónimo del Vado. Le hizo notar al muchacho que el río se había llevado el pueblo en tiempos de su abuela.
+
+—Sí, señora. Por eso me mandan en canoa.
+
+Le dio un pan para el viaje y se guardó la orden en el delantal.
+
+El carretero, entretanto, declaraba ante el cabildo. Al este del cruce había encontrado el camino bajo el agua. Del molino alcanzó a oír la piedra, que daba una vuelta y descansaba, daba una vuelta y descansaba. Así molían antes, cuando por cada saco de harina se apartaba un puñado para los pobres del Vado.
+
+La ensayadora de la ciudad raspó el barro del eje y lo puso a secar en un crisol. Al caer la tarde había obtenido tres granos de oro y una semilla de ceibo. Plantó la semilla. Del oro hizo constar que era de ley.
+
+El cura buscó en el libro de difuntos. Había treinta y dos nombres bajo la fecha de la gran crecida.
+
+Fue a la tahona a última hora. La panadera ya estaba cerrando.
+
+—Padre, ¿usted cree que los muertos comen?
+
+El cura sacó de la manga la lista, todavía húmeda.
+
+—Averigüé cuántos son. De lo otro quería preguntarle a usted.
+
 ## Situación inicial
 
 Después de una crecida, la ciudad conserva el control de sus almacenes. Los caminos hacia los centros de producción cambiaron. El jugador dirige una expedición para reconocer el terreno, restablecer el suministro y decidir en qué rutas invertir.

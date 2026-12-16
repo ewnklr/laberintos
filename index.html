@@ -71,6 +71,18 @@
   </article>
   <article id="marco" data-group="Introducción" hidden><div class="eyebrow">Introducción</div><h1 id="marco--marco-narrativo">Marco narrativo</h1>
 <p>La ciudad depende de un molino que dejó de enviar provisiones. El último carro regresó vacío, con el eje cubierto de barro. El informe del carretero sitúa el corte al este del cruce, pero nadie volvió a recorrer ese tramo.</p>
+<h2 id="marco--el-pan-de-los-ausentes">El pan de los ausentes</h2>
+<p><em>Prólogo en revisión</em></p>
+<p>La mañana en que volvió el carro vacío, la panadera recibió el pedido de treinta y dos hogazas para el pueblo de San Jerónimo del Vado. Le hizo notar al muchacho que el río se había llevado el pueblo en tiempos de su abuela.</p>
+<p>—Sí, señora. Por eso me mandan en canoa.</p>
+<p>Le dio un pan para el viaje y se guardó la orden en el delantal.</p>
+<p>El carretero, entretanto, declaraba ante el cabildo. Al este del cruce había encontrado el camino bajo el agua. Del molino alcanzó a oír la piedra, que daba una vuelta y descansaba, daba una vuelta y descansaba. Así molían antes, cuando por cada saco de harina se apartaba un puñado para los pobres del Vado.</p>
+<p>La ensayadora de la ciudad raspó el barro del eje y lo puso a secar en un crisol. Al caer la tarde había obtenido tres granos de oro y una semilla de ceibo. Plantó la semilla. Del oro hizo constar que era de ley.</p>
+<p>El cura buscó en el libro de difuntos. Había treinta y dos nombres bajo la fecha de la gran crecida.</p>
+<p>Fue a la tahona a última hora. La panadera ya estaba cerrando.</p>
+<p>—Padre, ¿usted cree que los muertos comen?</p>
+<p>El cura sacó de la manga la lista, todavía húmeda.</p>
+<p>—Averigüé cuántos son. De lo otro quería preguntarle a usted.</p>
 <h2 id="marco--situacion-inicial">Situación inicial</h2>
 <p>Después de una crecida, la ciudad conserva el control de sus almacenes. Los caminos hacia los centros de producción cambiaron. El jugador dirige una expedición para reconocer el terreno, restablecer el suministro y decidir en qué rutas invertir.</p>
 <figure><button class="open-image" data-image="pradera" aria-label="Ampliar Ciudad, cruce de caminos y molino. Referencia general de composición."><img alt="Ciudad, cruce de caminos y molino. Referencia general de composición." src="arte/pradera.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Ciudad, cruce de caminos y molino. Referencia general de composición.</figcaption></figure>
@@ -1290,6 +1302,9 @@
 <p>Roca arenisca, grava y arena en pequeñas lenguas. Las palmeras sólo nacen a distancia Manhattan de hasta dos casillas de agua dulce u oasis compatible. Los riscos bloquean. El suelo suelto cuesta 3 y el firme apisonado cuesta 1. El viento tapa tramos de rodadura sin borrar el sentido del camino.</p></article>
 <article id="generacion" data-group="Mundo y arte" hidden><div class="eyebrow">Mundo y arte</div><h1 id="generacion--generacion-del-mapa">Generación del mapa</h1>
 <p>La semilla de geografía determina el tablero, los accesos y el coste de las rutas. La semilla de apariencia sólo elige piezas compatibles y detalles sin colisión. Repetir ambas semillas y las versiones debe reproducir las mismas instancias. El plano resuelto se conserva con la partida.</p>
+<h2 id="generacion--tamanos-de-mapa">Tamaños de mapa</h2>
+<p>El escenario admite tres tamaños de mapa, <strong>S</strong> (pequeño), <strong>M</strong> (mediano) y <strong>L</strong> (grande). El tamaño determina la extensión del territorio en casillas. Quedan por definir las filas y columnas de cada formato.</p>
+<p>Los tres conservan la <a href="#arte">escala de exploración</a>. Cada casilla mide 32 × 32 px y el héroe conserva sus dimensiones. Para recorrer un mapa mayor se desplaza la cámara, sin zoom.</p>
 <h2 id="generacion--preparacion-del-escenario">Preparación del escenario</h2>
 <p>Definir primero las regiones y las reservas de movimiento. Las zonas aptas para pantanos y eventos se declaran antes de trazar vías. La posición definitiva se elige entre las casillas compatibles. No colocar un depósito obligatorio bajo una huella ni una carga dispersa sobre un acceso. Los elementos narrativos deben conservar su identificador aunque cambie el dibujo.</p>
 <h2 id="generacion--composicion-por-zonas">Composición por zonas</h2>
@@ -1305,7 +1320,7 @@
 <tbody>
 <tr>
 <td>1. Escenario</td>
-<td>Dimensiones, semilla y objetivos</td>
+<td>Tamaño (S, M o L), semilla y objetivos</td>
 <td>Reservas de inicio, destino y condiciones de victoria</td>
 </tr>
 <tr>
@@ -1346,7 +1361,7 @@
 </ul>
 <h2 id="generacion--ejemplo-acotado-de-receta-terrestre">Ejemplo acotado de receta terrestre</h2>
 <p>Las bandas, coordenadas y distancias de esta receta son datos de prueba para un único escenario sin litoral. Las plantillas con agua definen sus propios límites y relaciones. Las dimensiones y el orden cardinal siguientes no se trasladan al resto de los mapas.</p>
-<p>La versión de trabajo usa 48 columnas y 32 filas. El objetivo es repetir la geografía con la misma receta y versiones fijadas. El plano resuelto forma parte de la partida. Las nuevas recetas de equilibrio deberán versionar sus umbrales y pruebas.</p>
+<p>La prueba usa 48 columnas y 32 filas. Este recorte queda sin asignar a un formato. El objetivo es repetir la geografía con la misma receta y versiones fijadas. El plano resuelto forma parte de la partida. Las nuevas recetas de equilibrio deberán versionar sus umbrales y pruebas.</p>
 <ol>
 <li>Numerar los intentos de 0 a 15. Ordenar candidatos por fila y columna. Los sorteos geográficos usan peso uno por candidato salvo indicación expresa y claves de celda con fila y columna de dos dígitos. En el ámbito mundo, anteponer al anclaje el número de intento seguido de una barra. La salida está en (24,20), con sus cuatro vecinos reservados para tránsito.</li>
 <li>Distribuir de oeste a este los núcleos de nieve, tundra, pradera y desierto en las bandas de columnas 2 a 7, 14 a 19, 26 a 31 y 38 a 43. Sortear una celda por banda en filas 8 a 23, usando núcleo seguido de barra y nombre del terreno. Asignar cada casilla al núcleo que minimiza la suma de los cuadrados de las diferencias de fila y columna. Para empates de proximidad preferir desierto, pradera, tundra y nieve, en ese orden. En la pasada simultánea de suavizado gana la frecuencia mayor entre los ocho vecinos sin contar la propia casilla. Ante empate conservar el terreno propio si es candidato, después aplicar el mismo orden. Omitir vecinos exteriores.</li>
@@ -1758,7 +1773,8 @@
 <p><strong>PPI</strong>. Píxeles por pulgada que declara el archivo ráster en cada eje. La convención de producción es 96 PPI. Los monitores pueden tener otras densidades físicas.</p>
 <p><strong>Píxel CSS</strong>. Unidad de tamaño que usa la interfaz web. La pantalla puede emplear varios píxeles físicos para mostrarlo.</p>
 <p><strong>Área útil del mapa</strong>. Parte de la ventana disponible para ver terreno después de descontar la interfaz. Su tamaño determina cuántas casillas se ven.</p>
-<p><strong>Cota del héroe</strong>. Distancia vertical desde el apoyo entre los cascos hasta la coronilla o la punta del pendón. Excluye sombra y margen transparente. Ver <a href="#arte">referencias visuales</a>.</p></article>
+<p><strong>Cota del héroe</strong>. Distancia vertical desde el apoyo entre los cascos hasta la coronilla o la punta del pendón. Excluye sombra y margen transparente. Ver <a href="#arte">referencias visuales</a>.</p>
+<p><strong>Tamaño de mapa</strong>. Extensión total del territorio en casillas. Los <a href="#generacion">formatos de escenario</a> son S, M y L. La ventana muestra una parte del territorio a escala fija.</p></article>
 <article id="inventario" data-group="Referencia" hidden><div class="eyebrow">Referencia</div><h1 id="inventario--inventario-visual">Inventario visual</h1>
 <p>Catálogo de 131 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.</p>
 <h2 id="inventario--relaciones-de-la-ontologia">Relaciones de la ontología</h2>

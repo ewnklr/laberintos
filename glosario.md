@@ -219,3 +219,5 @@ Ver la [ficha de propiedades del terreno](capitulos/propiedades.md).
 **Área útil del mapa**. Parte de la ventana disponible para ver terreno después de descontar la interfaz. Su tamaño determina cuántas casillas se ven.
 
 **Cota del héroe**. Distancia vertical desde el apoyo entre los cascos hasta la coronilla o la punta del pendón. Excluye sombra y margen transparente. Ver [referencias visuales](capitulos/arte.md).
+
+**Tamaño de mapa**. Extensión total del territorio en casillas. Los [formatos de escenario](capitulos/generacion.md) son S, M y L. La ventana muestra una parte del territorio a escala fija.
