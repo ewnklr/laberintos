@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Atlas de diseño | Laberintos</title>
+<link rel="stylesheet" href="web/atlas.css">
+<link rel="icon" href="web/rosa.svg">
+<script src="web/atlas.js" defer></script>
+</head>
+<body>
+{{ICONS}}
+<header>
+  <button id="menu" class="plain mobile" aria-label="Abrir índice" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <a class="brand" href="#inicio"><img src="web/rosa.svg" alt="">Laberintos</a>
+  <span class="crumb">Atlas de diseño</span>
+  <button id="search" title="Buscar en el atlas"><svg class="icon"><use href="#i-search"/></svg><span>Buscar en el atlas</span><kbd>/</kbd></button>
+  <button id="notes"><svg class="icon"><use href="#i-note"/></svg>Notas <b>0</b></button>
+</header>
+<div id="shade" hidden></div>
+<nav aria-label="Índice de capítulos">
+  <a href="#inicio"><svg class="icon"><use href="#i-home"/></svg>Vista general</a>
+  <a href="#laminas"><svg class="icon"><use href="#i-gallery"/></svg>Láminas</a>
+  {{NAV}}
+</nav>
+<main>
+  <article id="inicio" hidden>
+    <div class="hero">
+      <img src="arte/comarca.png" alt="Regiones de pradera, desierto, tundra y nieve">
+      <div>
+        <div class="eyebrow">Estrategia por turnos</div>
+        <h1>Atlas de diseño</h1>
+        <p>El territorio, sus habitantes y las reglas de exploración.</p>
+        <a href="#marco">Marco narrativo <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <button class="plain enlarge" data-image="comarca" aria-label="Ampliar mapa regional"><svg class="icon"><use href="#i-expand"/></svg></button>
+    </div>
+    {{HOME}}
+  </article>
+  <article id="laminas" hidden>
+    <div class="eyebrow">Referencia gráfica</div><h1 id="laminas--laminas">Láminas</h1>
+    <p>Ampliá una imagen para revisar los detalles o marcar un punto.</p>
+    <div class="gallery">{{GALLERY}}</div>
+  </article>
+  {{PAGES}}
+  <footer><a id="prev"></a><a id="next"></a></footer>
+</main>
+<aside id="contents" hidden aria-label="En este capítulo"></aside>
+<button id="quote" hidden>Comentar selección</button>
+<dialog id="find"><div class="dialog-head"><h2>Buscar en el atlas</h2><button data-close aria-label="Cerrar">×</button></div>
+<input type="search" id="query" placeholder="Probar con pantano, molino o fiordo" aria-label="Texto a buscar" autocomplete="off">
+<div id="results"></div></dialog>
+<dialog id="zoom"><div class="dialog-head"><h2 id="imageName"></h2>
+<button id="pin"><svg class="icon"><use href="#i-pin"/></svg>Marcar punto</button>
+<button id="scale" aria-label="Alternar ampliación">Ampliar</button>
+<button data-close aria-label="Cerrar">×</button></div>
+<div class="stage"><div id="frame"><img id="large" alt=""></div></div>
+<p id="instruction"></p></dialog>
+<dialog id="editor"><form id="entry"><div class="dialog-head"><h2>Agregar nota</h2><button type="button" data-close aria-label="Cerrar">×</button></div>
+<blockquote id="context"></blockquote>
+<textarea placeholder="Escribí tu observación" required maxlength="2000" aria-label="Observación"></textarea>
+<button class="primary" type="submit">Guardar nota</button>
+</form></dialog>
+<dialog id="notebook"><div class="dialog-head"><h2>Notas de revisión</h2><button data-close aria-label="Cerrar">×</button></div>
+<p>Quedan en este navegador. Copialas para compartirlas en el chat.</p>
+<div id="entries"></div>
+<div class="tools"><button id="copy" class="primary">Copiar notas</button><button id="download">Descargar</button></div></dialog>
+<output role="status" id="toast" hidden></output>
+</body></html>

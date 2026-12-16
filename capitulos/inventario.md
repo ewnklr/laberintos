@@ -1,0 +1,187 @@
+# Inventario visual
+
+Catálogo de 127 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
+
+## Relaciones de la ontología
+
+| Origen | Relación | Destino y cardinalidad | Restricción |
+|---|---|---|---|
+| Tipo | admite | 1 o más variantes | La variante conserva huella, conectores y función |
+| Instancia | realiza | 1 tipo con 1 variante | Identidad estable dentro del mapa |
+| Conjunto | compuesto de | 1 o más instancias | Un padre por pieza, sin ciclos. Las piezas internas heredan interacción |
+| Volumen | ocupa | 1 o más celdas | Sólo el conjunto exterior aporta colisión. Se admite superposición declarada de puente y agua |
+| Celda | linda con | 0 a 4 lados y 0 a 4 diagonales | Simétrica. La diagonal sólo afecta esquinas y marcha |
+| Camino | conecta | 0 a 4 lados | Cada conector exige retorno. La boca de salida al borde del mapa termina allí |
+| Lugar | permite visita en | 1 o más accesos | Acceso exclusivo transitable al lado del recinto o tocando su esquina, con paso legal. La escalera es parte del acceso |
+| Jugador | controla | 1 ciudad y varios lugares | Las ruinas sólo se exploran. El control persiste al agotarse la recompensa |
+| Posta | requiere | 1 lugar y 1 ruta de carros al fundar | Máximo una por lugar, según el escenario |
+| Posta enlazada (extensión futura) | produce | 1 de ámbar por cierre productivo | Varios recorridos al mismo lugar cuentan una vez |
+| Copa o arco | oculta | 0 o más apoyos | Ocultar no modifica ocupación |
+| Héroe | equipa | 0 o 1 par de botas | Una ranura de pies. La pala es una herramienta del inventario |
+
+## Tipos visuales de base
+
+El peso se escribe entre paréntesis. Primero se filtran opciones compatibles con la facción, posición, orientación y estado. Después se ponderan sus alternativas. Una única opción es fija. Una casilla sin detalle conserva el coste de su suelo. Los nombres descriptivos son prospectivos. Los objetos ilustrados sin regla activa son referencias visuales.
+
+| ID | Ítem | Capa | Función o condición | Variantes y pesos |
+|---|---|---|---|---|
+| `actor.jinete` | Jinete y capa | actor | móvil | capa corta (1) |
+| `actor.montura` | Caballo | actor | móvil | castaño (3), alazán (1) |
+| `agua.laguna` | Laguna | suelo | bloquea | turquesa (3), agua oscura (2) |
+| `agua.orilla` | Orilla | borde | mezcla | barro (3), cantos (2) |
+| `artefacto.brujula` | Brújula | interfaz | equipable | rosa de latón (1) |
+| `artefacto.herradura` | Herradura | interfaz | equipable | lazo azul (1) |
+| `artefacto.sello` | Sello | interfaz | equipable | asta y lacre (1) |
+| `borde.bioma` | Transición de terreno | borde | mezcla | moteado (3), lenguas (2) |
+| `ciudad.aguja` | Pináculo | remate | F03 | cobre (2), nieve (1) |
+| `ciudad.casa` | Casa interior | volumen | hereda | teja (3), entramado (2) |
+| `ciudad.cupula` | Cúpula | remate | F04 | azulejo (3), cerámica (1) |
+| `ciudad.escalera` | Escalinata | vía | acceso | granito (3), losa (2) |
+| `ciudad.hastial` | Hastial sobre pilotes | volumen | F02 | césped (2), tablilla (1) |
+| `ciudad.mercado` | Toldo del mercado | remate | hereda | rayas (2), lona (1) |
+| `ciudad.muro` | Lienzo de muralla | volumen | hereda | almena (4), aspillera (1) |
+| `ciudad.puerta` | Puerta y arco | volumen | hereda | dovelas (3), sillar (2) |
+| `ciudad.techo` | Cubierta de torre | remate | hereda | pizarra (5), teja esmaltada (2) |
+| `ciudad.torre` | Torre de flanco | volumen | hereda | lisa (2), saetera (3) |
+| `efecto.contacto` | Sombra de contacto | sombra | decoración | difusa (1) |
+| `flora.abedul` | Abedul | volumen | bloquea | birch-a (1) |
+| `flora.abeto` | Abeto nevado | volumen | bloquea | snow-pine-a (1) |
+| `flora.esparto` | Esparto | detalle | desierto | mata (3), paja seca (2) |
+| `flora.flores` | Mancha floral | detalle | decoración | blanca (5), amarilla (3), malva (2) |
+| `flora.junco` | Junco | detalle | decoración | enea (4), caña (2) |
+| `flora.liquen` | Liquen | detalle | tundra | cobre (3), verde gris (2) |
+| `flora.nenufar` | Nenúfar | detalle | sólo agua dulce tranquila | blanco (3), hoja (2) |
+| `flora.palmera` | Palmera | volumen | bloquea | palm-a (1) |
+| `flora.pino` | Pino | volumen | bloquea | pine-a (5), pine-b (3), pine-c (2) |
+| `flora.roble` | Roble | volumen | bloquea | oak-a (1) |
+| `flora.seto` | Matorral | detalle | decoración | chaparro (4), extendido (2), baya (1) |
+| `interfaz.alcance` | Contorno de alcance | interfaz | estado | muesca (1) |
+| `interfaz.cierre` | Sol de cierre | interfaz | estado | disco (1) |
+| `interfaz.destino` | Anillo de llegada | interfaz | estado | bronce (1) |
+| `interfaz.minimapa` | Minimapa | interfaz | estado | comarca (1) |
+| `interfaz.panel` | Panel de ciudad o sitio | interfaz | estado | madera y bronce (1) |
+| `interfaz.retrato` | Retrato | interfaz | por facción | busto (1) |
+| `interfaz.ruta` | Herradura de ruta | interfaz | estado | grabado (1) |
+| `marca.pendon` | Pendón de facción | remate | estado | paño entero (4), paño gastado (1) |
+| `molino.aspas` | Aspas y eje | remate | hereda | lino (4), lino remendado (1) |
+| `molino.carga` | Barriles y cajones | detalle | hereda | tonel (3), caja (2) |
+| `molino.carro` | Carro | volumen | hereda | cajón (2), sacos (3) |
+| `molino.cuerpo` | Molino | volumen | hereda | piedra (4), madera (1) |
+| `molino.trigo` | Trigal | detalle | decoración | espiga (3), gavillas (1) |
+| `molino.valla` | Cerca | volumen | hereda | tabla (4), vara (2) |
+| `peligro.grieta` | Grieta de hielo | volumen | bloquea | corta (3), ramificada (2) |
+| `peligro.turbera` | Turbera abierta | volumen | bloquea | charca (2), cauce (1) |
+| `recurso.ambar` | Ámbar | interfaz | saldo | gota (1) |
+| `recurso.madera` | Madera | interfaz | saldo | haz (1) |
+| `recurso.mineral` | Mineral | interfaz | saldo | bloque (1) |
+| `recurso.oro` | Oro | interfaz | saldo | monedas (1) |
+| `recurso.provision` | Provisión | interfaz | saldo | pan (1) |
+| `roca.arenisca` | Risco de arenisca | volumen | bloquea | aguja (1), terraza (2) |
+| `roca.canto` | Canto suelto | detalle | decoración | gris (4), ocre (2) |
+| `roca.macizo` | Afloramiento | volumen | bloquea | laja (3), granito (2), cresta (1) |
+| `sitio.atalaya` | Torre de observación | volumen | hereda | piedra clara (3), piedra con musgo (2) |
+| `sitio.bocamina` | Bocamina | volumen | hereda | vigas (2), arco (1) |
+| `sitio.carreta` | Carreta de posta | volumen | estado | de lona (1), de tablas (2) |
+| `sitio.cofre` | Cofre | volumen | estado | herrajes (1) |
+| `sitio.columnas` | Ruinas | volumen | hereda | dintel (3), fuste partido (2) |
+| `sitio.posta` | Puesto de relevo | remate | estado | marquesina (1) |
+| `suelo.desierto` | Desierto | suelo | coste 3 | arena (6), estrías (3), costra salina (1) |
+| `suelo.nieve` | Nieve | suelo | coste 4 | polvo (6), costra (3), ventisquero (1) |
+| `suelo.pradera` | Pradera | suelo | coste 2 | hierba corta (6), trébol (3), calva (1) |
+| `suelo.tundra` | Tundra | suelo | coste 3 | musgo (5), turba (3), liquen (2) |
+| `via.arcen` | Banquina | borde | mezcla | hierba rala (5), grava fina (3), tierra (2) |
+| `via.cruce` | Cruce | vía | coste 1 | pisoteado (4), grava suelta (1) |
+| `via.lecho` | Tierra apisonada | vía | coste 1 | seca (6), pedregosa (3), húmeda (1) |
+| `via.puente` | Puente | vía | coste 1 | madera (2), cantería (1) |
+| `via.rodera` | Rodera | detalle | decoración | doble rota (4), marca tenue (3), canto visto (1) |
+| `via.tablon` | Paso de tablones | vía | coste 1 | viejo (2), repuesto (1) |
+| `via.umbral` | Umbral | vía | acceso | losas gastadas (3), adoquines (2) |
+| `equipo.botas` | Botas de marcha | interfaz | pies | cuero (1) |
+| `herramienta.pala` | Pala | interfaz | inventario | madera (1) |
+| `superficie.pantano` | Pantano | suelo | coste 4 | barro (2), juncos (1) |
+| `recurso.disperso` | Carga | volumen | recogida | según recurso (1) |
+| `marca.excavacion` | Suelo removido | detalle | agotado | surco (1) |
+| `interfaz.desconocida` | Cobertura opaca | interfaz | sin información | opaca (1) |
+| `interfaz.recordada` | Sombreado | interfaz | memoria | desaturado (1) |
+
+## Relieve, agua y elementos asociados
+
+Las alternativas sin peso indicado tienen peso 1 entre variantes de la misma huella y función. Los tipos de conjunto se resuelven al fijar la geografía. Una forma de costa no es una pieza de una sola casilla.
+
+| ID | Ítem | Capa | Función o condición | Variantes |
+|---|---|---|---|---|
+| `relieve.montana` | Montaña | conjunto | huella y pasos | granito, caliza, nevada |
+| `relieve.cordillera` | Cordillera | conjunto | agrupa cimas | continua, con pasos |
+| `relieve.cima` | Cima | volumen | bloquea | aguda, redondeada |
+| `relieve.cresta` | Cresta | volumen | bloquea | rocosa, nevada |
+| `relieve.ladera` | Ladera | suelo | según pendiente | herbosa, pedregosa |
+| `relieve.pie` | Pie de monte | borde | mezcla | cantos, arbustos bajos |
+| `relieve.talud` | Talud | borde | según desnivel | grava, piedra |
+| `relieve.cantil` | Acantilado | borde | bloquea cruce | roca, arenisca, hielo |
+| `relieve.paso` | Paso de montaña | vía | corredor | roca, tierra, nieve |
+| `relieve.desfiladero` | Desfiladero | conjunto | entre paredes | estrecho, ancho |
+| `relieve.colina` | Colina | suelo | conserva coste | hierba, roca baja |
+| `relieve.duna` | Duna | volumen | según huella | loma, cresta |
+| `relieve.glaciar` | Glaciar | volumen | bloquea | lengua, frente |
+| `relieve.volcan` | Volcán | conjunto | futuro | cráter, ladera |
+| `peligro.lava` | Lava | superficie | futuro | flujo, costra |
+| `peligro.grieta_larga` | Grieta de dos casillas | volumen | bloquea | recta, partida |
+| `agua.mar` | Mar | medio | sin tránsito | profundo, somero |
+| `agua.lago` | Lago | medio | sin tránsito | claro, oscuro |
+| `agua.rio` | Río | medio | curso dirigido | recta, meandro |
+| `agua.afluente` | Afluente | medio | confluencia | estrecho, ancho |
+| `agua.hielo_parcial` | Placas de hielo | superficie | bloquean | placas, bordes |
+| `agua.hielo` | Hielo continuo | superficie | exige habilitación | azul, blanco |
+| `via.paso_hielo` | Paso sobre hielo | vía | sólo héroe | marcas, hitos |
+| `costa.playa` | Playa | borde | tierra baja | arena, cantos |
+| `costa.fiordo` | Fiordo | conjunto | entrada de mar | flancos nevados, rocosos |
+| `costa.bahia` | Bahía | conjunto | entrada de mar | abierta, protegida |
+| `costa.delta` | Delta | conjunto | varios brazos | islas, bancos |
+| `costa.estuario` | Estuario | conjunto | desembocadura marina | canal, marisma |
+| `costa.isla` | Isla | conjunto | tierra rodeada | roca, sedimento |
+| `costa.banco` | Banco de sedimentos | borde | según medio | limo, arena |
+| `costa.marismas` | Marisma | superficie | agua o pantano de pradera o tundra | hierbas, barro |
+| `costa.espuma` | Espuma | detalle | decoración | rompiente, ondas |
+| `costa.ribera` | Ribera | borde | según margen | hierba, turba, hielo, arena |
+| `sitio.oasis` | Oasis | conjunto | agua y margen | pozo, manantial |
+| `sitio.pozo` | Pozo | volumen | inspección | piedra, madera |
+| `sitio.aserradero` | Aserradero | volumen | productor | madera |
+| `sitio.puesto` | Puesto comercial | volumen | referencia visual | toldo, pórtico |
+| `via.estribo` | Estribo | borde | conector | roca, madera |
+| `via.mojon` | Mojón | detalle | señal de acceso | piedra |
+| `via.pasarela` | Pasarela | vía | coste 1 | tablas, troncos |
+| `ciudad.pilote` | Pilote | volumen | hereda | madera |
+| `ciudad.parapeto` | Parapeto | volumen | hereda | adobe, piedra |
+| `ciudad.pergola` | Pérgola | remate | hereda | toldo, celosía |
+| `ciudad.farol` | Farol | remate | decoración | ámbar |
+| `actor.gualdrapa` | Gualdrapa | actor | por facción | cuatro cortes |
+| `detalle.gavilla` | Gavilla | detalle | decoración | trigo, paja |
+| `detalle.caja` | Caja | detalle | decoración | tablas |
+| `detalle.tonel` | Tonel | detalle | decoración | madera |
+| `interfaz.niebla` | Límite de visión | interfaz | memoria | recorte por casilla |
+
+## Recetas de referencia
+
+El primer término de cada par es el anclaje, el segundo es el tipo. Los conjuntos definen el espacio que ocupan antes de elegir dibujos. Los elementos de estado se instalan sólo cuando corresponde. En estas recetas el identificador de anclaje es estable aunque cambie el orden de producción.
+
+- **ciudad**. `muro` → `ciudad.muro`, `arco` → `ciudad.puerta`, `subida` → `ciudad.escalera`, `torre.oeste` → `ciudad.torre`, `torre.este` → `ciudad.torre`, `torre.alta` → `ciudad.torre`, `techo.oeste` → `ciudad.techo`, `techo.este` → `ciudad.techo`, `techo.alto` → `ciudad.techo`, `tejado` → `ciudad.casa`, `plaza` → `ciudad.mercado`, `insignia` → `marca.pendon`, `umbral` → `via.umbral`.
+- **molino**. `cuerpo` → `molino.cuerpo`, `eje` → `molino.aspas`, `campo` → `molino.trigo`, `cerca` → `molino.valla`, `carro` → `molino.carro`, `carga` → `molino.carga`.
+- **torre**. `cuerpo` → `sitio.atalaya`, `piedras` → `roca.canto`.
+- **ruinas**. `norte` → `sitio.columnas`, `sur` → `sitio.columnas`, `maleza` → `flora.seto`, `tesoro` → `sitio.cofre`.
+- **bosque**. `alto` → `flora.pino`, `medio` → `flora.roble`, `bajo` → `flora.seto`, `flores` → `flora.flores`, `roca` → `roca.macizo`.
+- **laguna**. `agua` → `agua.laguna`, `orilla` → `agua.orilla`, `junco` → `flora.junco`, `canto` → `roca.canto`, `flor` → `flora.nenufar`.
+- **cruce**. `suelo` → `suelo.pradera`, `base` → `via.lecho`, `nudo` → `via.cruce`, `borde` → `via.arcen`, `huellas` → `via.rodera`.
+- **heroe**. `caballo` → `actor.montura`, `capa` → `actor.jinete`, `bandera` → `marca.pendon`, `apoyo` → `efecto.contacto`.
+- **mina**. `boca` → `sitio.bocamina`, `roca` → `roca.macizo`, `carga` → `molino.carro`.
+- **posta**. `toldo` → `sitio.posta`, `propietario` → `marca.pendon`, `carro` → `sitio.carreta`.
+- **puente**. `tablero` → `via.puente`, `norte` → `via.umbral`, `sur` → `via.umbral`.
+
+La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tablones en lugar de la torre central y la escalera pétrea. F03 eleva el pináculo central. F04 sustituye las tres cubiertas por cúpula baja y dos parapetos de adobe. Conservar el vano y el único umbral. Los pendones aplican el corte y la figura de la facción. Intercambiar norte y sur por oeste y este en el puente horizontal. Las cargas dispersas se retiran al entrar en su casilla. La carreta de posta sólo aparece con enlace.
+
+## Reglas de montaje
+
+- Un archivo por variante y dirección. Registrar identificador, versión, SHA-256, ancho, alto, límites alfa, apoyo en píxeles desde la esquina superior izquierda, tamaño en el mundo, terreno, clase, familia, huella relativa, accesos, conectores, orden de pintado, peso y estados compatibles. Registrar el punto de unión de la pieza hija y el que ofrece la pieza madre. Ambos deben coincidir tras situarlas.
+- Una celda (x,y) tiene centro (32x + 16, 32y + 16) en unidades de mapa. El exterior del tablero nunca es destino. Los apoyos de árbol, roca pequeña bloqueante y actor quedan en su centro. Masa de roca grande y grieta alargada ocupan dos celdas contiguas. Los adornos carecen de huella bloqueante. Ninguna raíz sobre acceso, calzada, agua o punto de partida. El héroe ocupa temporalmente su propio destino.
+- El tablero de puente sustituye la superficie sobre agua en una hilera recta de hasta tres casillas. Permite entrar y salir sólo por sus dos extremos cardinales. Verificar ambos extremos antes de situarlo. Los puentes sobre el agua nunca admiten un salto diagonal. Los arcos de orilla y vallas dejan el vano libre. Los caminos sobre suelo firme permiten al jinete salir al campo.
+- Producir cada orientación con idéntica luz. Una máscara por dirección de empalme. Los canales de lecho, rodadura y banquina se recortan con el mismo perfil en los dos lados del empalme. En una intersección de tres suelos recortar las máscaras por prioridad antes de mezclar, sin sumar opacidades dos veces. El borde exterior prolonga la textura bajo el marco.
+- No voltear, deformar ni recolorear al cargar. La talla permitida pertenece a la receta y se conserva por instancia. Un recorte transparente deja al menos 6 % libre a cada borde. Las sombras se componen por separado. El panel, las marcas de alcance y las luces de visita quedan fuera del cálculo de tránsito. El umbral y su señal se pueden seleccionar por teclado aunque se oculte su volumen.

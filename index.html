@@ -1,0 +1,2555 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Atlas de diseño | Laberintos</title>
+<link rel="stylesheet" href="web/atlas.css">
+<link rel="icon" href="web/rosa.svg">
+<script src="web/atlas.js" defer></script>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 4l6-2 6 3 6-2v17l-6 2-6-3-6 2zM9 2v17m6-14v17"/></symbol>
+<symbol id="i-gallery" viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="15" rx="2"/><path d="m6 15 5-5 3 3 3-2 4 4M2 7v13q0 2 2 2h13"/><circle cx="16" cy="7" r="1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18M7 14h2m3 0h2m3 0h.1M7 17h2m3 0h2"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v8c0 4 14 4 14 0V6M2 10c0 4 14 4 14 0m0 0q6 0 6 3v5c0 3-14 4-14 0v-1m8-1q6 0 6-3"/></symbol>
+<symbol id="i-horse" viewBox="0 0 24 24"><path d="M4 21h16l-2-4c2-7-1-12-8-12L7 2v5L2 13l3 3 6-3-4 5zm4-11h1M7 18h11"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12q11-16 22 0-11 16-22 0z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h9q6-3 0-6H7Q1 9 7 6h9"/></symbol>
+<symbol id="i-shovel" viewBox="0 0 24 24"><path d="m3 21 1-7 4-4 6 6-4 4zm8-8 7-7m-3-3 6 6c4-4-2-10-6-6z"/></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24"><path d="m1 20 9-16 4 7 3-4 6 13zM6 11l3 2 2-3 3 1 2 3"/></symbol>
+<symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6q2-4 6 0t8 0q4-3 6 0M2 12q2-4 6 0t8 0q4-3 6 0M2 18q2-4 6 0t8 0q4-3 6 0"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3c5-5 10 5 16 0v12c-6 5-11-5-16 0"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="15" cy="8" r="1.5"/><path d="m3 17 6-6 6 6 3-3 3 3"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M3 4h5v16H3zM8 4h5v16H8zm6 2 4-1 4 14-4 1zM3 8h10"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="m8 13 3 3 5-6M9 2h6v4H9z"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M3 3h18v14h-9l-6 4v-4H3zM7 8h10M7 12h7"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22C0 10 4 3 12 3s12 7 0 19z"/><circle cx="12" cy="10" r="3"/></symbol>
+</defs></svg>
+
+<header>
+  <button id="menu" class="plain mobile" aria-label="Abrir índice" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <a class="brand" href="#inicio"><img src="web/rosa.svg" alt="">Laberintos</a>
+  <span class="crumb">Atlas de diseño</span>
+  <button id="search" title="Buscar en el atlas"><svg class="icon"><use href="#i-search"/></svg><span>Buscar en el atlas</span><kbd>/</kbd></button>
+  <button id="notes"><svg class="icon"><use href="#i-note"/></svg>Notas <b>0</b></button>
+</header>
+<div id="shade" hidden></div>
+<nav aria-label="Índice de capítulos">
+  <a href="#inicio"><svg class="icon"><use href="#i-home"/></svg>Vista general</a>
+  <a href="#laminas"><svg class="icon"><use href="#i-gallery"/></svg>Láminas</a>
+  <h2>Introducción</h2><a href="#marco"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Marco narrativo</a><a href="#alcance"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Alcance del diseño</a><h2>Mecánicas</h2><a href="#turnos"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Turnos y calendario</a><a href="#recursos"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg>Recursos</a><a href="#movimiento"><svg class="icon" aria-hidden="true"><use href="#i-horse"/></svg>Movimiento del héroe</a><a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Niebla de guerra</a><a href="#rutas"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Búsqueda de rutas</a><a href="#eventos"><svg class="icon" aria-hidden="true"><use href="#i-shovel"/></svg>Eventos y excavación</a><h2>Geografía</h2><a href="#agua"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>Agua y litoral</a><a href="#relieve"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg>Relieve y obstáculos</a><a href="#terreno"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Terrenos y transiciones</a><h2>Mundo y arte</h2><a href="#facciones"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Facciones</a><a href="#generacion"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Generación del mapa</a><a href="#arte"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Referencias visuales</a><h2>Referencia</h2><a href="#glosario"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg>Glosario técnico</a><a href="#inventario"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Inventario visual</a><a href="#casos"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Casos de prueba</a>
+</nav>
+<main>
+  <article id="inicio" hidden>
+    <div class="hero">
+      <img src="arte/comarca.png" alt="Regiones de pradera, desierto, tundra y nieve">
+      <div>
+        <div class="eyebrow">Estrategia por turnos</div>
+        <h1>Atlas de diseño</h1>
+        <p>El territorio, sus habitantes y las reglas de exploración.</p>
+        <a href="#marco">Marco narrativo <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <button class="plain enlarge" data-image="comarca" aria-label="Ampliar mapa regional"><svg class="icon"><use href="#i-expand"/></svg></button>
+    </div>
+    <section class="collection"><h2>Geografía</h2><div class="cards"><a class="card hidrografia" href="#agua"><img src="arte/hidrografia.png" alt="" loading="lazy"><div><h3>Agua y litoral<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Fiordos, deltas, estuarios y costas por terreno.</p></div></a><a class="card montanas" href="#relieve"><img src="arte/montanas.png" alt="" loading="lazy"><div><h3>Relieve y obstáculos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cordilleras, pasos y restricciones de tránsito.</p></div></a><a class="card ecotonos" href="#terreno"><img src="arte/ecotonos.png" alt="" loading="lazy"><div><h3>Terrenos y transiciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Suelos, vegetación y bordes entre casillas.</p></div></a></div></section><section class="collection"><h2>Mecánicas</h2><div class="cards"><a class="card pradera" href="#turnos"><img src="arte/pradera.png" alt="" loading="lazy"><div><h3>Turnos y calendario<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Apertura, acciones y cierre de cada día.</p></div></a><a class="card bienes" href="#recursos"><img src="arte/bienes.png" alt="" loading="lazy"><div><h3>Recursos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Productores, recogida e ingresos diarios.</p></div></a><a class="card jinete" href="#movimiento"><img src="arte/jinete.png" alt="" loading="lazy"><div><h3>Movimiento del héroe<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Puntos diarios, tropas, equipo y terreno.</p></div></a><a class="card tundra" href="#vision"><img src="arte/tundra.png" alt="" loading="lazy"><div><h3>Niebla de guerra<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Visibilidad, descubrimiento y memoria.</p></div></a><a class="card caminos" href="#rutas"><img src="arte/caminos.png" alt="" loading="lazy"><div><h3>Búsqueda de rutas<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Costes, accesos y rutas para carros.</p></div></a><a class="card lugares" href="#eventos"><img src="arte/lugares.png" alt="" loading="lazy"><div><h3>Eventos y excavación<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Condiciones, recompensas y acciones.</p></div></a></div></section><section class="collection"><h2>Mundo y arte</h2><div class="cards"><a class="card heraldica" href="#facciones"><img src="arte/heraldica.png" alt="" loading="lazy"><div><h3>Facciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cuatro identidades visuales y sus entornos.</p></div></a><a class="card desierto" href="#generacion"><img src="arte/desierto.png" alt="" loading="lazy"><div><h3>Generación del mapa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Semillas, geografía y variaciones.</p></div></a><a class="card interfaz" href="#arte"><img src="arte/interfaz.png" alt="" loading="lazy"><div><h3>Referencias visuales<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cámara, escala, animación e interfaz.</p></div></a></div></section><section class="collection"><h2>Referencia</h2><div class="cards"><a class="card naturaleza" href="#glosario"><img src="arte/naturaleza.png" alt="" loading="lazy"><div><h3>Glosario técnico<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Definiciones del modelo de juego.</p></div></a><a class="card despiece" href="#inventario"><img src="arte/despiece.png" alt="" loading="lazy"><div><h3>Inventario visual<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Tipos, relaciones y montaje de piezas.</p></div></a><a class="card nieve" href="#casos"><img src="arte/nieve.png" alt="" loading="lazy"><div><h3>Casos de prueba<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Resultados de referencia para dos días.</p></div></a></div></section>
+  </article>
+  <article id="laminas" hidden>
+    <div class="eyebrow">Referencia gráfica</div><h1 id="laminas--laminas">Láminas</h1>
+    <p>Ampliá una imagen para revisar los detalles o marcar un punto.</p>
+    <div class="gallery"><figure><button class="open-image" data-image="montanas" aria-label="Ampliar Relieve y pasos"><img alt="Relieve y pasos" src="arte/montanas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Relieve y pasos</figcaption></figure><figure><button class="open-image" data-image="costas" aria-label="Ampliar Costas por terreno"><img alt="Costas por terreno" src="arte/costas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Costas por terreno</figcaption></figure><figure><button class="open-image" data-image="hidrografia" aria-label="Ampliar Formas del agua"><img alt="Formas del agua" src="arte/hidrografia.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Formas del agua</figcaption></figure><figure><button class="open-image" data-image="comarca" aria-label="Ampliar Mapa regional"><img alt="Mapa regional" src="arte/comarca.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Mapa regional</figcaption></figure><figure><button class="open-image" data-image="pradera" aria-label="Ampliar Pradera"><img alt="Pradera" src="arte/pradera.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Pradera</figcaption></figure><figure><button class="open-image" data-image="tundra" aria-label="Ampliar Tundra"><img alt="Tundra" src="arte/tundra.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Tundra</figcaption></figure><figure><button class="open-image" data-image="nieve" aria-label="Ampliar Nieve"><img alt="Nieve" src="arte/nieve.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Nieve</figcaption></figure><figure><button class="open-image" data-image="desierto" aria-label="Ampliar Desierto"><img alt="Desierto" src="arte/desierto.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Desierto</figcaption></figure><figure><button class="open-image" data-image="heraldica" aria-label="Ampliar Emblemas"><img alt="Emblemas" src="arte/heraldica.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Emblemas</figcaption></figure><figure><button class="open-image" data-image="ecotonos" aria-label="Ampliar Transiciones"><img alt="Transiciones" src="arte/ecotonos.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Transiciones</figcaption></figure><figure><button class="open-image" data-image="caminos" aria-label="Ampliar Caminos"><img alt="Caminos" src="arte/caminos.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Caminos</figcaption></figure><figure><button class="open-image" data-image="naturaleza" aria-label="Ampliar Vegetación y relieve"><img alt="Vegetación y relieve" src="arte/naturaleza.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Vegetación y relieve</figcaption></figure><figure><button class="open-image" data-image="jinete" aria-label="Ampliar Héroe y montura"><img alt="Héroe y montura" src="arte/jinete.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Héroe y montura</figcaption></figure><figure><button class="open-image" data-image="despiece" aria-label="Ampliar Módulos de ciudad"><img alt="Módulos de ciudad" src="arte/despiece.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Módulos de ciudad</figcaption></figure><figure><button class="open-image" data-image="lugares" aria-label="Ampliar Lugares visitables"><img alt="Lugares visitables" src="arte/lugares.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Lugares visitables</figcaption></figure><figure><button class="open-image" data-image="bienes" aria-label="Ampliar Recursos y objetos"><img alt="Recursos y objetos" src="arte/bienes.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Recursos y objetos</figcaption></figure><figure><button class="open-image" data-image="interfaz" aria-label="Ampliar Interfaz de juego"><img alt="Interfaz de juego" src="arte/interfaz.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Interfaz de juego</figcaption></figure></div>
+  </article>
+  <article id="marco" data-group="Introducción" hidden><div class="eyebrow">Introducción</div><h1 id="marco--marco-narrativo">Marco narrativo</h1>
+<p>La ciudad depende de un molino que dejó de enviar provisiones. El último carro regresó vacío, con el eje cubierto de barro. El informe del carretero sitúa el corte al este del cruce, pero nadie volvió a recorrer ese tramo.</p>
+<h2 id="marco--situacion-inicial">Situación inicial</h2>
+<p>Después de una crecida, la ciudad conserva el control de sus almacenes. Los caminos hacia los centros de producción cambiaron. El jugador dirige una expedición para reconocer el terreno, restablecer el suministro y decidir en qué rutas invertir.</p>
+<figure><button class="open-image" data-image="pradera" aria-label="Ampliar Ciudad, cruce de caminos y molino. Referencia general de composición."><img alt="Ciudad, cruce de caminos y molino. Referencia general de composición." src="arte/pradera.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Ciudad, cruce de caminos y molino. Referencia general de composición.</figcaption></figure>
+<p>El mapa de inicio muestra únicamente lo que se ve desde la ciudad y el héroe. El informe indica una dirección aproximada. El molino no aparece en la lista de destinos hasta que se observa su acceso.</p>
+<h2 id="marco--primera-decision">Primera decisión</h2>
+<p>La salida al este permite buscar el molino y asegurar provisiones. El camino al norte conduce a una zona minera que puede financiar mejoras en la ciudad. Una caja abandonada en el cruce da madera de inmediato. Desviarse para recogerla consume tiempo de viaje.</p>
+<h2 id="marco--secuencia-de-objetivos">Secuencia de objetivos</h2>
+<ol>
+<li><strong>Localizar el molino.</strong> Observar al menos uno de sus accesos. El informe se actualiza aunque el héroe siga de largo.</li>
+<li><strong>Recuperar la producción.</strong> Detenerse en un acceso y capturar el molino. La ciudad debe recibir al menos un pago diario de ese productor.</li>
+<li><strong>Reconocer la ruta.</strong> Confirmar una conexión de caminos conocidos y transitables para carros entre el molino y la ciudad. El campo abierto permite que pase el héroe, pero interrumpe la ruta del carro.</li>
+<li><strong>Volver a la ciudad.</strong> Visitarla con el molino aún bajo control y la conexión confirmada. Se completa el escenario al verificar las condiciones, sin consumir un día adicional.</li>
+</ol>
+<p>Los pasos 2 y 3 pueden cumplirse en cualquier orden después del descubrimiento. La producción se acredita al jugador incluso durante el reconocimiento. La conexión es un objetivo adicional de este escenario. La validación del mapa exige al menos un recorrido completo para carros, aunque el trayecto directo esté interrumpido.</p>
+<h2 id="marco--relato-a-traves-de-acciones">Relato a través de acciones</h2>
+<p>Al cruzar por primera vez una casilla junto al camino inundado, una nota del carretero indica dónde se enterraron herramientas. El mensaje permite deducir una ubicación. Excavar ahí con una pala entrega mineral. El hallazgo es opcional y tiene un identificador único.</p>
+<h2 id="marco--alcance-del-diseno">Alcance del diseño</h2>
+<p><strong>Reglas base.</strong> Un turno representa un día. Se explora con un héroe, se administra una ciudad, se obtiene producción y se reconocen rutas. Las tropas sólo intervienen en el movimiento.</p>
+<p><strong>Escenario propuesto.</strong> La crecida, los destinos, las recompensas concretas y los objetivos son un primer caso de diseño. No hay límite de cuatro días. El escenario puede exigir menos o más viajes según la geografía.</p>
+<p><strong>Fuera de esta etapa.</strong> Combate, rivales activos, reclutamiento detallado, campañas y un árbol de construcciones. Las postas y la entrega de ámbar se conservan como ampliaciones posibles. Esta revisión sustituye los ejemplos económicos anteriores. No se acumulan PM entre días, las provisiones no suman PM y el molino produce cada día sin premio inicial. El atlas documenta reglas en revisión. No ejecuta una partida.</p></article>
+<article id="alcance" data-group="Introducción" hidden><div class="eyebrow">Introducción</div><h1 id="alcance--especificacion-y-alcance">Especificación y alcance</h1>
+<p>El atlas define el diseño de un juego de estrategia por turnos para una persona. La primera etapa cubre exploración, administración de una ciudad y control de rutas. El objetivo de esta edición es que se pueda resolver un día de partida en papel antes de programar el juego.</p>
+<h2 id="alcance--como-leer-las-definiciones">Cómo leer las definiciones</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué fija</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regla base</td>
+<td>Comportamiento común</td>
+<td>Un turno equivale a un día y una carga se recoge una sola vez</td>
+</tr>
+<tr>
+<td>Parámetro propuesto</td>
+<td>Valor inicial para ajustar</td>
+<td>24 PM base, 4 PM por excavar y radio visual de 2 casillas</td>
+</tr>
+<tr>
+<td>Escenario</td>
+<td>Distribución, historia y objetivos concretos</td>
+<td>Una crecida interrumpe el camino directo al molino</td>
+</tr>
+<tr>
+<td>Referencia visual</td>
+<td>Escala, composición y materiales</td>
+<td>El héroe sobre el mapa mide entre 88 y 96 unidades con su estandarte</td>
+</tr>
+<tr>
+<td>Caso de prueba</td>
+<td>Resultado que debería reproducirse</td>
+<td>Con una mina capturada el primer cierre suma 250 de oro</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los nombres funcionales identifican el comportamiento. Las facciones F01 a F04 describen identidad y entorno de referencia. Ni los nombres ni los colores determinan la propiedad, el coste de paso o la visibilidad.</p>
+<h2 id="alcance--dependencias-de-diseno">Dependencias de diseño</h2>
+<ol>
+<li>El calendario ordena movimientos, visitas e ingresos.</li>
+<li>El mapa define qué casillas son transitables, sus costes y los accesos de cada lugar.</li>
+<li>La visibilidad limita qué parte de ese mapa se puede consultar.</li>
+<li>La búsqueda de rutas opera con el conocimiento de cada jugador.</li>
+<li>Los pasos confirmados producen descubrimientos, recogidas y eventos. La visita y el control requieren una orden al acceso.</li>
+<li>Al cierre, la ciudad recibe los ingresos de los productores controlados.</li>
+</ol>
+<h2 id="alcance--limites-de-la-edicion">Límites de la edición</h2>
+<p>El atlas funciona como documentación web independiente. Los ejemplos describen el comportamiento deseado. El combate táctico, los rivales activos y las campañas quedan fuera de alcance. Las cifras de balance y la distribución de semillas requieren pruebas de juego futuras.</p></article>
+<article id="turnos" data-group="Mecánicas" hidden><div class="eyebrow">Mecánicas</div><h1 id="turnos--turnos-y-calendario">Turnos y calendario</h1>
+<p>Un turno representa un día del calendario. El jugador puede mover al héroe varias veces, interactuar con lugares y administrar la ciudad antes de terminar el turno.</p>
+<h2 id="turnos--fecha-de-la-partida">Fecha de la partida</h2>
+<p>El contador absoluto D empieza en 1. Cada semana tiene 7 días y cada mes tiene 4 semanas. El calendario de 28 días por mes es un parámetro inicial. No se usa el reloj real.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Día absoluto</th>
+<th>Mes</th>
+<th>Semana del mes</th>
+<th>Día de la semana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>28</td>
+<td>1</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr>
+<td>29</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se calcula el mes como 1 + piso((D − 1) / 28). Para la semana se toma el resto de dividir D − 1 por 28, se divide por 7, se redondea hacia abajo y se suma 1. Para el día de la semana se suma 1 al resto de dividir D − 1 por 7.</p>
+<h2 id="turnos--orden-de-resolucion">Orden de resolución</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Datos de entrada</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apertura</td>
+<td>Día, tropas y equipo asignado</td>
+<td>Fijar el presupuesto diario, restablecer los PM y actualizar la visión</td>
+</tr>
+<tr>
+<td>Acciones</td>
+<td>Órdenes confirmadas</td>
+<td>Resolver cada paso, recogida, evento, visita o excavación en orden</td>
+</tr>
+<tr>
+<td>Cierre</td>
+<td>Propiedad final de los productores</td>
+<td>Calcular y acreditar la producción del día una sola vez</td>
+</tr>
+<tr>
+<td>Cambio de fecha</td>
+<td>Cierre confirmado</td>
+<td>Descartar PM sobrantes, incrementar D en 1 y abrir el día siguiente</td>
+</tr>
+</tbody>
+</table></div>
+<p>El día 1 se abre sin producción previa. Al terminar el día 7 se cobra el día 7 y se abre el día 8. El cambio de semana o de mes no paga una segunda vez.</p>
+<h2 id="turnos--que-consume-tiempo">Qué consume tiempo</h2>
+<p>Moverse y excavar gastan PM. Seleccionar una ruta, leer el mapa, asignar equipo, capturar un lugar desde su acceso o consultar la ciudad cuestan 0 PM. Al quedar sin movimiento todavía se pueden realizar acciones gratuitas.</p>
+<p><strong>Terminar turno</strong> es una orden explícita. Antes de confirmarla se ven los PM que se perderán y el ingreso por productor. La orden espera a que termine el desplazamiento activo. Cuando un escenario finaliza por una acción, la partida queda cerrada sin una liquidación posterior.</p>
+<h2 id="turnos--integridad-de-una-orden">Integridad de una orden</h2>
+<p>Cada orden identifica partida, día, jugador, número de orden y revisión de la vista del jugador. Una orden procesada devuelve su resultado anterior si se repite con los mismos datos. Reutilizar su número con otros datos se rechaza.</p>
+<p>Registrar el cierre, los ingresos y la nueva fecha en una misma operación. La clave de cierre es la pareja partida y día. Si llegan dos órdenes distintas para cerrar el mismo día sólo la primera tiene efecto. Una recarga conserva fecha, PM, ingresos, acciones consumidas y observaciones.</p>
+<h2 id="turnos--estado-minimo-persistente">Estado mínimo persistente</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Entidad</th>
+<th>Datos que deben conservarse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partida</td>
+<td>Versiones, semillas, plano resuelto, día, fase y objetivos</td>
+</tr>
+<tr>
+<td>Jugador</td>
+<td>Facción, cinco saldos, lugares propios y memoria del mapa</td>
+</tr>
+<tr>
+<td>Héroe</td>
+<td>Posición, efectivos, inventario, equipo actual y previsto, PM iniciales y restantes</td>
+</tr>
+<tr>
+<td>Lugar y recurso disperso</td>
+<td>Identidad, accesos, propietario, recompensa inicial y disponibilidad</td>
+</tr>
+<tr>
+<td>Evento</td>
+<td>Condiciones, activaciones por ámbito, efectos y casillas excavadas</td>
+</tr>
+<tr>
+<td>Orden</td>
+<td>Identidad, último paso confirmado, resultado, cobros y cierres aplicados</td>
+</tr>
+</tbody>
+</table></div></article>
+<article id="recursos" data-group="Mecánicas" hidden><div class="eyebrow">Mecánicas</div><h1 id="recursos--recursos-y-productores">Recursos y productores</h1>
+<p>El jugador administra una reserva compartida entre la ciudad y el héroe. Cada ingreso tiene un recurso, una cantidad, una fuente identificable y un momento de acreditación.</p>
+<figure><button class="open-image" data-image="bienes" aria-label="Ampliar Cinco recursos en la fila superior. Los objetos de la fila inferior se identifican individualmente en el inventario."><img alt="Cinco recursos en la fila superior. Los objetos de la fila inferior se identifican individualmente en el inventario." src="arte/bienes.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Cinco recursos en la fila superior. Los objetos de la fila inferior se identifican individualmente en el inventario.</figcaption></figure>
+<h2 id="recursos--tipos-de-recurso">Tipos de recurso</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Unidad visual</th>
+<th>Fuente de referencia</th>
+<th>Uso previsto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oro</td>
+<td>Moneda</td>
+<td>Mina de oro</td>
+<td>Obras y compra de equipo</td>
+</tr>
+<tr>
+<td>Madera</td>
+<td>Haz de troncos</td>
+<td>Carga dispersa o aserradero</td>
+<td>Estructuras de madera</td>
+</tr>
+<tr>
+<td>Mineral</td>
+<td>Bloque de roca</td>
+<td>Mina de mineral o excavación</td>
+<td>Obras y herramientas</td>
+</tr>
+<tr>
+<td>Provisiones</td>
+<td>Pan</td>
+<td>Molino</td>
+<td>Abastecimiento de la ciudad</td>
+</tr>
+<tr>
+<td>Ámbar</td>
+<td>Fragmento</td>
+<td>Hallazgo de escenario</td>
+<td>Objetivos especiales</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los usos económicos son posibilidades de diseño. No se descuenta comida por soldado, ni se otorgan PM por acumular recursos. Todos los saldos son enteros mayores o iguales a cero. Si un gasto excede el saldo, se rechaza completo.</p>
+<h2 id="recursos--tres-fuentes-de-ingreso">Tres fuentes de ingreso</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Activación</th>
+<th>Frecuencia</th>
+<th>Ejemplo propuesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Productor</td>
+<td>Cierre del día bajo control</td>
+<td>Cada día</td>
+<td>Mina de oro, 250 de oro</td>
+</tr>
+<tr>
+<td>Recurso disperso</td>
+<td>Entrar en su casilla</td>
+<td>Una vez por instancia</td>
+<td>Carga de 5 de madera</td>
+</tr>
+<tr>
+<td>Evento de escenario</td>
+<td>Cumplir disparador y condiciones</td>
+<td>Según el evento</td>
+<td>Excavar y obtener 3 de mineral</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un premio de captura se define como un evento separado. El mismo lugar puede entregar un premio inicial y generar ingresos diarios. La economía registra dos movimientos con causas distintas.</p>
+<h2 id="recursos--produccion-diaria">Producción diaria</h2>
+<p>El productor tiene identidad, tipo de recurso, rendimiento por día, propietario y estado operativo. Al cerrar el día, para cada recurso se suma el rendimiento de los productores operativos del jugador. Un productor neutral o inactivo aporta cero.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Productor</th>
+<th>Rendimiento por día</th>
+<th>Premio inicial en el ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mina de oro</td>
+<td>250 de oro</td>
+<td>250 de oro por primera captura</td>
+</tr>
+<tr>
+<td>Molino</td>
+<td>2 provisiones</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>Mina de mineral</td>
+<td>1 de mineral</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>Aserradero</td>
+<td>2 de madera</td>
+<td>Ninguno</td>
+</tr>
+</tbody>
+</table></div>
+<p>El propietario al cierre recibe la producción completa, incluso el día de captura. Si una regla de escenario retira el control antes del cierre, se conserva cualquier premio ya cobrado y se pierde el ingreso de ese día. Un sitio con dos accesos produce una vez. No hace falta dejar al héroe allí.</p>
+<h2 id="recursos--recogida-en-el-mapa">Recogida en el mapa</h2>
+<p>Una carga dispersa ocupa una casilla transitable y tiene identidad propia, tipo, cantidad y estado disponible o recogida. El héroe la toma automáticamente al entrar, aunque siga viaje. El saldo y la retirada del objeto se confirman juntos. Verla, trazar una ruta o pasar por al lado no la consume.</p>
+<p>Una carga de madera no bloquea el paso. Un árbol sí puede hacerlo, según su huella. Una carga recogida fuera de la visión de otro jugador sigue figurando en su memoria con la fecha de la última observación.</p>
+<h2 id="recursos--consulta-del-saldo">Consulta del saldo</h2>
+<p>La interfaz muestra por separado saldo actual, producción prevista al cierre y último movimiento confirmado. Las recompensas ocultas y las cargas sin recoger no se cuentan como ingreso previsto. Cada asiento registra día, jugador, recurso, variación, fuente y saldo resultante.</p></article>
+<article id="movimiento" data-group="Mecánicas" hidden><div class="eyebrow">Mecánicas</div><h1 id="movimiento--movimiento-del-heroe">Movimiento del héroe</h1>
+<p>La movilidad diaria fija cuántos puntos puede gastar el héroe. El terreno determina cuánto cuesta cada paso. El alcance efectivo depende de ambos y de las casillas que el jugador conoce.</p>
+<h2 id="movimiento--presupuesto-diario">Presupuesto diario</h2>
+<p><strong>PM iniciales = máx(8, 24 − 2 × piso(efectivos / 20) + bono de botas)</strong></p>
+<p>Los efectivos son la suma de individuos de todos los grupos. Dividir un grupo en dos no cambia la penalización. La fórmula usa un mínimo de 8 PM después de aplicar todos los modificadores. La ranura de pies admite un par de botas. El bono de ejemplo es 4 PM con botas de marcha y 0 sin ellas.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Efectivos</th>
+<th>Penalización</th>
+<th>Sin botas</th>
+<th>Con botas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 a 19</td>
+<td>0</td>
+<td>24</td>
+<td>28</td>
+</tr>
+<tr>
+<td>20 a 39</td>
+<td>2</td>
+<td>22</td>
+<td>26</td>
+</tr>
+<tr>
+<td>40 a 59</td>
+<td>4</td>
+<td>20</td>
+<td>24</td>
+</tr>
+<tr>
+<td>60 a 79</td>
+<td>6</td>
+<td>18</td>
+<td>22</td>
+</tr>
+<tr>
+<td>160 a 179</td>
+<td>16</td>
+<td>8</td>
+<td>12</td>
+</tr>
+<tr>
+<td>200 o más</td>
+<td>20 o más</td>
+<td>8</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p>La base de 24 PM se conserva como referencia. El mínimo, los tramos y el bono son valores de prueba. La penalización por tropas aumenta cada 20 individuos hasta alcanzar el mínimo efectivo. Con 200 efectivos el mínimo absorbe toda la mejora de las botas.</p>
+<h2 id="movimiento--cuando-cambia-la-movilidad">Cuándo cambia la movilidad</h2>
+<p>La apertura usa una única instantánea de tropas y equipo asignado. Un objeto sólo se puede asignar a un héroe. Incorporar o transferir tropas y equipar o quitar botas durante el día cambia la previsión de mañana. Los PM de hoy quedan fijados. Los sobrantes se pierden al cerrar.</p>
+<p>El panel distingue el presupuesto inicial, lo que queda hoy y la previsión para mañana. Con 19 efectivos y 12 PM ya gastados quedan 12. Si se incorpora un soldado y se equipan botas, mañana habrá 26 PM. Cambiar las botas otra vez hoy no devuelve puntos.</p>
+<h2 id="movimiento--coste-por-casilla">Coste por casilla</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Superficie efectiva</th>
+<th>Paso recto</th>
+<th>Paso diagonal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camino o paso de tablones</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Campo abierto de pradera</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Tundra o desierto</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Nieve</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Pantano transitable</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Paso sobre hielo habilitado</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Puente</td>
+<td>1 por su eje</td>
+<td>Prohibido</td>
+</tr>
+<tr>
+<td>Agua sin cruce habilitado, grieta, tronco o edificio</td>
+<td>Prohibido</td>
+<td>Prohibido</td>
+</tr>
+</tbody>
+</table></div>
+<p>El coste es el de <strong>entrar</strong> en el destino. No se cobra el origen. Una diagonal legal suma 1. El pantano es una condición local sobre el suelo base. Un paso elevado habilitado sobre pantano cuesta 1. Una turbera profunda señalada como obstáculo sigue siendo infranqueable.</p>
+<p>Primero resolver el bloqueo físico y las excepciones explícitas de puente o paso sobre hielo. Luego aplicar la infraestructura transitable, después el pantano y finalmente el terreno base. Las mezclas visuales entre casillas no cambian el coste.</p>
+<h2 id="movimiento--ejemplo-de-alcance">Ejemplo de alcance</h2>
+<p>Con 24 PM, sobre una línea sin obstáculos, se pueden recorrer 24 casillas de camino, 12 de campo abierto o 6 de pantano. Un tramo de tres caminos, un campo diagonal y un pantano recto cuesta 3 + 3 + 4 = 10 PM. Con 40 efectivos y botas se sale con 24 y quedan 14.</p>
+<p>La duración de la animación es independiente del coste. Acelerar u omitir el movimiento conserva los PM, las observaciones y los eventos.</p></article>
+<article id="vision" data-group="Mecánicas" hidden><div class="eyebrow">Mecánicas</div><h1 id="vision--descubrimiento-y-niebla-de-guerra">Descubrimiento y niebla de guerra</h1>
+<p>Cada jugador conserva su propia versión del mapa. Descubrir una casilla es permanente. Ver lo que ocurre ahora en esa casilla depende de las fuentes de visión que estén cerca.</p>
+<h2 id="vision--estados-de-una-casilla">Estados de una casilla</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Qué se dibuja</th>
+<th>Qué se puede consultar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desconocida</td>
+<td>Cobertura opaca uniforme</td>
+<td>Coordenadas y límites del tablero</td>
+</tr>
+<tr>
+<td>Visible</td>
+<td>Terreno e ítems observables actuales</td>
+<td>Coste, obstáculos y datos públicos del lugar</td>
+</tr>
+<tr>
+<td>Recordada</td>
+<td>Último terreno observado con sombreado y fecha</td>
+<td>Última información conocida, marcada como estimada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una casilla pasa de desconocida a visible al observarse, de visible a recordada al salir de visión y de recordada a visible al volver. Nunca regresa al estado desconocido. Los depósitos enterrados y los guiones ocultos no se revelan al observar el terreno.</p>
+<h2 id="vision--calculo-de-visibilidad">Cálculo de visibilidad</h2>
+<p>Se propone un radio de 2 casillas para el héroe y 3 para la ciudad propia, medido desde su acceso principal. Una casilla está en radio si el mayor de los desplazamientos horizontal y vertical no supera ese valor. La visión del jugador es la unión de todas sus fuentes, recortada al tablero.</p>
+<p>La primera versión no tiene oclusión por altura. El bosque y los edificios bloquean el paso según su huella y permiten ver detrás dentro del radio. Los productores no otorgan visión. El propietario conoce sus ingresos y su control efectivo, sin recibir datos de las casillas vecinas.</p>
+<p>Se recalcula al abrir la partida, al abrir cada día, tras cada paso y al ganar o perder una fuente. Un cambio observable actualiza la memoria en ese momento. Una casilla que deja de verse conserva su última observación pública y el día correspondiente.</p>
+<h2 id="vision--descubrimiento-de-lugares">Descubrimiento de lugares</h2>
+<p>Al observar el primer acceso de un lugar se registra el lugar y ese acceso. Otros accesos se incorporan a medida que se observan. Ver una parte del edificio no revela la posición de una entrada oculta. Un lugar puede estar descubierto sin haber sido visitado ni capturado.</p>
+<p>Al descubrir varias casillas en el mismo paso se actualiza la visión completa y se resuelven los descubrimientos por fila y columna. Si dos accesos aparecen a la vez, se emite un solo descubrimiento del lugar. Observar un tramo de costa o ladera no descubre el contorno completo del accidente geográfico. Una marca de misión puede indicar una zona aproximada sin dar de alta un destino.</p>
+<h2 id="vision--ejemplo-en-una-fila">Ejemplo en una fila</h2>
+<p>En un tablero de 9 columnas, con un héroe en (2, 2), radio 2 y sin otra fuente cercana, se ven las columnas 0 a 4 de la fila 2. Al llegar a (5, 2) se ven las columnas 3 a 7. Las columnas 0 a 2 quedan recordadas y la 8 sigue desconocida.</p>
+<h2 id="vision--limite-de-informacion">Límite de información</h2>
+<p>La búsqueda, el minimapa, el texto accesible, la lista de lugares, los precios de ruta y los mensajes usan la misma vista del jugador. Un cambio fuera de visión no modifica la ruta ofrecida, el orden de la lista ni su revisión visible. Una ficha recordada muestra la fecha de su última observación. Al recuperar visión se sustituye esa información.</p>
+<p>La autoridad de la partida mantiene separados el estado real y la vista de cada jugador. El cliente recibe sólo su vista, los datos propios y los hechos públicos. Una imagen completa del mapa detrás de una capa oscura expondría terreno desconocido. La ilustración del atlas es una referencia de arte con todos los elementos visibles.</p></article>
+<article id="rutas" data-group="Mecánicas" hidden><div class="eyebrow">Mecánicas</div><h1 id="rutas--busqueda-de-rutas">Búsqueda de rutas</h1>
+<p>El héroe elige el recorrido de menor coste en PM según el mapa conocido. Una ruta más larga por camino puede costar menos que un atajo por pantano.</p>
+<h2 id="rutas--cuatro-relaciones-independientes">Cuatro relaciones independientes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Relación</th>
+<th>Conecta</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vecindad</td>
+<td>Casillas contiguas</td>
+<td>Costuras, vegetación y contacto visual</td>
+</tr>
+<tr>
+<td>Movimiento</td>
+<td>Casillas transitables mediante pasos dirigidos</td>
+<td>Coste y alcance del héroe</td>
+</tr>
+<tr>
+<td>Visita</td>
+<td>Un lugar con uno o varios accesos</td>
+<td>Elegir la entrada conocida de menor coste</td>
+</tr>
+<tr>
+<td>Abastecimiento</td>
+<td>Tramos cardinales de camino con extremos compatibles</td>
+<td>Comprobar si un carro puede llegar a la ciudad</td>
+</tr>
+</tbody>
+</table></div>
+<p>Coordenadas desde (0, 0) en la esquina superior izquierda. La columna crece hacia la derecha y la fila hacia abajo. Un recorrido se representa como una lista de coordenadas, con origen incluido a coste cero.</p>
+<h2 id="rutas--grafo-de-movimiento">Grafo de movimiento</h2>
+<p>Cada nodo es una casilla conocida y transitable. Se admiten hasta ocho vecinos. Una diagonal requiere que las dos casillas laterales sean conocidas y transitables. No se puede recortar una esquina entre dos obstáculos ni atravesar el costado de un puente. Entrar o salir de un puente exige respetar su eje cardinal.</p>
+<p>Cuando un borde es infranqueable, se elimina ese paso en ambos sentidos. Una diagonal requiere los dos recorridos ortogonales de dos pasos libres de paredes y conexiones prohibidas.</p>
+<p>Cada arista dirigida cuesta lo que indica la tabla de movimiento para su destino y dirección. Entrar en campo desde un camino cuesta 2 y volver por el mismo paso cuesta 1. El coste de la ruta es la suma de sus pasos.</p>
+<h2 id="rutas--algoritmo-de-seleccion">Algoritmo de selección</h2>
+<ol>
+<li>Ejecutar Dijkstra desde la posición del héroe sobre la vista del jugador. Ordenar la cola por coste acumulado, fila y columna, en ese orden. Sustituir un predecesor sólo si mejora el coste.</li>
+<li>Para una casilla, usar su distancia mínima. Para un lugar, elegir entre sus accesos conocidos y alcanzables por coste, fila y columna. Un héroe ya en el acceso puede visitar por 0 PM.</li>
+<li>Reconstruir la secuencia de pasos. Marcarla como estimada si un destino o lateral necesario es recordado. Distinguir estar fuera del presupuesto de no tener conexión conocida.</li>
+<li>Si el coste supera los PM restantes, indicar el déficit y ofrecer la última casilla alcanzable del recorrido. Sólo se viaja hasta ella si el jugador la elige. Una ruta imposible no consume PM.</li>
+</ol>
+<h2 id="rutas--exploracion-de-frontera">Exploración de frontera</h2>
+<p>Un objetivo desconocido devuelve «Sin explorar» sin consultar el terreno real. El jugador puede seleccionar una frontera conocida y alcanzable desde la que el radio de visión abarque al menos una casilla desconocida. Al llegar se actualiza el mapa y termina la orden. El jugador elige el próximo destino con la nueva información.</p>
+<h2 id="rutas--ejecucion-paso-a-paso">Ejecución paso a paso</h2>
+<p>Validar la orden y fijar la secuencia mostrada. Antes de cada paso comprobar destino, laterales, eje, PM y coste previsto. Los vecinos inmediatos están dentro del radio del héroe. Si el paso es inválido no se cobra ni se mueve al héroe.</p>
+<p>Después de descontar el paso y mover, actualizar visión y descubrimientos, recoger recursos y resolver eventos de entrada. Si un evento cambia el mapa, refrescar la vista. Detenerse ante una interrupción explícita o un cambio observado que invalide el trayecto pendiente, su coste o el acceso elegido. Un cambio ajeno a la ruta no la desvía.</p>
+<p>Conservar los pasos ya completados y sus efectos. Mostrar el motivo, el saldo y un nuevo cálculo sin redirigir automáticamente. Al llegar al acceso elegido, completar la visita solicitada y luego la captura si se confirmó esa acción y el sitio sigue neutral. Una parada forzada o un simple tránsito no cuenta como visita.</p>
+<h2 id="rutas--ejemplo-de-coste-minimo">Ejemplo de coste mínimo</h2>
+<p>En esta cuadrícula conocida de 5 por 2, toda la fila superior es camino. En la inferior el origen y la meta son camino y las tres posiciones intermedias son pantano.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fila</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Camino</td>
+<td>Camino</td>
+<td>Camino</td>
+<td>Camino</td>
+<td>Camino</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Origen</td>
+<td>Pantano</td>
+<td>Pantano</td>
+<td>Pantano</td>
+<td>Meta</td>
+</tr>
+</tbody>
+</table></div>
+<p>El recorrido recto cuesta 4 + 4 + 4 + 1 = 13 PM. El camino por la fila superior cuesta 6 PM. Con el desempate definido se eligen (0, 1), (1, 0), (2, 0), (3, 0) y (4, 1). Los dos pasos diagonales cuestan 2 cada uno. Con 5 PM falta 1 y la última casilla del plan que se puede pagar es (3, 0).</p>
+<h2 id="rutas--rutas-de-abastecimiento">Rutas de abastecimiento</h2>
+<p>Un carro sólo recorre caminos conocidos y conectados por lados cardinales recíprocos. Se confirma la ruta cuando existe una cadena de tramos observados entre los dos accesos. Si falta información se indica «Conexión sin confirmar». Se vuelve a evaluar ante observaciones nuevas. El escenario de introducción tiene infraestructura fija tras generar el mapa. Varias conexiones con un productor nunca multiplican su rendimiento.</p></article>
+<article id="eventos" data-group="Mecánicas" hidden><div class="eyebrow">Mecánicas</div><h1 id="eventos--eventos-y-excavacion">Eventos y excavación</h1>
+<p>Un evento de escenario conecta una condición narrativa con una acción verificable en el mapa. Puede entregar recursos, revelar una pista o cambiar un objetivo.</p>
+<h2 id="eventos--definicion-de-un-evento">Definición de un evento</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>Identidad estable dentro del escenario</td>
+<td>E03</td>
+</tr>
+<tr>
+<td>Disparador</td>
+<td>Hecho que inicia la evaluación</td>
+<td>Excavar</td>
+</tr>
+<tr>
+<td>Objetivo</td>
+<td>Casilla o lugar al que se aplica</td>
+<td>(5, 2)</td>
+</tr>
+<tr>
+<td>Condiciones</td>
+<td>Requisitos que deben cumplirse juntos</td>
+<td>Pala disponible y pista E02 obtenida</td>
+</tr>
+<tr>
+<td>Efectos</td>
+<td>Cambios aplicados en una sola operación</td>
+<td>Sumar 3 de mineral y registrar hallazgo</td>
+</tr>
+<tr>
+<td>Ámbito</td>
+<td>Quién consume la activación</td>
+<td>Partida completa</td>
+</tr>
+<tr>
+<td>Frecuencia</td>
+<td>Límite de repetición</td>
+<td>Una sola vez</td>
+</tr>
+<tr>
+<td>Prioridad</td>
+<td>Orden dentro del mismo disparador</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se admiten activaciones únicas por partida o por jugador y activaciones diarias por jugador. La clave incluye ID, ámbito y, si corresponde, día. Las condiciones fallidas no consumen el evento. Los efectos de un mismo disparador se procesan por prioridad ascendente y luego por ID. Se evalúan las condiciones en ese orden, con el estado ya actualizado. Ningún evento se reactiva a sí mismo dentro de la misma acción.</p>
+<h2 id="eventos--hechos-distintos">Hechos distintos</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Disparador</th>
+<th>Momento preciso</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descubrir</td>
+<td>Primera observación por ese jugador</td>
+<td>Añadir el molino a lugares conocidos</td>
+</tr>
+<tr>
+<td>Entrar</td>
+<td>Cada paso confirmado, incluido el último</td>
+<td>Obtener la pista E02 al cruzar (3, 2)</td>
+</tr>
+<tr>
+<td>Visitar</td>
+<td>Orden de visita completada en un acceso</td>
+<td>Leer información del edificio</td>
+</tr>
+<tr>
+<td>Capturar</td>
+<td>Cambio efectivo de neutral a propio</td>
+<td>Cobrar el premio único E01 de la mina</td>
+</tr>
+<tr>
+<td>Excavar</td>
+<td>Uso válido de la pala en la casilla actual</td>
+<td>Resolver el depósito E03</td>
+</tr>
+</tbody>
+</table></div>
+<p>El guion sólo recibe hechos confirmados. Una simulación de ruta no revela una pista. Un evento de entrada puede detener el viaje en su propia casilla. Los efectos de un hecho se aplican antes de emitir el siguiente.</p>
+<h2 id="eventos--accion-de-excavar">Acción de excavar</h2>
+<p>El héroe debe tener una pala en su inventario, estar detenido sobre terreno excavable y disponer de al menos 4 PM. Son excavables el campo abierto de pradera, la tundra, la nieve y el desierto sin camino, acceso, pantano, agua, huella ni excavación previa. La pala es reutilizable y no ocupa la ranura de botas.</p>
+<ol>
+<li>Comprobar los requisitos públicos. Si falla alguno, explicar el motivo y conservar los PM.</li>
+<li>Al confirmar, descontar 4 PM y registrar la casilla excavada para toda la partida.</li>
+<li>Evaluar los eventos de excavación. Si ninguno es aplicable, la búsqueda igualmente gastó los 4 PM y queda registrada sin hallazgo.</li>
+<li>Mostrar el resultado, actualizar el saldo y dejar una señal de suelo removido.</li>
+</ol>
+<p>La vista previa de excavación es idéntica con o sin depósito oculto. Una pista previa puede ser requisito de un evento. En el ejemplo E03, excavar antes de recibir E02 agota la casilla sin premio. Por eso este depósito es opcional. Un escenario con un hallazgo obligatorio debe impedir públicamente excavar en esa zona antes de desbloquear la búsqueda.</p>
+<h2 id="eventos--ejemplo-de-transito">Ejemplo de tránsito</h2>
+<p>El héroe parte de (2, 2), cruza (3, 2) y termina en (5, 2). E02 se activa durante el primer paso, entrega la pista y no exige detenerse. E03 sigue pendiente después de llegar. Sólo la orden de excavación puede resolverlo. Regresar por (3, 2) no repite E02.</p></article>
+<article id="agua" data-group="Geografía" hidden><div class="eyebrow">Geografía</div><h1 id="agua--agua-y-litoral">Agua y litoral</h1>
+<p>El cuerpo de agua, la forma geográfica y el estado de la superficie se definen por separado. Cada tramo de costa toma sus materiales de la tierra que toca. Un mismo lago puede tener más de un tipo de orilla.</p>
+<figure><button class="open-image" data-image="costas" aria-label="Ampliar Costas de pradera y tundra arriba. Borde con hielo y costa de desierto abajo."><img alt="Costas de pradera y tundra arriba. Borde con hielo y costa de desierto abajo." src="arte/costas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Costas de pradera y tundra arriba. Borde con hielo y costa de desierto abajo.</figcaption></figure>
+<h2 id="agua--compatibilidad-por-margen">Compatibilidad por margen</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tierra adyacente</th>
+<th>Borde principal</th>
+<th>Detalles opcionales</th>
+<th>Restricciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pradera</td>
+<td>Barro, grava y pasto degradado</td>
+<td>Juncos, cantos, vegetación baja</td>
+<td>Nenúfares sólo en agua dulce tranquila</td>
+</tr>
+<tr>
+<td>Tundra</td>
+<td>Turba, piedra oscura, grava</td>
+<td>Líquenes y matas bajas</td>
+<td>Hielo sólo si se declara el estado frío</td>
+</tr>
+<tr>
+<td>Nieve</td>
+<td>Roca expuesta o nieve acumulada</td>
+<td>Placas de hielo y escarcha</td>
+<td>La nieve de la orilla no congela automáticamente el agua</td>
+</tr>
+<tr>
+<td>Desierto</td>
+<td>Playa arenosa, grava o cornisa de arenisca</td>
+<td>Sal, cantos secos y dunas bajas</td>
+<td>Palmeras sólo junto a agua dulce u oasis compatible</td>
+</tr>
+</tbody>
+</table></div>
+<p>La pendiente decide si corresponde playa, orilla baja o acantilado. La proximidad del mar no basta para crear un oasis. En una costa de desierto puede haber una playa de arena y, a pocas casillas, un frente vertical de arenisca.</p>
+<h2 id="agua--cuerpos-de-agua-y-accidentes-geograficos">Cuerpos de agua y accidentes geográficos</h2>
+<figure><button class="open-image" data-image="hidrografia" aria-label="Ampliar Arriba, fiordo y delta. Abajo, estuario y lago de montaña."><img alt="Arriba, fiordo y delta. Abajo, estuario y lago de montaña." src="arte/hidrografia.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Arriba, fiordo y delta. Abajo, estuario y lago de montaña.</figcaption></figure>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Estructura que debe generar el mapa</th>
+<th>Combinaciones compatibles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mar</td>
+<td>Masa conectada con un límite marino del escenario</td>
+<td>Costa baja, acantilado, isla, bahía</td>
+</tr>
+<tr>
+<td>Lago o laguna</td>
+<td>Cuenca interior cerrada al mar en superficie</td>
+<td>Ribera de varias zonas, isla, río afluente</td>
+</tr>
+<tr>
+<td>Río</td>
+<td>Curso continuo con sentido de flujo y destino</td>
+<td>Afluente, meandro, puente y desembocadura</td>
+</tr>
+<tr>
+<td>Bahía</td>
+<td>Entrada ancha de mar con costa envolvente</td>
+<td>Playas, promontorios e islas</td>
+</tr>
+<tr>
+<td>Fiordo</td>
+<td>Entrada marina alargada y profunda entre laderas abruptas</td>
+<td>Relieve montañoso de origen glaciar, agua abierta o parcialmente helada</td>
+</tr>
+<tr>
+<td>Delta</td>
+<td>Curso que se divide en varios brazos antes de llegar al agua receptora</td>
+<td>Tierras bajas, bancos de sedimentos e islas</td>
+</tr>
+<tr>
+<td>Estuario</td>
+<td>Desembocadura abierta al mar con transición entre agua dulce y salada</td>
+<td>Canal ensanchado, orillas bajas y marismas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las plantillas de delta y estuario representan dos perfiles diferenciables a escala de juego. Una desembocadura real puede combinar rasgos de ambos. Un estrecho valle junto a un lago sin salida al mar se etiqueta como costa escarpada. Para identificar un fiordo se exige una entrada marina y el perfil de relieve correspondiente.</p>
+<h2 id="agua--agua-congelada-y-cruces">Agua congelada y cruces</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Estado de la casilla</th>
+<th>Héroe</th>
+<th>Carro</th>
+<th>Representación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agua abierta</td>
+<td>No cruza</td>
+<td>No cruza</td>
+<td>Agua con orilla húmeda</td>
+</tr>
+<tr>
+<td>Hielo parcial</td>
+<td>No cruza</td>
+<td>No cruza</td>
+<td>Placas separadas y agua visible</td>
+</tr>
+<tr>
+<td>Hielo continuo sin paso autorizado</td>
+<td>No cruza</td>
+<td>No cruza</td>
+<td>Capa continua sin señal de paso</td>
+</tr>
+<tr>
+<td>Paso sobre hielo habilitado</td>
+<td>4 PM recto y 5 en diagonal legal</td>
+<td>No cruza</td>
+<td>Superficie compacta y marcas de paso</td>
+</tr>
+<tr>
+<td>Puente habilitado</td>
+<td>1 PM axial</td>
+<td>Sólo si enlaza dos extremos de camino</td>
+<td>Tablero, estribos y dos bocas</td>
+</tr>
+</tbody>
+</table></div>
+<p>El hielo describe el estado del agua. Para cruzarlo se necesita un paso explícito con continuidad entre orillas. El hielo visual carece de efecto mecánico por sí solo. En esta etapa el estado se fija al generar el escenario. Quedan fuera los deshielos diarios, la navegación y la rotura dinámica del hielo.</p>
+<h2 id="agua--union-entre-dos-margenes">Unión entre dos márgenes</h2>
+<p>Cada lado compartido entre tierra y agua tiene un único perfil de costa. Se combinan suelo de la margen, pendiente, tipo de agua, estado y orientación. El par ordenado de coordenadas y la semilla de apariencia fijan el dibujo. Sólo una pieza compone la costura. La superficie de agua conserva su continuidad al cambiar el suelo vecino.</p>
+<p>En un río entre pradera y desierto, el lado oeste puede llevar juncos y el este arena. Dentro de la curva se reserva una margen de sedimento y el lado escarpado admite roca. Nunca se siembra una planta en el tablero del puente ni se extiende la arena al centro del canal para permitir el cruce.</p>
+<h2 id="agua--extension-futura">Extensión futura</h2>
+<p>Un volcán sería una forma de relieve con cráter y laderas. La lava sería una superficie de peligro distinta del agua, con bordes propios de roca enfriada. Ambos se reservan como tipos inactivos. No se generan en el escenario inicial ni heredan congelación, riberas o puentes de agua.</p></article>
+<article id="relieve" data-group="Geografía" hidden><div class="eyebrow">Geografía</div><h1 id="relieve--relieve-y-obstaculos">Relieve y obstáculos</h1>
+<p>Una montaña es una forma del relieve. <strong>Obstáculo</strong> describe su efecto sobre un movimiento concreto. El mismo macizo puede bloquear varias casillas, contener una mina visitable y dejar abierto un paso de montaña.</p>
+<figure><button class="open-image" data-image="montanas" aria-label="Ampliar Relieve montañoso, sendero y acceso a una mina. El recorrido válido debe definirse por casillas."><img alt="Relieve montañoso, sendero y acceso a una mina. El recorrido válido debe definirse por casillas." src="arte/montanas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Relieve montañoso, sendero y acceso a una mina. El recorrido válido debe definirse por casillas.</figcaption></figure>
+<h2 id="relieve--capas-de-una-casilla">Capas de una casilla</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Ejemplo</th>
+<th>Decisión que permite tomar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zona</td>
+<td>Pradera de altura</td>
+<td>Qué especies y materiales se pueden sembrar</td>
+</tr>
+<tr>
+<td>Relieve</td>
+<td>Ladera, cima o desfiladero</td>
+<td>Qué huellas, pendientes y conectores admite</td>
+</tr>
+<tr>
+<td>Medio y estado</td>
+<td>Tierra firme, agua abierta o hielo</td>
+<td>Qué superficie sustenta el paso</td>
+</tr>
+<tr>
+<td>Cobertura</td>
+<td>Hierba, nieve, pantano</td>
+<td>Qué coste corresponde si se puede entrar</td>
+</tr>
+<tr>
+<td>Infraestructura</td>
+<td>Camino, puente o escalera</td>
+<td>Qué pasos están habilitados y en qué dirección</td>
+</tr>
+<tr>
+<td>Instancia</td>
+<td>Árbol, carga, mina o ciudad</td>
+<td>Qué ocupa, qué oculta y qué acción ofrece</td>
+</tr>
+<tr>
+<td>Conocimiento</td>
+<td>Desconocida, visible o recordada</td>
+<td>Qué puede consultar ese jugador</td>
+</tr>
+</tbody>
+</table></div>
+<p>No se deduce la colisión de los píxeles del dibujo. La huella ocupa casillas, el borde puede bloquear una dirección y el volumen puede ocultar imágenes vecinas. Una copa que tapa visualmente una casilla no limita la visión estratégica de esta edición.</p>
+<h2 id="relieve--tipos-de-restriccion">Tipos de restricción</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Héroe</th>
+<th>Carro</th>
+<th>Interacción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cima o roca maciza</td>
+<td>Huella bloqueada</td>
+<td>Bloqueado</td>
+<td>Inspección</td>
+</tr>
+<tr>
+<td>Acantilado</td>
+<td>Bloquea cruzar su borde</td>
+<td>Igual</td>
+<td>Se puede rodear si existe paso</td>
+</tr>
+<tr>
+<td>Paso de montaña</td>
+<td>Coste de su superficie</td>
+<td>Sólo por camino continuo</td>
+<td>Tránsito</td>
+</tr>
+<tr>
+<td>Desfiladero</td>
+<td>Sólo por las entradas declaradas</td>
+<td>Exige además vía compatible</td>
+<td>Tránsito</td>
+</tr>
+<tr>
+<td>Mina en ladera</td>
+<td>La roca bloquea, el acceso es libre</td>
+<td>Acceso por camino</td>
+<td>Visitar y capturar</td>
+</tr>
+<tr>
+<td>Pantano</td>
+<td>Coste alto</td>
+<td>Exige tablones conectados</td>
+<td>Tránsito</td>
+</tr>
+<tr>
+<td>Árbol</td>
+<td>El tronco bloquea</td>
+<td>El tronco bloquea</td>
+<td>Inspección</td>
+</tr>
+<tr>
+<td>Hierba o flores</td>
+<td>Conserva el coste del suelo</td>
+<td>Conserva la vía si existe</td>
+<td>Decoración</td>
+</tr>
+<tr>
+<td>Carga dispersa</td>
+<td>Permite entrar y recoger</td>
+<td>No abre una vía</td>
+<td>Recogida</td>
+</tr>
+<tr>
+<td>Laguna, mar o río</td>
+<td>Bloqueo salvo cruce habilitado</td>
+<td>Sólo puente apto</td>
+<td>Inspección</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="relieve--montana-cordillera-y-paso">Montaña, cordillera y paso</h2>
+<p><strong>Montaña.</strong> Conjunto de cima, flancos, pie, rocas y detalles compatibles con la zona. Su huella bloqueante puede ser menor que el volumen ilustrado.</p>
+<p><strong>Cordillera.</strong> Agrupación de montañas y crestas con continuidad. El generador puede reservar uno o más corredores antes de colocar sus piezas bloqueantes. La disposición concreta pertenece al escenario.</p>
+<p><strong>Paso.</strong> Corredor de casillas transitables reservado entre huellas. Se especifican bocas, ancho y continuidad. Si una boca termina en agua o en una pared, el corredor se descarta. Pintar un sendero sobre una cima bloqueada no habilita el paso.</p>
+<p><strong>Mina.</strong> Lugar anclado a una ladera compatible. La boca se dibuja sobre roca. El acceso se sitúa en suelo transitable exterior y el recurso depende del productor, no del color de la piedra.</p>
+<h2 id="relieve--ejemplo-de-validacion">Ejemplo de validación</h2>
+<p>En una cresta vertical de cinco casillas, reservar el centro como único paso horizontal. Las otras cuatro casillas son roca. Con camino continuo de oeste a este pueden cruzar héroe y carro. Quitar el camino mantiene el paso del héroe a coste del suelo. Rellenar el centro con roca corta las dos conexiones. Si esa era la única salida obligatoria, se rechaza el mapa.</p></article>
+<article id="terreno" data-group="Geografía" hidden><div class="eyebrow">Geografía</div><h1 id="terreno--terrenos-y-transiciones">Terrenos y transiciones</h1>
+<p>Cada casilla tiene un suelo base y puede incorporar superficies locales, infraestructura y obstáculos. La representación visual mezcla materiales vecinos. El coste corresponde a la casilla lógica y se consulta en la tabla de <a href="#movimiento">movimiento</a>.</p>
+<figure><button class="open-image" data-image="comarca" aria-label="Ampliar Pradera, tundra, nieve y desierto en una misma región."><img alt="Pradera, tundra, nieve y desierto en una misma región." src="arte/comarca.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Pradera, tundra, nieve y desierto en una misma región.</figcaption></figure>
+<h2 id="terreno--pantano-y-agua">Pantano y agua</h2>
+<p>El pantano transitable se distingue por agua somera, barro y juncos espaciados. Es una condición local de pradera o tundra. Los tablones habilitan una vía rápida. La turbera profunda muestra agua continua y bordes hundidos. Su huella bloquea al héroe. El agua abierta sólo se atraviesa por un puente. Para el agua congelada se aplican las reglas del <a href="#agua">litoral</a>.</p>
+<h2 id="terreno--transiciones-entre-suelos">Transiciones entre suelos</h2>
+<figure><button class="open-image" data-image="ecotonos" aria-label="Ampliar Pradera con tundra, deshielo, pasto seco y ribera"><img alt="Pradera con tundra, deshielo, pasto seco y ribera" src="arte/ecotonos.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Pradera con tundra, deshielo, pasto seco y ribera</figcaption></figure>
+<h3 id="terreno--vecinos-admitidos">Vecinos admitidos</h3>
+<p>Pradera y tundra se entrelazan con turba. Tundra y nieve se salpican de deshielo. Pradera y desierto comparten pasto seco y grava. Para los demás pares, incluso en contacto diagonal, intercalar las tierras intermedias en el orden desierto, pradera, tundra, nieve. El agua admite los cuatro bordes.</p>
+<h3 id="terreno--una-sola-costura">Una sola costura</h3>
+<p>Cada par comparte una máscara de 8 a 14 unidades de ancho total. La semilla y las dos coordenadas ordenadas fijan el recorte en ambos lados. Sobre pradera pintan tundra o desierto, sobre tundra pinta nieve. La orilla del agua se aplica al final con barro, turba, hielo o arena según el vecino.</p>
+<h3 id="terreno--esquinas-y-coste">Esquinas y coste</h3>
+<p>Por material vecino, sumar norte 1, este 2, sur 4 y oeste 8. Norte y este dan 3. El diagonal afina la esquina interior sólo si ambos lados coinciden. Resolver solapamientos por orden fijo, pradera, tundra, desierto, nieve, agua. El centro conserva el coste de su casilla. Revisar las 16 máscaras y los vértices compartidos.</p>
+<h2 id="terreno--geometria-del-camino">Geometría del camino</h2>
+<figure><button class="open-image" data-image="caminos" aria-label="Ampliar Rodadas de pradera, turba, umbral y pozo"><img alt="Rodadas de pradera, turba, umbral y pozo" src="arte/caminos.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Rodadas de pradera, turba, umbral y pozo</figcaption></figure>
+<h3 id="terreno--perfil-del-firme">Perfil del firme</h3>
+<p>En una casilla de 32 unidades, pintar un lecho irregular de 19 a 25, con banquinas de 3 a 6 que invaden el suelo. Dos roderas interrumpidas de 2 a 3 separadas por 10 a 13, guijarros y hierba central. Para esta familia hacen falta texturas y recortes que encajen en los extremos.</p>
+<h3 id="terreno--piezas-que-se-encuentran">Piezas que se encuentran</h3>
+<p>Los cuatro lados declaran salida o cierre. Dibujar terminal, recta, curva, empalme de tres y cruce de cuatro con todas sus orientaciones. La curva abre el radio exterior. En el cruce las ruedas se pierden en una calva pisada. El lecho llega a ras de los peldaños. El puente tiene dos bocas opuestas y barandas fuera del paso.</p>
+<h3 id="terreno--la-misma-via-en-cuatro-suelos">La misma vía en cuatro suelos</h3>
+<p>Tierra y trébol, turba hundida, nieve prensada o grava invadida por arena. Comparar una curva, una bifurcación y una puerta en cada suelo. Descartar el tramo si se lee como una cinta lisa o si una rodera invita a cruzar agua. El sendero existe con el héroe quieto y sin selección.</p>
+<h2 id="terreno--vegetacion-y-rocas">Vegetación y rocas</h2>
+<figure><button class="open-image" data-image="naturaleza" aria-label="Ampliar Guía de formas y tamaños relativos"><img alt="Guía de formas y tamaños relativos" src="arte/naturaleza.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Guía de formas y tamaños relativos</figcaption></figure>
+<h3 id="terreno--cinco-siluetas">Cinco siluetas</h3>
+<p>Pino estrecho de 128 a 150 unidades, roble ancho de 108 a 136, abedul de 112 a 132 en pradera y de 54 a 64 en tundra, abeto con pisos nevados de 124 a 148, palmera inclinada de 100 a 128. El apoyo del tronco ocupa una casilla. Para una masa rocosa de dos casillas se declaran ambas.</p>
+<h3 id="terreno--agrupar-sin-tapar-el-mapa">Agrupar sin tapar el mapa</h3>
+<p>Reservar primero accesos y caminos. Alrededor de un árbol madre se admiten de cero a tres ejemplares a entre dos y cuatro casillas. Variar contorno y altura dentro de la especie. Alternar grupos con claros. Un mismo perfil no puede repetirse tres veces seguidas a lo largo de una hilera.</p>
+<h3 id="terreno--primer-plano">Primer plano</h3>
+<p>Los arbustos bajos, flores, líquenes y cantos son detalles transitables. Juncos en tierra húmeda, nenúfares sobre agua dulce tranquila. El agua impide el paso incluso con plantas. Dejar libres las puertas, el centro de las rodadas y la base de los hitos. Si un detalle parece una barrera, reducir su volumen.</p></article>
+<article id="facciones" data-group="Mundo y arte" hidden><div class="eyebrow">Mundo y arte</div><h1 id="facciones--facciones">Facciones</h1>
+<p>Las cuatro facciones iniciales usan identificadores estables F01 a F04. Cada una define un perfil cultural y visual, sin imponer modificadores de movimiento ni restringir el terreno que se puede explorar.</p>
+<figure><button class="open-image" data-image="heraldica" aria-label="Ampliar Cuatro emblemas en el orden F01, F02, F03 y F04."><img alt="Cuatro emblemas en el orden F01, F02, F03 y F04." src="arte/heraldica.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Cuatro emblemas en el orden F01, F02, F03 y F04.</figcaption></figure>
+<h2 id="facciones--identificacion-visual">Identificación visual</h2>
+<p>Cada facción lleva el mismo signo al jinete, la puerta y la posta. El estandarte grande admite bordado. A 24 píxeles se conserva la forma del paño y el signo. A 12 píxeles se usa sólo la silueta simplificada con fondo de contraste. El minimapa agrega un contorno propio a los lugares ocupados.</p>
+<h2 id="facciones--f01-pradera">F01 / Pradera</h2>
+<p>Las comunidades agrícolas mantienen caminos, graneros y mercados. Un molino aislado afecta al suministro de la ciudad.</p>
+<figure><button class="open-image" data-image="pradera" aria-label="Ampliar Arquitectura y paisaje de referencia de la facción F01."><img alt="Arquitectura y paisaje de referencia de la facción F01." src="arte/pradera.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Arquitectura y paisaje de referencia de la facción F01.</figcaption></figure>
+<p>Tres torres redondas, tejados cónicos de pizarra azul y piedra crema. Un león dorado sobre paño azul con corte en V. En la distancia mandan los tres remates y la capa. En una posta basta el toldo rayado y la enseña.</p>
+<p>Hierba corta, calvas ocres, trébol y manchas florales. Pinos y robles en grupos, abedules en claros húmedos. Los afloramientos y los troncos cierran el paso. El pasto cuesta 2 puntos de movimiento y la calzada cuesta 1. Los claros deben seguir visibles al alejar la cámara.</p>
+<h2 id="facciones--f02-tundra">F02 / Tundra</h2>
+<p>Los asentamientos se apoyan en pasarelas para cruzar turberas. El reconocimiento de terreno firme guía la elección de rutas.</p>
+<figure><button class="open-image" data-image="tundra" aria-label="Ampliar Arquitectura y paisaje de referencia de la facción F02."><img alt="Arquitectura y paisaje de referencia de la facción F02." src="arte/tundra.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Arquitectura y paisaje de referencia de la facción F02.</figcaption></figure>
+<p>Dos hastiales separados sobre pilotes, techos de turba y pasarelas de tablones. Astas de marfil sobre granate con dos colas profundas. La entrada se reconoce por el hueco bajo las vigas y el puente de madera.</p>
+<p>Líquenes pálidos, turba rojiza y charcos con juncos. Un abedul enano llega aproximadamente a la cintura de un pino. La turbera abierta impide cruzar. La tierra firme cuesta 3 y el tablón conectado cuesta 1. El color oxidado y los huecos entre árboles deben distinguirla de la nieve.</p>
+<h2 id="facciones--f03-nieve">F03 / Nieve</h2>
+<p>Los puestos de montaña se organizan alrededor de canteras y pasos elevados. Los depósitos se abastecen antes de cada expedición.</p>
+<figure><button class="open-image" data-image="nieve" aria-label="Ampliar Arquitectura y paisaje de referencia de la facción F03."><img alt="Arquitectura y paisaje de referencia de la facción F03." src="arte/nieve.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Arquitectura y paisaje de referencia de la facción F03.</figcaption></figure>
+<p>Una aguja esbelta recorta el perfil de pizarra. Piedra clara, cobre patinado y luz ámbar en los vanos. Rombo hueco en un paño violeta de punta larga. Un mojón de piedra señala la entrada de las postas.</p>
+<p>Nieve en capas sobre abetos, piedra azulada expuesta y ventisqueros. Grietas y cortados cierran el paso. Nieve suelta cuesta 4, nieve compactada de camino cuesta 1. Las luces del jinete se mantienen por debajo de la nieve al sol. Una sombra de contacto distingue las patas del fondo.</p>
+<h2 id="facciones--f04-desierto">F04 / Desierto</h2>
+<p>Las caravanas enlazan pozos y centros de intercambio. Las distancias entre lugares condicionan las escalas del viaje.</p>
+<figure><button class="open-image" data-image="desierto" aria-label="Ampliar Arquitectura y paisaje de referencia de la facción F04."><img alt="Arquitectura y paisaje de referencia de la facción F04." src="arte/desierto.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Arquitectura y paisaje de referencia de la facción F04.</figcaption></figure>
+<p>Cúpula baja de cerámica verde petróleo entre parapetos curvos, muros de adobe y toldos. Creciente de marfil con puntas hacia arriba sobre paño de base redondeada. La sombra de la pérgola enmarca el acceso a la posta.</p>
+<p>Roca arenisca, grava y arena en pequeñas lenguas. Las palmeras sólo nacen a distancia Manhattan de hasta dos casillas de agua dulce u oasis compatible. Los riscos bloquean. El suelo suelto cuesta 3 y el firme apisonado cuesta 1. El viento tapa tramos de rodadura sin borrar el sentido del camino.</p></article>
+<article id="generacion" data-group="Mundo y arte" hidden><div class="eyebrow">Mundo y arte</div><h1 id="generacion--generacion-del-mapa">Generación del mapa</h1>
+<p>La semilla de geografía determina el tablero, los accesos y el coste de las rutas. La semilla de apariencia sólo elige piezas compatibles y detalles sin colisión. Repetir ambas semillas y las versiones debe reproducir las mismas instancias. El plano resuelto se conserva con la partida.</p>
+<h2 id="generacion--preparacion-del-escenario">Preparación del escenario</h2>
+<p>Definir primero las regiones y las reservas de movimiento. Las zonas aptas para pantanos y eventos se declaran antes de trazar vías. La posición definitiva se elige entre las casillas compatibles. No colocar un depósito obligatorio bajo una huella ni una carga dispersa sobre un acceso. Los elementos narrativos deben conservar su identificador aunque cambie el dibujo.</p>
+<h2 id="generacion--composicion-por-zonas">Composición por zonas</h2>
+<p>La disposición de continentes, montañas y agua queda a cargo del futuro generador. La autoría de un escenario define restricciones y objetivos. Una imagen de referencia no impone una distribución ni coordenadas.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Paso del asistente propuesto</th>
+<th>Entrada</th>
+<th>Resultado que se valida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Escenario</td>
+<td>Dimensiones, semilla y objetivos</td>
+<td>Reservas de inicio, destino y condiciones de victoria</td>
+</tr>
+<tr>
+<td>2. Zonas</td>
+<td>Biomas permitidos, proporciones y vecindades</td>
+<td>Regiones conectadas y transiciones válidas</td>
+</tr>
+<tr>
+<td>3. Geografía</td>
+<td>Relieve, cuencas, temperatura y límites marinos</td>
+<td>Cumbres, pasos, cauces y perfiles de costa</td>
+</tr>
+<tr>
+<td>4. Objetos</td>
+<td>Familias permitidas, cantidad, separación y dependencias</td>
+<td>Productores, cargas, eventos y vegetación compatibles</td>
+</tr>
+<tr>
+<td>5. Red</td>
+<td>Lugares, reservas, puentes y corredores</td>
+<td>Alcance a pie, conexiones de carros y exploración posible</td>
+</tr>
+<tr>
+<td>6. Apariencia</td>
+<td>Semilla visual y catálogo</td>
+<td>Variantes, sombras y costuras con la geometría ya validada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cada zona declara el terreno base, la cota relativa, la humedad, la temperatura, los vecinos admisibles, las familias permitidas y las cantidades mínimas y máximas. El orden de las zonas y su posición exacta son variables del escenario. Un asistente futuro podría fijar unas zonas y volver a sembrar el resto. No hay editor ni generación activa en el atlas.</p>
+<h2 id="generacion--restricciones-de-siembra">Restricciones de siembra</h2>
+<ul>
+<li>Sembrar primero los objetos obligatorios y las conexiones. Elegir una casilla únicamente entre candidatos compatibles. Si no hay ninguno, reintentar la zona o rechazar el mapa, sin saltarse una condición obligatoria.</li>
+<li>Una mina puede anclarse al pie de una ladera y necesita un acceso libre. Un molino requiere suelo firme y espacio para su huella. Las palmeras del desierto sólo se siembran cerca de agua dulce u oasis. Ninguna raíz cierra un acceso reservado.</li>
+<li>Trazar el agua desde la cuenca hasta su destino. Reservar los brazos de un delta antes de distribuir las islas. En un estuario reservar la salida ancha al mar. Una entrada de fiordo debe seguir conectada al mar entre flancos de relieve alto.</li>
+<li>Resolver cada margen por separado y aplicar la congelación sólo en zonas compatibles. Comprobar continuidad de los pasos sobre hielo, de los puentes y de sus accesos. No activar lava ni volcanes.</li>
+<li>Un cambio de apariencia no desplaza un río, seca un paso ni altera el coste. Cambiar una zona vuelve a validar los contactos, caminos, instancias dependientes y objetivos afectados.</li>
+</ul>
+<h2 id="generacion--ejemplo-acotado-de-receta-terrestre">Ejemplo acotado de receta terrestre</h2>
+<p>Las bandas, coordenadas y distancias de esta receta son datos de prueba para un único escenario sin litoral. Las plantillas con agua definen sus propios límites y relaciones. Las dimensiones y el orden cardinal siguientes no se trasladan al resto de los mapas.</p>
+<p>La versión de trabajo usa 48 columnas y 32 filas. El objetivo es repetir la geografía con la misma receta y versiones fijadas. El plano resuelto forma parte de la partida. Las nuevas recetas de equilibrio deberán versionar sus umbrales y pruebas.</p>
+<ol>
+<li>Numerar los intentos de 0 a 15. Ordenar candidatos por fila y columna. Los sorteos geográficos usan peso uno por candidato salvo indicación expresa y claves de celda con fila y columna de dos dígitos. En el ámbito mundo, anteponer al anclaje el número de intento seguido de una barra. La salida está en (24,20), con sus cuatro vecinos reservados para tránsito.</li>
+<li>Distribuir de oeste a este los núcleos de nieve, tundra, pradera y desierto en las bandas de columnas 2 a 7, 14 a 19, 26 a 31 y 38 a 43. Sortear una celda por banda en filas 8 a 23, usando núcleo seguido de barra y nombre del terreno. Asignar cada casilla al núcleo que minimiza la suma de los cuadrados de las diferencias de fila y columna. Para empates de proximidad preferir desierto, pradera, tundra y nieve, en ese orden. En la pasada simultánea de suavizado gana la frecuencia mayor entre los ocho vecinos sin contar la propia casilla. Ante empate conservar el terreno propio si es candidato, después aplicar el mismo orden. Omitir vecinos exteriores.</li>
+<li>Usar índices térmicos desde 0 para desierto hasta 3 para nieve. Para un contacto de ocho vecinos con salto mayor que uno, sustituir la celda más fría por el índice del vecino más cálido incrementado en uno. Hacer pasadas simultáneas hasta estabilizar. Rechazar la distribución si desaparece alguna región. El primer mapa mixto usa tierra firme. Las lagunas y puentes pertenecen a recetas con agua declarada, como el recorte de estudio para lagunas.</li>
+<li>Para la misión, reservar los accesos en zonas relativas a la salida. Ciudad al oeste a distancia Manhattan de 8 a 14, mina al norte de 10 a 16, molino al este de 10 a 16, torre al oeste de 5 a 9 y ruinas al este de 4 a 8. Cada dirección significa estar en ese semiplano estricto. Sortear en ese orden con clave lugar seguida de barra e identificador. Situar recinto centrado una fila sobre el acceso, creciendo hacia el norte, de 7 × 4 para la ciudad, 5 × 3 para el molino y 3 × 2 para el resto. Reservar también el acceso oeste de las ruinas, una columna a la izquierda de su fila inferior. Rechazar candidatos que salgan del mapa, se superpongan o bloqueen una reserva previa.</li>
+<li>Trazar primero de la ciudad a la salida, luego desde la salida a la mina, molino y torre en ese orden. Trazar por coste mínimo usando sólo conexiones cardinales para carros. El coste de obra al entrar es 1 por vía existente, 2 por pradera, 3 por tundra o desierto, 4 por nieve y 6 por celda de puente si la receta admite agua. Prohibir huellas, cortes y giros sobre agua. Usar el mismo desempate de marcha. Exigir dos salidas cardinales distintas del inicio y llegada a las ruinas aunque sea por terreno abierto.</li>
+<li>Reservar los recorridos antes de plantar. Fuera de las reservas, recorrer por fila y columna y sortear para cada celda libre con anclaje raíz/fila/columna. Usar pesos de presencia sobre 100 de 9 en pradera, 2 en tundra, 6 en nieve y 2 en desierto. Para pradera sortear pino, roble, abedul o roca con pesos 5, 3, 1 y 1. Para el resto usar árbol local o roca a partes iguales, excluyendo palmeras sin agua dulce u oasis a distancia Manhattan de dos o menos. Los grupos auxiliares de detalle siguen siendo transitables. Esta receta admite un árbol por posición elegida. Las masas más densas se reservan para las recetas de bosque.</li>
+<li>Verificar que la ciudad, el molino y la mina se puedan visitar, que la producción y el retorno sean posibles y que exista una cadena de caminos apta para carros entre ciudad y molino. La expedición debe poder descubrirla por avances a fronteras conocidas. Mantener un camino libre desde el inicio y una alternativa de exploración. Si falla cualquiera de las condiciones, descartar el intento y avanzar al siguiente. Tras 16 intentos rechazados informar la causa.</li>
+</ol>
+<h2 id="generacion--sorteo-estable-de-una-pieza">Sorteo estable de una pieza</h2>
+<p>Revisión de referencia para el caso bosque/alto. El texto es UTF-8 en forma NFC y la semilla se recorta en ambos extremos. Serializar un arreglo JSON sin espacios intermedios, en este orden, versión, semilla, ámbito y anclaje. Ejemplo exacto <code>["cruce.1","ALBA-001","apariencia","bosque/alto"]</code>.</p>
+<ol>
+<li>Iniciar en 2166136261. Por cada byte aplicar XOR y multiplicar por 16777619 conservando los 32 bits bajos.</li>
+<li>Al valor actual aplicar XOR con su desplazamiento lógico de 16 bits a la derecha. Multiplicar por 0x85ebca6b. Repetir con 13 bits y 0xc2b2ae35. Terminar con XOR de 16 bits. Todas las operaciones son sin signo y módulo 2 elevado a 32.</li>
+<li>Ordenar las claves por unidades UTF-16, sin orden regional. Multiplicar el entero por la suma de pesos y dividir por 4294967296. Elegir el primer acumulado estrictamente mayor al resultado. Los pesos válidos son enteros positivos. Si falta una pieza obligatoria compatible se rechaza el conjunto. Un adorno sin opciones se omite.</li>
+<li>Para ALBA-001 se obtiene 3623825699, en el tramo de 8 incluido a 10 excluido. Para ALBA-002 se obtiene 3388530554, en el tramo de 5 a 8. Los umbrales de pine-a, pine-b y pine-c son 5, 8 y 10. Cambiar el orden de los registros preserva las selecciones.</li>
+</ol>
+<p>Para el mundo se usa el mismo sorteo con ámbito mundo, versión de receta y semilla de geografía. El anclaje identifica etapa, intento, conjunto y componente o celda. Para una costura usar los índices de ambas celdas en orden creciente, con índice igual a fila por ancho más columna. El sorteo se hace una sola vez por borde compartido. La versión de reglas y el catálogo se fijan junto con el mapa. Una modificación de pesos cambia la versión de apariencia.</p>
+<h2 id="generacion--plano-acotado-del-cruce">Plano acotado del cruce</h2>
+<p>Recorte de estudio, con suelo de pradera. Coordenadas desde cero, ancho 48, alto 32. Inicio (24,20). Cada rectángulo va de su esquina superior izquierda a la inferior derecha, ambas incluidas. Marcar primero las vías, después aplicar las huellas como bloqueo. En la intersección de dos huellas se bloquea una sola vez. Éste es un plano de navegación de prueba y carece de mina.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Conjunto</th>
+<th>Rectángulos</th>
+<th>Accesos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ciudad</td>
+<td>(0,0) a (12,10), (3,11) a (12,12)</td>
+<td>(13,13)</td>
+</tr>
+<tr>
+<td>molino</td>
+<td>(37,4) a (44,9)</td>
+<td>(40,10)</td>
+</tr>
+<tr>
+<td>torre</td>
+<td>(9,22) a (10,25)</td>
+<td>(11,26)</td>
+</tr>
+<tr>
+<td>ruinas</td>
+<td>(33,15) a (37,18)</td>
+<td>(32,17) y (35,19)</td>
+</tr>
+<tr>
+<td>bosque</td>
+<td>(18,0) a (33,6), (0,10) a (6,15), (18,8) a (22,10), (40,21) a (47,27), (28,26) a (33,31)</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>laguna</td>
+<td>(16,28) a (21,31), (3,17) a (6,19)</td>
+<td>Ninguno</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los ejes de camino se recorren en el orden indicado.</p>
+<ul>
+<li>(13,13) → (14,15) → (18,17) → (21,18) → (24,20)</li>
+<li>(24,20) → (26,18) → (29,15) → (31,14) → (34,13) → (37,11) → (40,10)</li>
+<li>(24,20) → (27,21) → (32,23) → (36,25) → (40,28) → (45,30) → (47,31)</li>
+<li>(24,20) → (21,22) → (17,24) → (11,26)</li>
+</ul>
+<p>Entre dos puntos usar tantos pasos como el mayor desplazamiento absoluto en uno de los ejes. Interpolar linealmente desde el paso cero hasta el último. Redondear cada coordenada al entero más cercano, con medios hacia arriba. Para mantener conexión cardinal marcar en la fila nueva tanto la columna anterior como la nueva. Cada contacto cardinal entre celdas de camino del recorte es un conector mutuo. La puerta de la ciudad en (13,13) pertenece al pie exterior de la escalinata, unida al recinto por su esquina (12,12). La torre extiende su umbral hasta (11,26). El recorte permite medir costes sin deducir la geometría de los colores.</p>
+<h2 id="generacion--resultados-esperados-del-plano">Resultados esperados del plano</h2>
+<p>Suponer el recorte completamente conocido. Es una prueba geométrica independiente del escenario inicial.</p>
+<p>Malla de 48 por 32. Origen en la esquina superior izquierda, columnas hacia la derecha y filas hacia abajo, desde cero. El héroe sale de (24,20) con 24 puntos. La puerta de la ciudad en (13,13) cuesta 18 y la torre en (11,26) cuesta 19. El molino en (40,10) cuesta 26. Con dos puntos más se puede llegar.</p>
+<p>Elegir las ruinas lleva al acceso oeste en (32,17) por 16. Al cerrar esa casilla se ofrece el sur en (35,19) por 21. Si ambos se cierran, el destino queda tachado. Un solo cofre pertenece a las ruinas. Llegar por el segundo lado después de abrirlo deja el mismo cofre vacío.</p>
+<p>Bloquear la columna 30 entre las filas 12 y 17 inclusive eleva el viaje al molino a 34 y desconecta al carro. El trazado vuelve a su coste anterior al reabrir.</p></article>
+<article id="arte" data-group="Mundo y arte" hidden><div class="eyebrow">Mundo y arte</div><h1 id="arte--referencias-visuales">Referencias visuales</h1>
+<p>Las láminas muestran materiales, proporciones y relaciones entre piezas. Los recortes individuales, sus máscaras y los ciclos de marcha requieren producción independiente.</p>
+<h2 id="arte--influencias-y-camara">Influencias y cámara</h2>
+<p>La estrategia de aventuras por turnos de fines de los noventa inspira la lectura de destinos a distancia y la decisión de desviarse antes de cerrar el día. Las miniaturas pintadas guían la proporción entre edificios, árboles y personajes. La ilustración botánica orienta la comparación de especies.</p>
+<p>Cámara ortográfica elevada 45°, norte arriba, sin horizonte. Luz cálida desde arriba a la izquierda, sombra corta hacia la derecha y abajo. A escala de trabajo una casilla equivale a 32 unidades. La ventana de referencia de 1536 × 1024 abarca 48 × 32 casillas.</p>
+<h2 id="arte--escala-y-apoyo-del-heroe">Escala y apoyo del héroe</h2>
+<figure><button class="open-image" data-image="jinete" aria-label="Ampliar Escala ambiental y estudio de posturas"><img alt="Escala ambiental y estudio de posturas" src="arte/jinete.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Escala ambiental y estudio de posturas</figcaption></figure>
+<h3 id="arte--la-escala-del-mapa">La escala del mapa</h3>
+<p>A 100 %, una unidad equivale a un píxel de la ilustración. El caballo con jinete ocupa de 60 a 68 unidades de alto, de 88 a 96 con pendón. Apoyo entre los cascos, sombra de contacto de 24 por 9 y proyección suave hacia el sudeste. La cara se sugiere con una mancha. El retrato detallado se reserva al panel.</p>
+<h3 id="arte--igualar-la-pincelada">Igualar la pincelada</h3>
+<p>El retrato del héroe admite más detalle que su representación en el mapa. Pintar el cuerpo a la escala del mundo, con grupos de luz de 2 a 4 unidades, como la corteza y las piedras vecinas. Preparar al mismo tiempo las escalas de 50, 100 y 200 % de todos los planos. Evitar afilar sólo al héroe o invertir la dirección de la luz al girar.</p>
+<h3 id="arte--prueba-junto-a-la-puerta">Prueba junto a la puerta</h3>
+<p>En dos praderas distintas, fijar cámara, suelo, árbol y arco. Comparar quieto y al paso. Rechazar contorno blanco, sombras dobles, riendas más nítidas que una rama, cascos que patinan o capa invisible sobre la copa. Corregir primero escala, apoyo y valores de luz. Las poses son estudios, faltan los fotogramas finales.</p>
+<h2 id="arte--piezas-de-la-ciudad">Piezas de la ciudad</h2>
+<figure><button class="open-image" data-image="despiece" aria-label="Ampliar Ciudad y ocho familias de piezas"><img alt="Ciudad y ocho familias de piezas" src="arte/despiece.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Ciudad y ocho familias de piezas</figcaption></figure>
+<h3 id="arte--el-conjunto-manda">El conjunto manda</h3>
+<p>La ciudad reúne muralla, arco, escalinata, torres, cubiertas, casa, toldo y pendón. Un umbral la une al camino. Cada módulo tiene un punto de apoyo y encastres con nombre. La torre oeste y su gemela comparten tipo, cada una tiene su propio anclaje. La sombra del conjunto se calcula una sola vez.</p>
+<h3 id="arte--piezas-obligatorias">Piezas obligatorias</h3>
+<p>Fijar antes el recinto, el vano practicable y un acceso exterior. Puerta de al menos 76 unidades de alto y 44 de ancho. Las torres de F01 superan los árboles próximos. Cambiar tejas, remiendos y bultos dentro de la envolvente. Para cambiar la silueta principal se elige la receta de otra facción.</p>
+<h3 id="arte--prueba-de-montaje">Prueba de montaje</h3>
+<p>Armar dos versiones con igual entrada y distinta cubierta. Al tocar el techo se selecciona la ciudad. Al tocar el hueco del arco se ofrece el acceso. Un travesaño por delante del caballo admite oclusión parcial. La puerta, el jinete y la escalera deben seguir leyéndose a media escala.</p>
+<h2 id="arte--lugares-e-interacciones">Lugares e interacciones</h2>
+<figure><button class="open-image" data-image="lugares" aria-label="Ampliar Molino, mina, torre, ruinas y dos estados de una posta opcional."><img alt="Molino, mina, torre, ruinas y dos estados de una posta opcional." src="arte/lugares.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Molino, mina, torre, ruinas y dos estados de una posta opcional.</figcaption></figure>
+<p>El molino se anuncia por el aspa y el trigal, la mina por el hueco de roca y el carro, la torre por su coronamiento solitario. En las ruinas se distinguen fustes rotos y dos claros de entrada. Al seleccionar un conjunto se ilumina el umbral elegido. Un desvío que pasa por delante no cobra la visita.</p>
+<p>Un lugar neutral carece de bandera de propiedad. Capturarlo añade la insignia del jugador. La carga recogida desaparece y el cofre queda abierto al cobrar. La actividad de un productor se identifica por separado del estado de su premio inicial.</p>
+<h2 id="arte--interfaz-de-exploracion">Interfaz de exploración</h2>
+<figure><button class="open-image" data-image="interfaz" aria-label="Ampliar Referencia del mapa, barra de recursos y panel del héroe. La composición muestra el terreno completo para estudiar la ilustración."><img alt="Referencia del mapa, barra de recursos y panel del héroe. La composición muestra el terreno completo para estudiar la ilustración." src="arte/interfaz.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Referencia del mapa, barra de recursos y panel del héroe. La composición muestra el terreno completo para estudiar la ilustración.</figcaption></figure>
+<p>Arriba se muestran cinco iconos con saldo y producción prevista. Al costado, retrato, facción, día, PM, minimapa, Ciudad y Terminar turno. La ficha de destino indica coste, PM restantes al llegar y acciones conocidas.</p>
+<p>Seleccionar revela herraduras llenas hasta agotar puntos y huecas a partir de ahí. Un anillo abierto marca el destino y una cruz indica bloqueo. Alcance dibuja pequeñas muescas en el contorno transitable. Viajar exige el coste completo. Para acortar, elegir la última marca llena. Al avanzar se borran las pisadas recorridas y al llegar se retiran las demás.</p>
+<p>Las marcas estimadas incluyen un signo de interrogación. La cobertura opaca de zonas desconocidas oculta incluso las siluetas de las piezas. La lista y el minimapa respetan la visión. El teclado permite elegir, confirmar y cancelar. En anchos inferiores a 760 píxeles se usa un panel plegable con controles de 44 píxeles.</p>
+<h2 id="arte--animacion-del-desplazamiento">Animación del desplazamiento</h2>
+<p>Ocho direcciones pintadas, cada una con una postura quieta y seis fases de trote. Son 56 poses por montura, con capa y pendón registrados al mismo apoyo. Dos apoyos diagonales alternos, transferencia de peso y suspensión breve. Una zancada completa cubre dos casillas rectas. Avanzar una en 125 ms y una diagonal en 177 ms. Interpolar por distancia y terminar en reposo en la última dirección.</p>
+<p>La visita y la bandera de captura duran hasta 240 ms, la actualización de cifras 180 ms y el cierre del día 320 ms. En movimiento reducido se muestra el resultado final sin transición. El estado se resuelve paso a paso antes de visualizar los efectos. Omitir la animación conserva los ingresos y los bloqueos. La vegetación, las aspas y el agua quedan estáticas en esta fase.</p></article>
+<article id="glosario" data-group="Referencia" hidden><div class="eyebrow">Referencia</div><h1 id="glosario--glosario-tecnico">Glosario técnico</h1>
+<p>Términos del mapa de aventura. Las fórmulas y los casos de prueba se definen en las <a href="#movimiento">reglas de movimiento</a> y los <a href="#casos">casos de prueba</a>.</p>
+<h2 id="glosario--calendario-y-entidades">Calendario y entidades</h2>
+<p><strong>Día</strong>. Unidad de tiempo del calendario de la partida. El primer día tiene índice 1.</p>
+<p><strong>Turno</strong>. Intervalo de decisiones del jugador que ocupa un día completo. El héroe puede recibir varias órdenes durante el turno.</p>
+<p><strong>Apertura</strong>. Inicio de un día en el que se fija el movimiento disponible para cada héroe.</p>
+<p><strong>Cierre</strong>. Fin de un día en el que se determina qué productores generan ingresos y a quién se acreditan.</p>
+<p><strong>Jugador</strong>. Titular de los recursos, el control de los lugares y el conocimiento del mapa.</p>
+<p><strong>Facción</strong>. Conjunto de rasgos compartidos por unidades y edificios. Distintos jugadores pueden elegir la misma facción sin compartir información.</p>
+<p><strong>Héroe</strong>. Unidad móvil con posición, tropas, inventario, equipo y puntos de movimiento propios.</p>
+<p><strong>Tropas</strong>. Individuos que acompañan al héroe. La cantidad se cuenta sumando efectivos de todos los grupos, sin incluir al héroe.</p>
+<p><strong>Ciudad</strong>. Lugar controlado por un jugador desde el que se administran construcciones, tropas y recursos.</p>
+<h2 id="glosario--recursos-e-interacciones">Recursos e interacciones</h2>
+<p><strong>Recurso</strong>. Bien fungible que se mide en unidades enteras. Los cinco tipos son oro, madera, mineral, provisiones y ámbar.</p>
+<p><strong>Saldo</strong>. Cantidad disponible de un recurso en la reserva común del jugador.</p>
+<p><strong>Productor</strong>. Lugar que acredita recursos periódicamente al jugador que lo controla. Una mina y un molino son productores distintos.</p>
+<p><strong>Control</strong>. Relación entre un lugar y su propietario actual. Un lugar neutral carece de propietario.</p>
+<p><strong>Captura</strong>. Acción que asigna el control de un lugar neutral al jugador del héroe.</p>
+<p><strong>Recompensa inicial</strong>. Entrega única vinculada a la primera interacción válida con un lugar, independiente de su producción diaria.</p>
+<p><strong>Recurso disperso</strong>. Cantidad de un recurso situada en una casilla y disponible para una sola recogida.</p>
+<p><strong>Evento de escenario</strong>. Regla definida por el diseño del mapa que asocia un disparador, condiciones, efectos y una política de repetición.</p>
+<p><strong>Disparador</strong>. Hecho que inicia la evaluación de un evento, como entrar en una casilla o excavar.</p>
+<p><strong>Excavación</strong>. Acción explícita del héroe sobre su propia casilla que permite resolver hallazgos enterrados.</p>
+<p><strong>Objeto</strong>. Entidad individual del inventario del héroe, con identidad propia, como unas botas o una pala.</p>
+<p><strong>Equipo activo</strong>. Objetos equipados cuyos modificadores están vigentes durante el día actual.</p>
+<h2 id="glosario--desplazamiento-y-lugares">Desplazamiento y lugares</h2>
+<p><strong>Casilla</strong>. Posición discreta identificada por columna y fila en la cuadrícula.</p>
+<p><strong>Punto de movimiento (PM)</strong>. Unidad entera de coste que se gasta en desplazamientos y determinadas acciones.</p>
+<p><strong>Movilidad diaria</strong>. Presupuesto de PM del héroe al abrir el día. Es la magnitud de juego que representa su velocidad de desplazamiento.</p>
+<p><strong>PM restantes</strong>. Parte del presupuesto que el héroe todavía puede gastar durante el día.</p>
+<p><strong>Paso</strong>. Desplazamiento desde una casilla a una vecina. La entrada ocurre al completar el paso.</p>
+<p><strong>Coste de entrada</strong>. PM necesarios para entrar en la casilla de destino desde una determinada dirección.</p>
+<p><strong>Camino</strong>. Infraestructura permanente que reduce el coste de entrada en las casillas por las que pasa.</p>
+<p><strong>Pantano</strong>. Superficie local transitable que eleva el coste de entrada. Puede aparecer dentro de un bioma.</p>
+<p><strong>Ruta</strong>. Secuencia ordenada de casillas que conecta el origen con un destino mediante pasos legales.</p>
+<p><strong>Búsqueda de rutas (pathfinding)</strong>. Cálculo de una ruta de coste mínimo a partir de las casillas conocidas y las restricciones de paso.</p>
+<p><strong>Alcance de movimiento</strong>. Conjunto de casillas a las que se puede llegar con los PM restantes según el mapa conocido.</p>
+<p><strong>Lugar</strong>. Conjunto del mapa con identidad e interacciones propias, como una ciudad o una mina.</p>
+<p><strong>Acceso</strong>. Casilla habilitada para interactuar con un lugar. Varios accesos pueden referirse al mismo lugar.</p>
+<p><strong>Visita</strong>. Interacción del héroe con un lugar desde uno de sus accesos. Pasar por una casilla y visitar un lugar son hechos distintos.</p>
+<p><strong>Posta</strong>. Construcción opcional que produce ámbar cuando dispone de una ruta de abastecimiento.</p>
+<p><strong>Ruta de abastecimiento</strong>. Conexión por caminos aptos para carros entre una posta y la ciudad.</p>
+<h2 id="glosario--descubrimiento-y-visibilidad">Descubrimiento y visibilidad</h2>
+<p><strong>Fuente de visión</strong>. Entidad controlada por el jugador que permite observar casillas cercanas.</p>
+<p><strong>Radio de visión</strong>. Distancia máxima que permite una fuente. Se mide en casillas y es independiente de los PM.</p>
+<p><strong>Descubrimiento</strong>. Primera observación de una casilla o de un lugar por parte de un jugador.</p>
+<p><strong>Visibilidad</strong>. Conjunto de casillas que el jugador puede observar en el momento actual.</p>
+<p><strong>Niebla de guerra (fog of war)</strong>. Regla que limita las consultas del jugador según la visibilidad actual y la información que conserva.</p>
+<p><strong>Casilla desconocida</strong>. Casilla que el jugador nunca observó.</p>
+<p><strong>Casilla visible</strong>. Casilla observada en este momento con sus datos públicos vigentes.</p>
+<p><strong>Casilla recordada</strong>. Casilla explorada fuera de la visión actual, con datos de su última observación.</p>
+<p><strong>Mapa conocido</strong>. Unión de casillas visibles y recordadas de un jugador, junto con los datos que tiene sobre ellas.</p>
+<p><strong>Frontera de exploración</strong>. Casilla conocida y transitable desde la que se podría observar al menos una casilla desconocida.</p>
+<h2 id="glosario--terreno-representacion-y-generacion">Terreno, representación y generación</h2>
+<p><strong>Familia</strong>. Conjunto de tipos visuales con una función semejante en el paisaje, como árboles o edificios.</p>
+<p><strong>Tipo visual</strong>. Tipo reconocible de elemento del mundo, como pino, roble o molino. Es independiente de cuántos dibujos y ejemplares tenga.
+<em>Evitar</em>: objeto para referirse indistintamente al tipo y al ejemplar.</p>
+<p><strong>Variante</strong>. Una apariencia distinta del mismo tipo visual que conserva su identidad, perspectiva y función.</p>
+<p><strong>Sprite</strong>. Imagen aislada de una variante, con fondo transparente y un punto de apoyo definido.</p>
+<p><strong>Instancia</strong>. Un ejemplar colocado en el mapa, con variante, posición y tamaño determinados.</p>
+<p><strong>Punto de apoyo</strong>. Punto donde el elemento toca el suelo. Sitúa el sprite en el mundo y determina qué elementos quedan delante o detrás.
+<em>Evitar</em>: centro para indicar dónde plantar un árbol.</p>
+<p><strong>Huella</strong>. Área de suelo ocupada por el elemento que puede impedir el paso del héroe. No equivale al tamaño de su copa ni al rectángulo de la imagen.</p>
+<p><strong>Copa</strong>. Parte aérea del árbol que puede cubrir visualmente otras instancias aunque sus huellas no se toquen.</p>
+<p><strong>Bioma</strong>. Entorno natural que determina qué tipos visuales pueden aparecer y con qué frecuencia.</p>
+<p><strong>Terreno</strong>. Suelo base de una casilla. Los tipos iniciales son pradera, tundra, nieve y desierto. Cada terreno tiene un aspecto de suelo y una asociación de vegetación compatible.</p>
+<p><strong>Pradera</strong>. Terreno de hierba templada con pinos, robles y abedules.</p>
+<p><strong>Tundra</strong>. Terreno frío de musgos y líquenes, con vegetación baja y dispersa. En esta representación usa abedules de porte enano.</p>
+<p><strong>Nieve</strong>. Terreno cubierto de nieve con coníferas nevadas.</p>
+<p><strong>Desierto</strong>. Terreno de arena con vegetación escasa; las palmeras representan zonas aptas para ellas, no un bosque continuo.</p>
+<p><strong>Semilla</strong>. Valor que identifica un resultado de sembrado reproducible para una receta y un catálogo determinados.</p>
+<p><strong>Receta de sembrado</strong>. Reglas que distribuyen instancias en un bioma, respetando caminos, distancias y variaciones permitidas.</p>
+<p><strong>Referencia de estilo</strong>. Imagen que fija el aspecto común de las piezas, sin convertirse necesariamente en una pieza del mapa.</p>
+<p><strong>Contrato visual</strong>. Condiciones compartidas de cámara, iluminación, escala, transparencia y encuadre que permiten combinar sprites.</p>
+<p><strong>Lote de generación</strong>. Grupo de variantes producidas bajo un mismo contrato y pendientes de revisión o incorporación al catálogo.</p>
+<p><strong>Conjunto</strong>. Varias piezas con anclajes propios que se seleccionan como una unidad, por ejemplo la ciudad.</p>
+<p><strong>Costura</strong>. Franja gráfica compartida por dos superficies vecinas. Mezcla los materiales sin modificar el coste de entrada.</p>
+<h2 id="glosario--relieve-agua-y-escenarios">Relieve, agua y escenarios</h2>
+<p><strong>Zona</strong>. Área de extensión variable a la que se asignan condiciones de terreno, clima, relieve y población de objetos.</p>
+<p><strong>Relieve</strong>. Forma del terreno que condiciona los bordes transitables, las pendientes y los lugares compatibles.</p>
+<p><strong>Obstáculo</strong>. Restricción de paso para un tipo de viajero sobre una casilla o una conexión concreta.</p>
+<p><strong>Corredor</strong>. Secuencia reservada de casillas entre dos zonas que debe permanecer libre de bloqueos incompatibles.</p>
+<p><strong>Cuerpo de agua</strong>. Extensión conectada de agua con identidad y propiedades comunes que puede tocar varias zonas.</p>
+<p><strong>Margen</strong>. Lado de una casilla terrestre en contacto con agua. Sus materiales dependen del terreno y la pendiente locales.</p>
+<p><strong>Litoral</strong>. Conjunto de márgenes y formas de contacto entre la tierra y un cuerpo de agua.</p>
+<p><strong>Fiordo</strong>. Entrada alargada de mar en un valle de origen glaciar con laderas abruptas.</p>
+<p><strong>Delta</strong>. Desembocadura modelada con depósito de sedimentos y varios brazos de salida.</p>
+<p><strong>Estuario</strong>. Desembocadura abierta al mar con influencia marina y transición de agua dulce a salada.</p>
+<p><strong>Congelación</strong>. Estado de la superficie del agua. La posibilidad de cruzarla se asigna por separado.</p>
+<p><strong>Siembra</strong>. Distribución de instancias en posiciones compatibles con las condiciones del escenario.</p>
+<p><strong>Escenario</strong>. Combinación de zonas, estado inicial, lugares, restricciones, eventos y objetivos de una partida.</p></article>
+<article id="inventario" data-group="Referencia" hidden><div class="eyebrow">Referencia</div><h1 id="inventario--inventario-visual">Inventario visual</h1>
+<p>Catálogo de 127 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.</p>
+<h2 id="inventario--relaciones-de-la-ontologia">Relaciones de la ontología</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Origen</th>
+<th>Relación</th>
+<th>Destino y cardinalidad</th>
+<th>Restricción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo</td>
+<td>admite</td>
+<td>1 o más variantes</td>
+<td>La variante conserva huella, conectores y función</td>
+</tr>
+<tr>
+<td>Instancia</td>
+<td>realiza</td>
+<td>1 tipo con 1 variante</td>
+<td>Identidad estable dentro del mapa</td>
+</tr>
+<tr>
+<td>Conjunto</td>
+<td>compuesto de</td>
+<td>1 o más instancias</td>
+<td>Un padre por pieza, sin ciclos. Las piezas internas heredan interacción</td>
+</tr>
+<tr>
+<td>Volumen</td>
+<td>ocupa</td>
+<td>1 o más celdas</td>
+<td>Sólo el conjunto exterior aporta colisión. Se admite superposición declarada de puente y agua</td>
+</tr>
+<tr>
+<td>Celda</td>
+<td>linda con</td>
+<td>0 a 4 lados y 0 a 4 diagonales</td>
+<td>Simétrica. La diagonal sólo afecta esquinas y marcha</td>
+</tr>
+<tr>
+<td>Camino</td>
+<td>conecta</td>
+<td>0 a 4 lados</td>
+<td>Cada conector exige retorno. La boca de salida al borde del mapa termina allí</td>
+</tr>
+<tr>
+<td>Lugar</td>
+<td>permite visita en</td>
+<td>1 o más accesos</td>
+<td>Acceso exclusivo transitable al lado del recinto o tocando su esquina, con paso legal. La escalera es parte del acceso</td>
+</tr>
+<tr>
+<td>Jugador</td>
+<td>controla</td>
+<td>1 ciudad y varios lugares</td>
+<td>Las ruinas sólo se exploran. El control persiste al agotarse la recompensa</td>
+</tr>
+<tr>
+<td>Posta</td>
+<td>requiere</td>
+<td>1 lugar y 1 ruta de carros al fundar</td>
+<td>Máximo una por lugar, según el escenario</td>
+</tr>
+<tr>
+<td>Posta enlazada (extensión futura)</td>
+<td>produce</td>
+<td>1 de ámbar por cierre productivo</td>
+<td>Varios recorridos al mismo lugar cuentan una vez</td>
+</tr>
+<tr>
+<td>Copa o arco</td>
+<td>oculta</td>
+<td>0 o más apoyos</td>
+<td>Ocultar no modifica ocupación</td>
+</tr>
+<tr>
+<td>Héroe</td>
+<td>equipa</td>
+<td>0 o 1 par de botas</td>
+<td>Una ranura de pies. La pala es una herramienta del inventario</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inventario--tipos-visuales-de-base">Tipos visuales de base</h2>
+<p>El peso se escribe entre paréntesis. Primero se filtran opciones compatibles con la facción, posición, orientación y estado. Después se ponderan sus alternativas. Una única opción es fija. Una casilla sin detalle conserva el coste de su suelo. Los nombres descriptivos son prospectivos. Los objetos ilustrados sin regla activa son referencias visuales.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ítem</th>
+<th>Capa</th>
+<th>Función o condición</th>
+<th>Variantes y pesos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>actor.jinete</code></td>
+<td>Jinete y capa</td>
+<td>actor</td>
+<td>móvil</td>
+<td>capa corta (1)</td>
+</tr>
+<tr>
+<td><code>actor.montura</code></td>
+<td>Caballo</td>
+<td>actor</td>
+<td>móvil</td>
+<td>castaño (3), alazán (1)</td>
+</tr>
+<tr>
+<td><code>agua.laguna</code></td>
+<td>Laguna</td>
+<td>suelo</td>
+<td>bloquea</td>
+<td>turquesa (3), agua oscura (2)</td>
+</tr>
+<tr>
+<td><code>agua.orilla</code></td>
+<td>Orilla</td>
+<td>borde</td>
+<td>mezcla</td>
+<td>barro (3), cantos (2)</td>
+</tr>
+<tr>
+<td><code>artefacto.brujula</code></td>
+<td>Brújula</td>
+<td>interfaz</td>
+<td>equipable</td>
+<td>rosa de latón (1)</td>
+</tr>
+<tr>
+<td><code>artefacto.herradura</code></td>
+<td>Herradura</td>
+<td>interfaz</td>
+<td>equipable</td>
+<td>lazo azul (1)</td>
+</tr>
+<tr>
+<td><code>artefacto.sello</code></td>
+<td>Sello</td>
+<td>interfaz</td>
+<td>equipable</td>
+<td>asta y lacre (1)</td>
+</tr>
+<tr>
+<td><code>borde.bioma</code></td>
+<td>Transición de terreno</td>
+<td>borde</td>
+<td>mezcla</td>
+<td>moteado (3), lenguas (2)</td>
+</tr>
+<tr>
+<td><code>ciudad.aguja</code></td>
+<td>Pináculo</td>
+<td>remate</td>
+<td>F03</td>
+<td>cobre (2), nieve (1)</td>
+</tr>
+<tr>
+<td><code>ciudad.casa</code></td>
+<td>Casa interior</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>teja (3), entramado (2)</td>
+</tr>
+<tr>
+<td><code>ciudad.cupula</code></td>
+<td>Cúpula</td>
+<td>remate</td>
+<td>F04</td>
+<td>azulejo (3), cerámica (1)</td>
+</tr>
+<tr>
+<td><code>ciudad.escalera</code></td>
+<td>Escalinata</td>
+<td>vía</td>
+<td>acceso</td>
+<td>granito (3), losa (2)</td>
+</tr>
+<tr>
+<td><code>ciudad.hastial</code></td>
+<td>Hastial sobre pilotes</td>
+<td>volumen</td>
+<td>F02</td>
+<td>césped (2), tablilla (1)</td>
+</tr>
+<tr>
+<td><code>ciudad.mercado</code></td>
+<td>Toldo del mercado</td>
+<td>remate</td>
+<td>hereda</td>
+<td>rayas (2), lona (1)</td>
+</tr>
+<tr>
+<td><code>ciudad.muro</code></td>
+<td>Lienzo de muralla</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>almena (4), aspillera (1)</td>
+</tr>
+<tr>
+<td><code>ciudad.puerta</code></td>
+<td>Puerta y arco</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>dovelas (3), sillar (2)</td>
+</tr>
+<tr>
+<td><code>ciudad.techo</code></td>
+<td>Cubierta de torre</td>
+<td>remate</td>
+<td>hereda</td>
+<td>pizarra (5), teja esmaltada (2)</td>
+</tr>
+<tr>
+<td><code>ciudad.torre</code></td>
+<td>Torre de flanco</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>lisa (2), saetera (3)</td>
+</tr>
+<tr>
+<td><code>efecto.contacto</code></td>
+<td>Sombra de contacto</td>
+<td>sombra</td>
+<td>decoración</td>
+<td>difusa (1)</td>
+</tr>
+<tr>
+<td><code>flora.abedul</code></td>
+<td>Abedul</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>birch-a (1)</td>
+</tr>
+<tr>
+<td><code>flora.abeto</code></td>
+<td>Abeto nevado</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>snow-pine-a (1)</td>
+</tr>
+<tr>
+<td><code>flora.esparto</code></td>
+<td>Esparto</td>
+<td>detalle</td>
+<td>desierto</td>
+<td>mata (3), paja seca (2)</td>
+</tr>
+<tr>
+<td><code>flora.flores</code></td>
+<td>Mancha floral</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>blanca (5), amarilla (3), malva (2)</td>
+</tr>
+<tr>
+<td><code>flora.junco</code></td>
+<td>Junco</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>enea (4), caña (2)</td>
+</tr>
+<tr>
+<td><code>flora.liquen</code></td>
+<td>Liquen</td>
+<td>detalle</td>
+<td>tundra</td>
+<td>cobre (3), verde gris (2)</td>
+</tr>
+<tr>
+<td><code>flora.nenufar</code></td>
+<td>Nenúfar</td>
+<td>detalle</td>
+<td>sólo agua dulce tranquila</td>
+<td>blanco (3), hoja (2)</td>
+</tr>
+<tr>
+<td><code>flora.palmera</code></td>
+<td>Palmera</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>palm-a (1)</td>
+</tr>
+<tr>
+<td><code>flora.pino</code></td>
+<td>Pino</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>pine-a (5), pine-b (3), pine-c (2)</td>
+</tr>
+<tr>
+<td><code>flora.roble</code></td>
+<td>Roble</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>oak-a (1)</td>
+</tr>
+<tr>
+<td><code>flora.seto</code></td>
+<td>Matorral</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>chaparro (4), extendido (2), baya (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.alcance</code></td>
+<td>Contorno de alcance</td>
+<td>interfaz</td>
+<td>estado</td>
+<td>muesca (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.cierre</code></td>
+<td>Sol de cierre</td>
+<td>interfaz</td>
+<td>estado</td>
+<td>disco (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.destino</code></td>
+<td>Anillo de llegada</td>
+<td>interfaz</td>
+<td>estado</td>
+<td>bronce (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.minimapa</code></td>
+<td>Minimapa</td>
+<td>interfaz</td>
+<td>estado</td>
+<td>comarca (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.panel</code></td>
+<td>Panel de ciudad o sitio</td>
+<td>interfaz</td>
+<td>estado</td>
+<td>madera y bronce (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.retrato</code></td>
+<td>Retrato</td>
+<td>interfaz</td>
+<td>por facción</td>
+<td>busto (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.ruta</code></td>
+<td>Herradura de ruta</td>
+<td>interfaz</td>
+<td>estado</td>
+<td>grabado (1)</td>
+</tr>
+<tr>
+<td><code>marca.pendon</code></td>
+<td>Pendón de facción</td>
+<td>remate</td>
+<td>estado</td>
+<td>paño entero (4), paño gastado (1)</td>
+</tr>
+<tr>
+<td><code>molino.aspas</code></td>
+<td>Aspas y eje</td>
+<td>remate</td>
+<td>hereda</td>
+<td>lino (4), lino remendado (1)</td>
+</tr>
+<tr>
+<td><code>molino.carga</code></td>
+<td>Barriles y cajones</td>
+<td>detalle</td>
+<td>hereda</td>
+<td>tonel (3), caja (2)</td>
+</tr>
+<tr>
+<td><code>molino.carro</code></td>
+<td>Carro</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>cajón (2), sacos (3)</td>
+</tr>
+<tr>
+<td><code>molino.cuerpo</code></td>
+<td>Molino</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>piedra (4), madera (1)</td>
+</tr>
+<tr>
+<td><code>molino.trigo</code></td>
+<td>Trigal</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>espiga (3), gavillas (1)</td>
+</tr>
+<tr>
+<td><code>molino.valla</code></td>
+<td>Cerca</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>tabla (4), vara (2)</td>
+</tr>
+<tr>
+<td><code>peligro.grieta</code></td>
+<td>Grieta de hielo</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>corta (3), ramificada (2)</td>
+</tr>
+<tr>
+<td><code>peligro.turbera</code></td>
+<td>Turbera abierta</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>charca (2), cauce (1)</td>
+</tr>
+<tr>
+<td><code>recurso.ambar</code></td>
+<td>Ámbar</td>
+<td>interfaz</td>
+<td>saldo</td>
+<td>gota (1)</td>
+</tr>
+<tr>
+<td><code>recurso.madera</code></td>
+<td>Madera</td>
+<td>interfaz</td>
+<td>saldo</td>
+<td>haz (1)</td>
+</tr>
+<tr>
+<td><code>recurso.mineral</code></td>
+<td>Mineral</td>
+<td>interfaz</td>
+<td>saldo</td>
+<td>bloque (1)</td>
+</tr>
+<tr>
+<td><code>recurso.oro</code></td>
+<td>Oro</td>
+<td>interfaz</td>
+<td>saldo</td>
+<td>monedas (1)</td>
+</tr>
+<tr>
+<td><code>recurso.provision</code></td>
+<td>Provisión</td>
+<td>interfaz</td>
+<td>saldo</td>
+<td>pan (1)</td>
+</tr>
+<tr>
+<td><code>roca.arenisca</code></td>
+<td>Risco de arenisca</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>aguja (1), terraza (2)</td>
+</tr>
+<tr>
+<td><code>roca.canto</code></td>
+<td>Canto suelto</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>gris (4), ocre (2)</td>
+</tr>
+<tr>
+<td><code>roca.macizo</code></td>
+<td>Afloramiento</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>laja (3), granito (2), cresta (1)</td>
+</tr>
+<tr>
+<td><code>sitio.atalaya</code></td>
+<td>Torre de observación</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>piedra clara (3), piedra con musgo (2)</td>
+</tr>
+<tr>
+<td><code>sitio.bocamina</code></td>
+<td>Bocamina</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>vigas (2), arco (1)</td>
+</tr>
+<tr>
+<td><code>sitio.carreta</code></td>
+<td>Carreta de posta</td>
+<td>volumen</td>
+<td>estado</td>
+<td>de lona (1), de tablas (2)</td>
+</tr>
+<tr>
+<td><code>sitio.cofre</code></td>
+<td>Cofre</td>
+<td>volumen</td>
+<td>estado</td>
+<td>herrajes (1)</td>
+</tr>
+<tr>
+<td><code>sitio.columnas</code></td>
+<td>Ruinas</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>dintel (3), fuste partido (2)</td>
+</tr>
+<tr>
+<td><code>sitio.posta</code></td>
+<td>Puesto de relevo</td>
+<td>remate</td>
+<td>estado</td>
+<td>marquesina (1)</td>
+</tr>
+<tr>
+<td><code>suelo.desierto</code></td>
+<td>Desierto</td>
+<td>suelo</td>
+<td>coste 3</td>
+<td>arena (6), estrías (3), costra salina (1)</td>
+</tr>
+<tr>
+<td><code>suelo.nieve</code></td>
+<td>Nieve</td>
+<td>suelo</td>
+<td>coste 4</td>
+<td>polvo (6), costra (3), ventisquero (1)</td>
+</tr>
+<tr>
+<td><code>suelo.pradera</code></td>
+<td>Pradera</td>
+<td>suelo</td>
+<td>coste 2</td>
+<td>hierba corta (6), trébol (3), calva (1)</td>
+</tr>
+<tr>
+<td><code>suelo.tundra</code></td>
+<td>Tundra</td>
+<td>suelo</td>
+<td>coste 3</td>
+<td>musgo (5), turba (3), liquen (2)</td>
+</tr>
+<tr>
+<td><code>via.arcen</code></td>
+<td>Banquina</td>
+<td>borde</td>
+<td>mezcla</td>
+<td>hierba rala (5), grava fina (3), tierra (2)</td>
+</tr>
+<tr>
+<td><code>via.cruce</code></td>
+<td>Cruce</td>
+<td>vía</td>
+<td>coste 1</td>
+<td>pisoteado (4), grava suelta (1)</td>
+</tr>
+<tr>
+<td><code>via.lecho</code></td>
+<td>Tierra apisonada</td>
+<td>vía</td>
+<td>coste 1</td>
+<td>seca (6), pedregosa (3), húmeda (1)</td>
+</tr>
+<tr>
+<td><code>via.puente</code></td>
+<td>Puente</td>
+<td>vía</td>
+<td>coste 1</td>
+<td>madera (2), cantería (1)</td>
+</tr>
+<tr>
+<td><code>via.rodera</code></td>
+<td>Rodera</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>doble rota (4), marca tenue (3), canto visto (1)</td>
+</tr>
+<tr>
+<td><code>via.tablon</code></td>
+<td>Paso de tablones</td>
+<td>vía</td>
+<td>coste 1</td>
+<td>viejo (2), repuesto (1)</td>
+</tr>
+<tr>
+<td><code>via.umbral</code></td>
+<td>Umbral</td>
+<td>vía</td>
+<td>acceso</td>
+<td>losas gastadas (3), adoquines (2)</td>
+</tr>
+<tr>
+<td><code>equipo.botas</code></td>
+<td>Botas de marcha</td>
+<td>interfaz</td>
+<td>pies</td>
+<td>cuero (1)</td>
+</tr>
+<tr>
+<td><code>herramienta.pala</code></td>
+<td>Pala</td>
+<td>interfaz</td>
+<td>inventario</td>
+<td>madera (1)</td>
+</tr>
+<tr>
+<td><code>superficie.pantano</code></td>
+<td>Pantano</td>
+<td>suelo</td>
+<td>coste 4</td>
+<td>barro (2), juncos (1)</td>
+</tr>
+<tr>
+<td><code>recurso.disperso</code></td>
+<td>Carga</td>
+<td>volumen</td>
+<td>recogida</td>
+<td>según recurso (1)</td>
+</tr>
+<tr>
+<td><code>marca.excavacion</code></td>
+<td>Suelo removido</td>
+<td>detalle</td>
+<td>agotado</td>
+<td>surco (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.desconocida</code></td>
+<td>Cobertura opaca</td>
+<td>interfaz</td>
+<td>sin información</td>
+<td>opaca (1)</td>
+</tr>
+<tr>
+<td><code>interfaz.recordada</code></td>
+<td>Sombreado</td>
+<td>interfaz</td>
+<td>memoria</td>
+<td>desaturado (1)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inventario--relieve-agua-y-elementos-asociados">Relieve, agua y elementos asociados</h2>
+<p>Las alternativas sin peso indicado tienen peso 1 entre variantes de la misma huella y función. Los tipos de conjunto se resuelven al fijar la geografía. Una forma de costa no es una pieza de una sola casilla.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ítem</th>
+<th>Capa</th>
+<th>Función o condición</th>
+<th>Variantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>relieve.montana</code></td>
+<td>Montaña</td>
+<td>conjunto</td>
+<td>huella y pasos</td>
+<td>granito, caliza, nevada</td>
+</tr>
+<tr>
+<td><code>relieve.cordillera</code></td>
+<td>Cordillera</td>
+<td>conjunto</td>
+<td>agrupa cimas</td>
+<td>continua, con pasos</td>
+</tr>
+<tr>
+<td><code>relieve.cima</code></td>
+<td>Cima</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>aguda, redondeada</td>
+</tr>
+<tr>
+<td><code>relieve.cresta</code></td>
+<td>Cresta</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>rocosa, nevada</td>
+</tr>
+<tr>
+<td><code>relieve.ladera</code></td>
+<td>Ladera</td>
+<td>suelo</td>
+<td>según pendiente</td>
+<td>herbosa, pedregosa</td>
+</tr>
+<tr>
+<td><code>relieve.pie</code></td>
+<td>Pie de monte</td>
+<td>borde</td>
+<td>mezcla</td>
+<td>cantos, arbustos bajos</td>
+</tr>
+<tr>
+<td><code>relieve.talud</code></td>
+<td>Talud</td>
+<td>borde</td>
+<td>según desnivel</td>
+<td>grava, piedra</td>
+</tr>
+<tr>
+<td><code>relieve.cantil</code></td>
+<td>Acantilado</td>
+<td>borde</td>
+<td>bloquea cruce</td>
+<td>roca, arenisca, hielo</td>
+</tr>
+<tr>
+<td><code>relieve.paso</code></td>
+<td>Paso de montaña</td>
+<td>vía</td>
+<td>corredor</td>
+<td>roca, tierra, nieve</td>
+</tr>
+<tr>
+<td><code>relieve.desfiladero</code></td>
+<td>Desfiladero</td>
+<td>conjunto</td>
+<td>entre paredes</td>
+<td>estrecho, ancho</td>
+</tr>
+<tr>
+<td><code>relieve.colina</code></td>
+<td>Colina</td>
+<td>suelo</td>
+<td>conserva coste</td>
+<td>hierba, roca baja</td>
+</tr>
+<tr>
+<td><code>relieve.duna</code></td>
+<td>Duna</td>
+<td>volumen</td>
+<td>según huella</td>
+<td>loma, cresta</td>
+</tr>
+<tr>
+<td><code>relieve.glaciar</code></td>
+<td>Glaciar</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>lengua, frente</td>
+</tr>
+<tr>
+<td><code>relieve.volcan</code></td>
+<td>Volcán</td>
+<td>conjunto</td>
+<td>futuro</td>
+<td>cráter, ladera</td>
+</tr>
+<tr>
+<td><code>peligro.lava</code></td>
+<td>Lava</td>
+<td>superficie</td>
+<td>futuro</td>
+<td>flujo, costra</td>
+</tr>
+<tr>
+<td><code>peligro.grieta_larga</code></td>
+<td>Grieta de dos casillas</td>
+<td>volumen</td>
+<td>bloquea</td>
+<td>recta, partida</td>
+</tr>
+<tr>
+<td><code>agua.mar</code></td>
+<td>Mar</td>
+<td>medio</td>
+<td>sin tránsito</td>
+<td>profundo, somero</td>
+</tr>
+<tr>
+<td><code>agua.lago</code></td>
+<td>Lago</td>
+<td>medio</td>
+<td>sin tránsito</td>
+<td>claro, oscuro</td>
+</tr>
+<tr>
+<td><code>agua.rio</code></td>
+<td>Río</td>
+<td>medio</td>
+<td>curso dirigido</td>
+<td>recta, meandro</td>
+</tr>
+<tr>
+<td><code>agua.afluente</code></td>
+<td>Afluente</td>
+<td>medio</td>
+<td>confluencia</td>
+<td>estrecho, ancho</td>
+</tr>
+<tr>
+<td><code>agua.hielo_parcial</code></td>
+<td>Placas de hielo</td>
+<td>superficie</td>
+<td>bloquean</td>
+<td>placas, bordes</td>
+</tr>
+<tr>
+<td><code>agua.hielo</code></td>
+<td>Hielo continuo</td>
+<td>superficie</td>
+<td>exige habilitación</td>
+<td>azul, blanco</td>
+</tr>
+<tr>
+<td><code>via.paso_hielo</code></td>
+<td>Paso sobre hielo</td>
+<td>vía</td>
+<td>sólo héroe</td>
+<td>marcas, hitos</td>
+</tr>
+<tr>
+<td><code>costa.playa</code></td>
+<td>Playa</td>
+<td>borde</td>
+<td>tierra baja</td>
+<td>arena, cantos</td>
+</tr>
+<tr>
+<td><code>costa.fiordo</code></td>
+<td>Fiordo</td>
+<td>conjunto</td>
+<td>entrada de mar</td>
+<td>flancos nevados, rocosos</td>
+</tr>
+<tr>
+<td><code>costa.bahia</code></td>
+<td>Bahía</td>
+<td>conjunto</td>
+<td>entrada de mar</td>
+<td>abierta, protegida</td>
+</tr>
+<tr>
+<td><code>costa.delta</code></td>
+<td>Delta</td>
+<td>conjunto</td>
+<td>varios brazos</td>
+<td>islas, bancos</td>
+</tr>
+<tr>
+<td><code>costa.estuario</code></td>
+<td>Estuario</td>
+<td>conjunto</td>
+<td>desembocadura marina</td>
+<td>canal, marisma</td>
+</tr>
+<tr>
+<td><code>costa.isla</code></td>
+<td>Isla</td>
+<td>conjunto</td>
+<td>tierra rodeada</td>
+<td>roca, sedimento</td>
+</tr>
+<tr>
+<td><code>costa.banco</code></td>
+<td>Banco de sedimentos</td>
+<td>borde</td>
+<td>según medio</td>
+<td>limo, arena</td>
+</tr>
+<tr>
+<td><code>costa.marismas</code></td>
+<td>Marisma</td>
+<td>superficie</td>
+<td>agua o pantano de pradera o tundra</td>
+<td>hierbas, barro</td>
+</tr>
+<tr>
+<td><code>costa.espuma</code></td>
+<td>Espuma</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>rompiente, ondas</td>
+</tr>
+<tr>
+<td><code>costa.ribera</code></td>
+<td>Ribera</td>
+<td>borde</td>
+<td>según margen</td>
+<td>hierba, turba, hielo, arena</td>
+</tr>
+<tr>
+<td><code>sitio.oasis</code></td>
+<td>Oasis</td>
+<td>conjunto</td>
+<td>agua y margen</td>
+<td>pozo, manantial</td>
+</tr>
+<tr>
+<td><code>sitio.pozo</code></td>
+<td>Pozo</td>
+<td>volumen</td>
+<td>inspección</td>
+<td>piedra, madera</td>
+</tr>
+<tr>
+<td><code>sitio.aserradero</code></td>
+<td>Aserradero</td>
+<td>volumen</td>
+<td>productor</td>
+<td>madera</td>
+</tr>
+<tr>
+<td><code>sitio.puesto</code></td>
+<td>Puesto comercial</td>
+<td>volumen</td>
+<td>referencia visual</td>
+<td>toldo, pórtico</td>
+</tr>
+<tr>
+<td><code>via.estribo</code></td>
+<td>Estribo</td>
+<td>borde</td>
+<td>conector</td>
+<td>roca, madera</td>
+</tr>
+<tr>
+<td><code>via.mojon</code></td>
+<td>Mojón</td>
+<td>detalle</td>
+<td>señal de acceso</td>
+<td>piedra</td>
+</tr>
+<tr>
+<td><code>via.pasarela</code></td>
+<td>Pasarela</td>
+<td>vía</td>
+<td>coste 1</td>
+<td>tablas, troncos</td>
+</tr>
+<tr>
+<td><code>ciudad.pilote</code></td>
+<td>Pilote</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>madera</td>
+</tr>
+<tr>
+<td><code>ciudad.parapeto</code></td>
+<td>Parapeto</td>
+<td>volumen</td>
+<td>hereda</td>
+<td>adobe, piedra</td>
+</tr>
+<tr>
+<td><code>ciudad.pergola</code></td>
+<td>Pérgola</td>
+<td>remate</td>
+<td>hereda</td>
+<td>toldo, celosía</td>
+</tr>
+<tr>
+<td><code>ciudad.farol</code></td>
+<td>Farol</td>
+<td>remate</td>
+<td>decoración</td>
+<td>ámbar</td>
+</tr>
+<tr>
+<td><code>actor.gualdrapa</code></td>
+<td>Gualdrapa</td>
+<td>actor</td>
+<td>por facción</td>
+<td>cuatro cortes</td>
+</tr>
+<tr>
+<td><code>detalle.gavilla</code></td>
+<td>Gavilla</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>trigo, paja</td>
+</tr>
+<tr>
+<td><code>detalle.caja</code></td>
+<td>Caja</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>tablas</td>
+</tr>
+<tr>
+<td><code>detalle.tonel</code></td>
+<td>Tonel</td>
+<td>detalle</td>
+<td>decoración</td>
+<td>madera</td>
+</tr>
+<tr>
+<td><code>interfaz.niebla</code></td>
+<td>Límite de visión</td>
+<td>interfaz</td>
+<td>memoria</td>
+<td>recorte por casilla</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inventario--recetas-de-referencia">Recetas de referencia</h2>
+<p>El primer término de cada par es el anclaje, el segundo es el tipo. Los conjuntos definen el espacio que ocupan antes de elegir dibujos. Los elementos de estado se instalan sólo cuando corresponde. En estas recetas el identificador de anclaje es estable aunque cambie el orden de producción.</p>
+<ul>
+<li><strong>ciudad</strong>. <code>muro</code> → <code>ciudad.muro</code>, <code>arco</code> → <code>ciudad.puerta</code>, <code>subida</code> → <code>ciudad.escalera</code>, <code>torre.oeste</code> → <code>ciudad.torre</code>, <code>torre.este</code> → <code>ciudad.torre</code>, <code>torre.alta</code> → <code>ciudad.torre</code>, <code>techo.oeste</code> → <code>ciudad.techo</code>, <code>techo.este</code> → <code>ciudad.techo</code>, <code>techo.alto</code> → <code>ciudad.techo</code>, <code>tejado</code> → <code>ciudad.casa</code>, <code>plaza</code> → <code>ciudad.mercado</code>, <code>insignia</code> → <code>marca.pendon</code>, <code>umbral</code> → <code>via.umbral</code>.</li>
+<li><strong>molino</strong>. <code>cuerpo</code> → <code>molino.cuerpo</code>, <code>eje</code> → <code>molino.aspas</code>, <code>campo</code> → <code>molino.trigo</code>, <code>cerca</code> → <code>molino.valla</code>, <code>carro</code> → <code>molino.carro</code>, <code>carga</code> → <code>molino.carga</code>.</li>
+<li><strong>torre</strong>. <code>cuerpo</code> → <code>sitio.atalaya</code>, <code>piedras</code> → <code>roca.canto</code>.</li>
+<li><strong>ruinas</strong>. <code>norte</code> → <code>sitio.columnas</code>, <code>sur</code> → <code>sitio.columnas</code>, <code>maleza</code> → <code>flora.seto</code>, <code>tesoro</code> → <code>sitio.cofre</code>.</li>
+<li><strong>bosque</strong>. <code>alto</code> → <code>flora.pino</code>, <code>medio</code> → <code>flora.roble</code>, <code>bajo</code> → <code>flora.seto</code>, <code>flores</code> → <code>flora.flores</code>, <code>roca</code> → <code>roca.macizo</code>.</li>
+<li><strong>laguna</strong>. <code>agua</code> → <code>agua.laguna</code>, <code>orilla</code> → <code>agua.orilla</code>, <code>junco</code> → <code>flora.junco</code>, <code>canto</code> → <code>roca.canto</code>, <code>flor</code> → <code>flora.nenufar</code>.</li>
+<li><strong>cruce</strong>. <code>suelo</code> → <code>suelo.pradera</code>, <code>base</code> → <code>via.lecho</code>, <code>nudo</code> → <code>via.cruce</code>, <code>borde</code> → <code>via.arcen</code>, <code>huellas</code> → <code>via.rodera</code>.</li>
+<li><strong>heroe</strong>. <code>caballo</code> → <code>actor.montura</code>, <code>capa</code> → <code>actor.jinete</code>, <code>bandera</code> → <code>marca.pendon</code>, <code>apoyo</code> → <code>efecto.contacto</code>.</li>
+<li><strong>mina</strong>. <code>boca</code> → <code>sitio.bocamina</code>, <code>roca</code> → <code>roca.macizo</code>, <code>carga</code> → <code>molino.carro</code>.</li>
+<li><strong>posta</strong>. <code>toldo</code> → <code>sitio.posta</code>, <code>propietario</code> → <code>marca.pendon</code>, <code>carro</code> → <code>sitio.carreta</code>.</li>
+<li><strong>puente</strong>. <code>tablero</code> → <code>via.puente</code>, <code>norte</code> → <code>via.umbral</code>, <code>sur</code> → <code>via.umbral</code>.</li>
+</ul>
+<p>La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tablones en lugar de la torre central y la escalera pétrea. F03 eleva el pináculo central. F04 sustituye las tres cubiertas por cúpula baja y dos parapetos de adobe. Conservar el vano y el único umbral. Los pendones aplican el corte y la figura de la facción. Intercambiar norte y sur por oeste y este en el puente horizontal. Las cargas dispersas se retiran al entrar en su casilla. La carreta de posta sólo aparece con enlace.</p>
+<h2 id="inventario--reglas-de-montaje">Reglas de montaje</h2>
+<ul>
+<li>Un archivo por variante y dirección. Registrar identificador, versión, SHA-256, ancho, alto, límites alfa, apoyo en píxeles desde la esquina superior izquierda, tamaño en el mundo, terreno, clase, familia, huella relativa, accesos, conectores, orden de pintado, peso y estados compatibles. Registrar el punto de unión de la pieza hija y el que ofrece la pieza madre. Ambos deben coincidir tras situarlas.</li>
+<li>Una celda (x,y) tiene centro (32x + 16, 32y + 16) en unidades de mapa. El exterior del tablero nunca es destino. Los apoyos de árbol, roca pequeña bloqueante y actor quedan en su centro. Masa de roca grande y grieta alargada ocupan dos celdas contiguas. Los adornos carecen de huella bloqueante. Ninguna raíz sobre acceso, calzada, agua o punto de partida. El héroe ocupa temporalmente su propio destino.</li>
+<li>El tablero de puente sustituye la superficie sobre agua en una hilera recta de hasta tres casillas. Permite entrar y salir sólo por sus dos extremos cardinales. Verificar ambos extremos antes de situarlo. Los puentes sobre el agua nunca admiten un salto diagonal. Los arcos de orilla y vallas dejan el vano libre. Los caminos sobre suelo firme permiten al jinete salir al campo.</li>
+<li>Producir cada orientación con idéntica luz. Una máscara por dirección de empalme. Los canales de lecho, rodadura y banquina se recortan con el mismo perfil en los dos lados del empalme. En una intersección de tres suelos recortar las máscaras por prioridad antes de mezclar, sin sumar opacidades dos veces. El borde exterior prolonga la textura bajo el marco.</li>
+<li>No voltear, deformar ni recolorear al cargar. La talla permitida pertenece a la receta y se conserva por instancia. Un recorte transparente deja al menos 6 % libre a cada borde. Las sombras se componen por separado. El panel, las marcas de alcance y las luces de visita quedan fuera del cálculo de tránsito. El umbral y su señal se pueden seleccionar por teclado aunque se oculte su volumen.</li>
+</ul></article>
+<article id="casos" data-group="Referencia" hidden><div class="eyebrow">Referencia</div><h1 id="casos--casos-de-prueba">Casos de prueba</h1>
+<p>Estos ejemplos fijan resultados esperados para contrastar una implementación futura. Las cifras son parámetros iniciales de diseño.</p>
+<h2 id="casos--dos-dias-de-partida">Dos días de partida</h2>
+<p>Al empezar hay 1500 de oro, 10 de madera, 5 de mineral, 0 provisiones y 0 ámbar. El héroe lleva una pala, dirige 19 efectivos y no tiene botas activas. La ciudad está fuera de la zona del ejemplo.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Acción</th>
+<th>PM restantes</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Apertura en (1, 2)</td>
+<td>24</td>
+<td>Todos los productores neutrales</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Entrar por camino en (2, 2) y capturar la mina</td>
+<td>23</td>
+<td>1750 de oro por el premio inicial</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Cruzar (3, 2) y (4, 2) por camino</td>
+<td>21</td>
+<td>Pista E02 y 5 de madera dispersa</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Entrar en el campo de (5, 2)</td>
+<td>19</td>
+<td>Casilla excavable</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Excavar con pala</td>
+<td>15</td>
+<td>E03 entrega 3 de mineral</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Incorporar 1 efectivo y asignar botas</td>
+<td>15</td>
+<td>Mañana se prevén 26 PM</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Cierre</td>
+<td>0</td>
+<td>La mina acredita 250 de oro</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Apertura con 20 efectivos y botas</td>
+<td>26</td>
+<td>Nuevo presupuesto</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pantano en (6, 2) y camino hasta el molino en (7, 2)</td>
+<td>21</td>
+<td>Captura sin premio inicial</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cierre</td>
+<td>0</td>
+<td>Mina y molino acreditan 250 de oro y 2 provisiones</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los desplazamientos se confirman por tramos conocidos. La incorporación y las botas son datos de prueba de una transferencia permitida, sin definir todavía el sistema de reclutamiento.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>Oro</th>
+<th>Madera</th>
+<th>Mineral</th>
+<th>Provisiones</th>
+<th>Ámbar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inicio</td>
+<td>1500</td>
+<td>10</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cierre 1</td>
+<td>2000</td>
+<td>15</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cierre 2</td>
+<td>2250</td>
+<td>15</td>
+<td>8</td>
+<td>2</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="casos--una-ruta-interrumpida">Una ruta interrumpida</h2>
+<p>En un corredor de una sola fila desde la columna 0 hasta la 6, el héroe recuerda un camino continuo. Con radio 2, una barrera nueva en la columna 5 queda inicialmente fuera de visión. La ruta estimada al extremo cuesta 6 PM.</p>
+<p>Al llegar a la columna 3 se ve la barrera. El héroe se detiene en 3 tras gastar 3 PM. Con un presupuesto inicial de 24 conserva 21. No cobra una visita al extremo. En un segundo mapa sin barrera, la consulta inicial debe ser idéntica y al llegar a 3 se puede seguir.</p>
+<h2 id="casos--casos-limite-de-aceptacion">Casos límite de aceptación</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Acción</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cierre repetido</td>
+<td>Reenviar el cierre del día 1</td>
+<td>Día 2, un solo ingreso y 26 PM iniciales</td>
+</tr>
+<tr>
+<td>Pérdida de control</td>
+<td>Neutralizar la mina antes del primer cierre</td>
+<td>1750 de oro, se conserva el premio</td>
+</tr>
+<tr>
+<td>Molino con dos entradas</td>
+<td>Visitar ambas, con el molino operativo y bajo control al cierre</td>
+<td>Una producción de 2 provisiones</td>
+</tr>
+<tr>
+<td>Equipo</td>
+<td>Quitar y volver a asignar botas el mismo día</td>
+<td>Los PM actuales no cambian</td>
+</tr>
+<tr>
+<td>Excavación inválida</td>
+<td>Intentar con 3 PM o sin pala</td>
+<td>Sin gasto y sin información del depósito</td>
+</tr>
+<tr>
+<td>Excavación vacía</td>
+<td>Excavar campo válido sin hallazgo con 7 PM</td>
+<td>Quedan 3 PM, casilla agotada</td>
+</tr>
+<tr>
+<td>Reentrada</td>
+<td>Volver por una carga ya tomada y por E02</td>
+<td>Sin segundo cobro ni segunda pista</td>
+</tr>
+<tr>
+<td>Esquina</td>
+<td>Intentar una diagonal con un lateral desconocido o bloqueado</td>
+<td>Arista excluida</td>
+</tr>
+<tr>
+<td>Destino remoto</td>
+<td>Seleccionar una casilla desconocida</td>
+<td>Sin coste ni pista sobre lo que hay debajo</td>
+</tr>
+<tr>
+<td>Acceso alternativo</td>
+<td>Cerrar la entrada más barata observada</td>
+<td>Se propone la siguiente conocida y se espera confirmación</td>
+</tr>
+<tr>
+<td>Memoria</td>
+<td>Recargar fuera de visión</td>
+<td>Se conserva la última observación y su fecha</td>
+</tr>
+<tr>
+<td>Presentación</td>
+<td>Repetir con animaciones reducidas</td>
+<td>Mismos saldos, descubrimientos y activaciones</td>
+</tr>
+</tbody>
+</table></div></article>
+  <footer><a id="prev"></a><a id="next"></a></footer>
+</main>
+<aside id="contents" hidden aria-label="En este capítulo"></aside>
+<button id="quote" hidden>Comentar selección</button>
+<dialog id="find"><div class="dialog-head"><h2>Buscar en el atlas</h2><button data-close aria-label="Cerrar">×</button></div>
+<input type="search" id="query" placeholder="Probar con pantano, molino o fiordo" aria-label="Texto a buscar" autocomplete="off">
+<div id="results"></div></dialog>
+<dialog id="zoom"><div class="dialog-head"><h2 id="imageName"></h2>
+<button id="pin"><svg class="icon"><use href="#i-pin"/></svg>Marcar punto</button>
+<button id="scale" aria-label="Alternar ampliación">Ampliar</button>
+<button data-close aria-label="Cerrar">×</button></div>
+<div class="stage"><div id="frame"><img id="large" alt=""></div></div>
+<p id="instruction"></p></dialog>
+<dialog id="editor"><form id="entry"><div class="dialog-head"><h2>Agregar nota</h2><button type="button" data-close aria-label="Cerrar">×</button></div>
+<blockquote id="context"></blockquote>
+<textarea placeholder="Escribí tu observación" required maxlength="2000" aria-label="Observación"></textarea>
+<button class="primary" type="submit">Guardar nota</button>
+</form></dialog>
+<dialog id="notebook"><div class="dialog-head"><h2>Notas de revisión</h2><button data-close aria-label="Cerrar">×</button></div>
+<p>Quedan en este navegador. Copialas para compartirlas en el chat.</p>
+<div id="entries"></div>
+<div class="tools"><button id="copy" class="primary">Copiar notas</button><button id="download">Descargar</button></div></dialog>
+<output role="status" id="toast" hidden></output>
+</body></html>

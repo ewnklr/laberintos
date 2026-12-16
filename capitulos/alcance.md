@@ -1,0 +1,28 @@
+# Especificación y alcance
+
+El atlas define el diseño de un juego de estrategia por turnos para una persona. La primera etapa cubre exploración, administración de una ciudad y control de rutas. El objetivo de esta edición es que se pueda resolver un día de partida en papel antes de programar el juego.
+
+## Cómo leer las definiciones
+
+| Nivel | Qué fija | Ejemplo |
+|---|---|---|
+| Regla base | Comportamiento común | Un turno equivale a un día y una carga se recoge una sola vez |
+| Parámetro propuesto | Valor inicial para ajustar | 24 PM base, 4 PM por excavar y radio visual de 2 casillas |
+| Escenario | Distribución, historia y objetivos concretos | Una crecida interrumpe el camino directo al molino |
+| Referencia visual | Escala, composición y materiales | El héroe sobre el mapa mide entre 88 y 96 unidades con su estandarte |
+| Caso de prueba | Resultado que debería reproducirse | Con una mina capturada el primer cierre suma 250 de oro |
+
+Los nombres funcionales identifican el comportamiento. Las facciones F01 a F04 describen identidad y entorno de referencia. Ni los nombres ni los colores determinan la propiedad, el coste de paso o la visibilidad.
+
+## Dependencias de diseño
+
+1. El calendario ordena movimientos, visitas e ingresos.
+2. El mapa define qué casillas son transitables, sus costes y los accesos de cada lugar.
+3. La visibilidad limita qué parte de ese mapa se puede consultar.
+4. La búsqueda de rutas opera con el conocimiento de cada jugador.
+5. Los pasos confirmados producen descubrimientos, recogidas y eventos. La visita y el control requieren una orden al acceso.
+6. Al cierre, la ciudad recibe los ingresos de los productores controlados.
+
+## Límites de la edición
+
+El atlas funciona como documentación web independiente. Los ejemplos describen el comportamiento deseado. El combate táctico, los rivales activos y las campañas quedan fuera de alcance. Las cifras de balance y la distribución de semillas requieren pruebas de juego futuras.

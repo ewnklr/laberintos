@@ -1,0 +1,43 @@
+# Laberintos
+
+Atlas de diseño de un juego de estrategia por turnos. El contenido abarca reglas de exploración, marco narrativo, ontología del mapa y dirección visual. El repositorio contiene el lector web y su documentación. La simulación del juego queda fuera de alcance.
+
+![Mapa de referencia con cuatro regiones](arte/comarca.png)
+
+## Leer y comentar
+
+Abrir `index.html` con un navegador. También se puede iniciar un servidor estático desde la raíz con Python 3.
+
+```sh
+python3 -m http.server 5091 --bind 127.0.0.1
+```
+
+Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos sin tildes y se abre con la tecla `/`. El índice conserva un enlace directo a cada capítulo y apartado.
+
+- Seleccionar un fragmento de texto y pulsar **Comentar selección**.
+- Abrir una lámina, pulsar **Marcar punto** y señalar el detalle con el cursor o el dedo. También se puede mover la marca con las flechas y confirmar con Enter.
+- Usar **Notas** para volver a una referencia, copiar los comentarios o descargarlos. Las notas se guardan en el navegador para la dirección utilizada. No se sincronizan con el repositorio ni con otros dispositivos.
+
+## Guía de lectura
+
+| Área | Capítulos |
+|---|---|
+| Diseño | [Marco narrativo](capitulos/marco.md), [alcance](capitulos/alcance.md) y [glosario](glosario.md) |
+| Economía | [Calendario](capitulos/turnos.md), [recursos](capitulos/recursos.md) y [eventos](capitulos/eventos.md) |
+| Exploración | [Movimiento](capitulos/movimiento.md), [visibilidad](capitulos/vision.md) y [rutas](capitulos/rutas.md) |
+| Geografía | [Agua](capitulos/agua.md), [relieve](capitulos/relieve.md), [transiciones](capitulos/terreno.md) y [generación](capitulos/generacion.md) |
+| Arte | [Facciones](capitulos/facciones.md), [referencias](capitulos/arte.md) e [inventario](capitulos/inventario.md) |
+| Validación | [Casos de prueba](capitulos/casos.md) y [revisión del lector](pruebas/revision.md) |
+
+## Mantener el atlas
+
+Los capítulos Markdown son la fuente de los textos. Las ilustraciones de concepto se encuentran en `arte/`. El lector utiliza rutas relativas y se puede consultar sin conexión. Para regenerar la edición estática desde las fuentes locales se necesita Python 3.10 o posterior con las dependencias de `requirements.txt`.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python generar.py
+.venv/bin/python -m unittest discover -s pruebas
+```
+
+Los cambios de contenido deben incluir el `index.html` resultante. Los nombres de capítulo y los títulos de sección forman los enlaces directos. Al reorganizarlos, comprobar las referencias existentes. Las pruebas verifican el documento y sus ejemplos. La evaluación del equilibrio requiere una partida futura.
