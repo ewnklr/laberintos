@@ -130,6 +130,15 @@ function renderPage() {
     }
   }
   $("#quote").hidden = true;
+  if (current.id === "laminas") {
+    fitCoast();
+    selectCoast(terrains.includes(anchor) ? anchor : terrains[0]);
+    if (terrains.includes(anchor)) {
+      $("#litoral").scrollIntoView({block:"start"});
+      return;
+    }
+    if (anchor?.closest("#archivo")) $("#archivo").open = true;
+  }
   if (anchor && anchor !== current && current.contains(anchor) && !anchor.matches("h1")) {
     anchor.scrollIntoView({block:"start"});
     if (!anchor.matches("h1,h2,h3")) {
@@ -191,7 +200,7 @@ $("#query").onkeydown = e => {
 function refreshNotes() {
   $("#notes b").textContent = notes.length;
   $("#entries").replaceChildren();
-  if(!notes.length) $("#entries").append(dom("p","Seleccioná texto de un capítulo o usá Marcar punto en una lámina ampliada."));
+  if(!notes.length) $("#entries").append(dom("p","Seleccioná texto de un capítulo o usá Marcar punto en una lámina."));
   $("#copy").disabled = $("#download").disabled = !notes.length;
   for(const n of notes) {
     const row = dom("div","");
@@ -200,7 +209,13 @@ function refreshNotes() {
     const show = dom("button","Ver referencia");
     show.onclick = () => {
       $("#notebook").close();
-      if(n.image) openImage(n.image);
+      const coast = terrains.find(link => n.image === link.id);
+      if (coast) {
+        if (location.hash !== coast.hash) history.pushState(null,"",coast.hash);
+        renderPage();
+        centerCoast(n.x);
+        $("#aviso").textContent = n.comment;
+      } else if(n.image) openImage(n.image);
       else {
         const target = resolveAnchor(n.id);
         // Una fila reescrita puede conservar número y tratar otro caso.
@@ -219,7 +234,8 @@ function refreshNotes() {
     row.append(show,remove);
     $("#entries").append(row);
   }
-  drawMarkers();
+  studies.draw();
+  coasts.draw();
 }
 function persist() {
   refreshNotes();
@@ -231,7 +247,7 @@ function persist() {
   }
 }
 function edit(value) {
-  draft = {...value,label:value.image ? $("#imageName").textContent : current.querySelector("h1").textContent};
+  draft = {label:current.querySelector("h1").textContent,...value};
   $("#context").textContent = value.quote;
   $("#entry textarea").value = "";
   $("#editor").showModal();
@@ -292,57 +308,102 @@ $("#quote").onclick = () => {
 };
 window.addEventListener("scroll",()=>$("#quote").hidden=true);
 
-const cursor = dom("span", "+");
-cursor.className = "aim-marker";
-cursor.hidden = true;
-$("#frame").append(cursor);
-let point;
-function placeCursor() {
-  cursor.style.left = point.x + "%";
-  cursor.style.top = point.y + "%";
-}
-function aim(on) {
-  $("#frame").classList.toggle("aim",on);
-  $("#pin").setAttribute("aria-pressed",String(on));
-  $("#instruction").textContent = on ? "Señalá un punto o usá las flechas y Enter. Mayús permite pasos más largos." : "Usá Marcar punto para señalar un detalle de la lámina.";
-  cursor.hidden = !on;
-  if(on) {
-    const frame = $("#frame").getBoundingClientRect();
-    const stage = $(".stage").getBoundingClientRect();
-    point = {x:50, y:50};
-    if (frame.width && frame.height) {
-      point.x = Math.round((stage.left + stage.width/2 - frame.left)/frame.width*100);
-      point.y = Math.round((stage.top + stage.height/2 - frame.top)/frame.height*100);
-    }
+// Las marcas pertenecen al archivo de cada lámina, con coordenadas relativas a su marco.
+function pointPicker({frame, target, button, message, source}) {
+  const cursor = dom("span", "+");
+  cursor.className = "aim-marker";
+  cursor.hidden = true;
+  frame.append(cursor);
+  let point;
+  function placeCursor() {
+    cursor.style.left = point.x + "%";
+    cursor.style.top = point.y + "%";
+  }
+  function aim(on) {
+    frame.classList.toggle("aim", on);
+    button.setAttribute("aria-pressed", String(on));
+    message.textContent = on ? "Señalá un punto o usá las flechas y Enter. Mayús permite pasos más largos." : "";
+    cursor.hidden = !on;
+    target.tabIndex = on ? 0 : -1;
+    if (!on) return;
+    const r = frame.getBoundingClientRect();
+    const area = frame.parentElement.getBoundingClientRect();
+    const {clientWidth,clientHeight} = frame.parentElement;
+    point = {x:Math.round((area.left + clientWidth/2 - r.left)/r.width*100),
+             y:Math.round((area.top + clientHeight/2 - r.top)/r.height*100)};
     placeCursor();
-    $("#large").tabIndex = 0;
-    $("#large").focus({preventScroll:true});
-  } else $("#large").tabIndex = -1;
+    target.focus({preventScroll:true});
+  }
+  function draw() {
+    frame.querySelectorAll(".marker").forEach(b => b.remove());
+    const {image} = source();
+    notes.forEach((n,i) => {
+      if(!image || n.image !== image) return;
+      const b = dom("button",i+1);
+      b.className = "marker";
+      b.style.left = n.x + "%";
+      b.style.top = n.y + "%";
+      b.title = n.comment;
+      b.onclick = e => {
+        e.stopPropagation();
+        aim(false);
+        message.textContent = n.comment;
+      };
+      frame.append(b);
+    });
+  }
+  function commentAt(x,y) {
+    aim(false);
+    edit({...source(),x,y,quote:"Punto "+x+" % horizontal, "+y+" % vertical"});
+  }
+  button.onclick = () => aim(cursor.hidden);
+  target.onkeydown = e => {
+    if (cursor.hidden || e.target !== target) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      aim(false);
+      button.focus();
+      return;
+    }
+    if(e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      commentAt(point.x,point.y);
+      return;
+    }
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(!delta) return;
+    e.preventDefault();
+    const step = e.shiftKey ? 5 : 1;
+    point.x = Math.max(0,Math.min(100,point.x + step*delta[0]));
+    point.y = Math.max(0,Math.min(100,point.y + step*delta[1]));
+    placeCursor();
+    cursor.scrollIntoView({block:"nearest",inline:"nearest"});
+    message.textContent = "Punto " + point.x + " % horizontal, " + point.y + " % vertical. Enter para comentar.";
+  };
+  target.onclick = e => {
+    if(cursor.hidden) return;
+    const rect = frame.getBoundingClientRect();
+    commentAt(+((e.clientX-rect.left)/rect.width*100).toFixed(1),
+              +((e.clientY-rect.top)/rect.height*100).toFixed(1));
+  };
+  return {aim,draw};
 }
-function drawMarkers() {
-  all("#frame .marker").forEach(b => b.remove());
-  notes.forEach((n,i) => {
-    if(!imageKey || n.image !== imageKey) return;
-    const b = dom("button",i+1);
-    b.className = "marker";
-    b.style.left = n.x + "%";
-    b.style.top = n.y + "%";
-    b.title = n.comment;
-    b.onclick = () => $("#instruction").textContent = n.comment;
-    $("#frame").append(b);
-  });
-}
+
+const studies = pointPicker({
+  frame:$("#frame"), target:$("#large"), button:$("#pin"), message:$("#instruction"),
+  source:() => ({id:"arte/"+imageKey+".png", image:imageKey, label:$("#imageName").textContent})
+});
 function openImage(key) {
-  const picture = all(".gallery button").find(b => b.dataset.image === key);
+  const picture = all("#laminas [data-image]").find(b => b.dataset.image === key);
   if(!picture) return;
   imageKey = key;
   $("#large").src = picture.querySelector("img").src;
   $(".stage").scrollTo(0,0);
   $("#imageName").textContent = $("#large").alt = picture.querySelector("img").alt;
-  $("#frame").parentElement.classList.remove("big");
+  $(".stage").classList.remove("big");
   $("#scale").textContent = "Ampliar";
-  aim(false);
-  drawMarkers();
+  studies.aim(false);
+  studies.draw();
   if(!$("#zoom").open) $("#zoom").showModal();
 }
 all("[data-image]").forEach(b => b.onclick = () => openImage(b.dataset.image));
@@ -350,35 +411,56 @@ $("#scale").onclick = () => {
   const large = $(".stage").classList.toggle("big");
   $("#scale").textContent = large ? "Ajustar" : "Ampliar";
 };
-$("#pin").onclick = () => aim(!$("#frame").classList.contains("aim"));
-$("#large").onkeydown = e => {
-  if(cursor.hidden) return;
-  if(e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    commentAt(point.x,point.y);
-    return;
+
+const terrains = all(".litoral-options a");
+const coastWindow = $(".litoral-scroll");
+const layers = all("#escena > img:not(#regla)");
+let terrain = terrains[0];
+const coasts = pointPicker({
+  frame:$("#escena"), target:$("#escena"), button:$("#anotar"), message:$("#aviso"),
+  source:() => ({id:terrain.id, image:terrain.id, label:"Muelle en " + terrain.textContent.toLowerCase()})
+});
+let coastFocus = 50;
+function centerCoast(percent = 50) {
+  coastFocus = percent;
+  coastWindow.scrollLeft = coastOffset(percent, $("#escena").offsetWidth, coastWindow.clientWidth);
+}
+function selectCoast(link) {
+  terrain = link;
+  terrains.forEach((item,i) => {
+    item.setAttribute("aria-current",String(item === link));
+    layers[i].hidden = item !== link;
+  });
+  $("#leyenda").replaceChildren(dom("strong",link.textContent),link.dataset.detail);
+  coasts.aim(false);
+  coasts.draw();
+}
+terrains.forEach(link => link.onclick = event => {
+  if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.replaceState(null,"",link.hash);
+  selectCoast(link);
+});
+$("#centrar").onclick = () => centerCoast();
+$("#medidas").onclick = e => {
+  $("#regla").hidden = !$("#regla").hidden;
+  e.currentTarget.setAttribute("aria-pressed",String(!$("#regla").hidden));
+};
+let coastWidth = 0;
+function fitCoast() {
+  const width = coastWindow.clientWidth;
+  if (width && width !== coastWidth) {
+    coastWidth = width;
+    centerCoast(coastFocus);
   }
-  const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
-  if(!delta) return;
-  e.preventDefault();
-  const step = e.shiftKey ? 5 : 1;
-  point.x = Math.max(0,Math.min(100,point.x + step*delta[0]));
-  point.y = Math.max(0,Math.min(100,point.y + step*delta[1]));
-  placeCursor();
-  cursor.scrollIntoView({block:"nearest",inline:"nearest"});
-  $("#instruction").textContent = "Punto " + point.x + " % horizontal, " + point.y + " % vertical. Enter para comentar.";
-};
-$("#large").onclick = e => {
-  if(!$("#frame").classList.contains("aim")) return;
-  const rect = e.target.getBoundingClientRect();
-  const x = +((e.clientX-rect.left)/rect.width*100).toFixed(1);
-  const y = +((e.clientY-rect.top)/rect.height*100).toFixed(1);
-  commentAt(x,y);
-};
-function commentAt(x,y) {
-  aim(false);
-  edit({id:"arte/"+imageKey+".png",image:imageKey,x,y,quote:"Punto "+x+" % horizontal, "+y+" % vertical"});
-};
+}
+// Al cerrar el diálogo, la barra de desplazamiento puede modificar el ancho otra vez.
+coastWindow.addEventListener("scroll", () => {
+  const {scrollLeft,clientWidth} = coastWindow;
+  const width = $("#escena").offsetWidth;
+  coastFocus = focusAfterScroll(coastFocus,width,coastWidth,clientWidth,scrollLeft);
+});
+new ResizeObserver(fitCoast).observe(coastWindow);
 try {
   const saved = JSON.parse(localStorage.getItem(noteKey));
   if(Array.isArray(saved)) notes = saved.filter(n=>n && typeof n.comment === "string" && typeof n.id === "string");

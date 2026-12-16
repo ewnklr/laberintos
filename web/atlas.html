@@ -7,7 +7,9 @@
 <title>Atlas de diseño | Laberintos</title>
 <link rel="stylesheet" href="web/atlas.css">
 <link rel="stylesheet" href="web/consulta.css">
+<link rel="stylesheet" href="web/costa/visor.css">
 <link rel="icon" href="web/rosa.svg">
+<script src="web/costa/encuadre.js" defer></script>
 <script src="web/atlas.js" defer></script>
 <script src="web/consulta.js" defer></script>
 </head>
@@ -42,8 +44,11 @@
   </article>
   <article id="laminas" hidden>
     <div class="eyebrow">Referencia gráfica</div><h1 id="laminas--laminas">Láminas</h1>
-    <p>Estudios de arte y composición. Ampliá una imagen para revisarla o marcar un punto. Para medir, usá la <a href="#arte--la-escala-del-mapa">escala fija del mapa</a>.</p>
+    {{LITORAL}}
+    <strong class="concept-title" role="heading" aria-level="2">Estudios de arte y composición</strong>
+    <p>Estos bocetos se pueden ampliar para revisar materiales y formas. Para medir, usá la <a href="#arte--la-escala-del-mapa">escala fija del mapa</a>.</p>
     <div class="gallery">{{GALLERY}}</div>
+    <details id="archivo"><summary>Archivo de bocetos fuera de escala</summary>{{AMARRE}}</details>
   </article>
   {{PAGES}}
   <footer><a id="prev"></a><a id="next"></a></footer>

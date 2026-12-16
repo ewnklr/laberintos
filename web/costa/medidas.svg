@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="480" viewBox="0 0 736 480">
+  <defs>
+    <pattern id="cuadricula" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M.5 32V.5H32" fill="none" stroke="#fff" stroke-opacity=".48"/>
+      <path d="M1.5 32V1.5H32" fill="none" stroke="#071d19" stroke-opacity=".22"/>
+    </pattern>
+    <path id="cotas" d="M320 160h96v96h-96z M352 192h32v32h-32z
+      M396 272h-49v96h113v-64h-54 M343 272h8m-8 96h8m105 0h8m-8-64h8"/>
+  </defs>
+  <rect width="736" height="480" fill="url(#cuadricula)"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#cotas" stroke="#132522" stroke-width="3"/>
+    <use href="#cotas" stroke="#ffef97" stroke-width="1.5"/>
+    <rect x="352" y="192" width="32" height="32" stroke="white" stroke-width="2"/>
+  </g>
+  <g fill="#0a2c26" fill-opacity=".94">
+    <rect x="301" y="305" width="50" height="23" rx="4"/>
+    <rect x="451" y="324" width="50" height="23" rx="4"/>
+    <rect x="306" y="78" width="124" height="24" rx="4"/>
+    <rect x="395" y="197" width="72" height="22" rx="4"/>
+    <circle cx="400" cy="368" r="4" stroke="white" stroke-width="2"/>
+  </g>
+  <g fill="#fffce8" font-family="system-ui,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="326" y="321">96 px</text><text x="476" y="340">64 px</text>
+    <text x="368" y="95">Reserva de 3 × 3</text>
+    <text x="431" y="212">32 × 32</text>
+  </g>
+</svg>

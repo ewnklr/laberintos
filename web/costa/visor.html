@@ -1,0 +1,30 @@
+<section id="litoral" aria-label="Comparar costas">
+  <div class="litoral-top">
+    <strong role="heading" aria-level="2">El muelle</strong>
+    <span>Mapa 1:1</span>
+  </div>
+  <div class="litoral-grid">
+    <div class="litoral-tools">
+      <div class="litoral-options" role="group" aria-label="Elegir terreno">{{TERRENOS}}</div>
+      <div class="litoral-controls">
+        <button id="medidas" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Medidas</button>
+        <button id="centrar">Centrar</button>
+        <button id="anotar" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Marcar punto</button>
+      </div>
+    </div>
+    <div class="litoral-scroll" tabindex="0" role="region" aria-label="Lámina desplazable a escala de mapa">
+      <div id="escena">
+        {{FONDOS}}
+        {{ESCENA}}
+        <img id="regla" src="web/costa/medidas.svg" width="736" height="480" alt="Reserva de 3 por 3, muelle de 32 por 32 px y alturas del jinete de 64 y 96 px." hidden>
+      </div>
+    </div>
+    <div class="litoral-info">
+      <div id="aviso" role="status"></div>
+      <div class="litoral-ruler">32 px por casilla</div>
+      <div id="leyenda"></div>
+      <div>El cabo indica que el amarre está ocupado. El barco permanece en el agua y la salida al camino queda libre.</div>
+      <a href="#propiedades--estudio-del-litoral">Ver ficha y coordenadas</a>
+    </div>
+  </div>
+</section>

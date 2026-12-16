@@ -7,7 +7,9 @@
 <title>Atlas de diseño | Laberintos</title>
 <link rel="stylesheet" href="web/atlas.css">
 <link rel="stylesheet" href="web/consulta.css">
+<link rel="stylesheet" href="web/costa/visor.css">
 <link rel="icon" href="web/rosa.svg">
+<script src="web/costa/encuadre.js" defer></script>
 <script src="web/atlas.js" defer></script>
 <script src="web/consulta.js" defer></script>
 </head>
@@ -69,12 +71,98 @@
       </div>
       <button class="plain enlarge" data-image="comarca" aria-label="Ampliar mapa regional"><svg class="icon"><use href="#i-expand"/></svg></button>
     </div>
-    <section class="collection"><h2>Geografía</h2><div class="cards"><a class="card amarre" href="#propiedades"><img src="arte/amarre.png" alt="" loading="lazy"><div><h3>Propiedades del terreno<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cómo reconocer el paso, el muelle y los obstáculos.</p></div></a><a class="card hidrografia" href="#agua"><img src="arte/hidrografia.png" alt="" loading="lazy"><div><h3>Agua y litoral<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Fiordos, deltas, estuarios y costas por terreno.</p></div></a><a class="card montanas" href="#relieve"><img src="arte/montanas.png" alt="" loading="lazy"><div><h3>Relieve y obstáculos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cordilleras, pasos y restricciones de tránsito.</p></div></a><a class="card ecotonos" href="#terreno"><img src="arte/ecotonos.png" alt="" loading="lazy"><div><h3>Terrenos y transiciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Suelos, vegetación y bordes entre casillas.</p></div></a></div></section><section class="collection"><h2>Mecánicas</h2><div class="cards"><a class="card pradera" href="#turnos"><img src="arte/pradera.png" alt="" loading="lazy"><div><h3>Turnos y calendario<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Apertura, acciones y cierre de cada día.</p></div></a><a class="card bienes" href="#recursos"><img src="arte/bienes.png" alt="" loading="lazy"><div><h3>Recursos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Productores, recogida e ingresos diarios.</p></div></a><a class="card jinete" href="#movimiento"><img src="arte/jinete.png" alt="" loading="lazy"><div><h3>Movimiento del héroe<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Puntos diarios, tropas, equipo y terreno.</p></div></a><a class="card tundra" href="#vision"><img src="arte/tundra.png" alt="" loading="lazy"><div><h3>Niebla de guerra<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Visibilidad, descubrimiento y memoria.</p></div></a><a class="card interfaz" href="#consulta"><img src="arte/interfaz.png" alt="" loading="lazy"><div><h3>Consulta del mapa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Anticipar una acción con el puntero, el teclado o un toque.</p></div></a><a class="card caminos" href="#rutas"><img src="arte/caminos.png" alt="" loading="lazy"><div><h3>Búsqueda de rutas<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Costes, accesos y rutas para carros.</p></div></a><a class="card lugares" href="#eventos"><img src="arte/lugares.png" alt="" loading="lazy"><div><h3>Eventos y excavación<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Condiciones, recompensas y acciones.</p></div></a></div></section><section class="collection"><h2>Mundo y arte</h2><div class="cards"><a class="card heraldica" href="#facciones"><img src="arte/heraldica.png" alt="" loading="lazy"><div><h3>Facciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cuatro identidades visuales y sus entornos.</p></div></a><a class="card desierto" href="#generacion"><img src="arte/desierto.png" alt="" loading="lazy"><div><h3>Generación del mapa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Semillas, geografía y variaciones.</p></div></a><a class="card interfaz" href="#arte"><img src="arte/interfaz.png" alt="" loading="lazy"><div><h3>Referencias visuales<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Escala fija, cámara, animación e interfaz.</p></div></a></div></section><section class="collection"><h2>Referencia</h2><div class="cards"><a class="card naturaleza" href="#glosario"><img src="arte/naturaleza.png" alt="" loading="lazy"><div><h3>Glosario técnico<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Definiciones del modelo de juego.</p></div></a><a class="card despiece" href="#inventario"><img src="arte/despiece.png" alt="" loading="lazy"><div><h3>Inventario visual<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Tipos, relaciones y montaje de piezas.</p></div></a><a class="card nieve" href="#casos"><img src="arte/nieve.png" alt="" loading="lazy"><div><h3>Casos de prueba<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Resultados de referencia para dos días.</p></div></a></div></section>
+    <section class="collection"><h2>Geografía</h2><div class="cards"><a class="card costas" href="#propiedades"><img src="arte/costas.png" alt="" loading="lazy"><div><h3>Propiedades del terreno<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cómo reconocer el paso, el muelle y los obstáculos.</p></div></a><a class="card hidrografia" href="#agua"><img src="arte/hidrografia.png" alt="" loading="lazy"><div><h3>Agua y litoral<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Fiordos, deltas, estuarios y costas por terreno.</p></div></a><a class="card montanas" href="#relieve"><img src="arte/montanas.png" alt="" loading="lazy"><div><h3>Relieve y obstáculos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cordilleras, pasos y restricciones de tránsito.</p></div></a><a class="card ecotonos" href="#terreno"><img src="arte/ecotonos.png" alt="" loading="lazy"><div><h3>Terrenos y transiciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Suelos, vegetación y bordes entre casillas.</p></div></a></div></section><section class="collection"><h2>Mecánicas</h2><div class="cards"><a class="card pradera" href="#turnos"><img src="arte/pradera.png" alt="" loading="lazy"><div><h3>Turnos y calendario<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Apertura, acciones y cierre de cada día.</p></div></a><a class="card bienes" href="#recursos"><img src="arte/bienes.png" alt="" loading="lazy"><div><h3>Recursos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Productores, recogida e ingresos diarios.</p></div></a><a class="card jinete" href="#movimiento"><img src="arte/jinete.png" alt="" loading="lazy"><div><h3>Movimiento del héroe<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Puntos diarios, tropas, equipo y terreno.</p></div></a><a class="card tundra" href="#vision"><img src="arte/tundra.png" alt="" loading="lazy"><div><h3>Niebla de guerra<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Visibilidad, descubrimiento y memoria.</p></div></a><a class="card interfaz" href="#consulta"><img src="arte/interfaz.png" alt="" loading="lazy"><div><h3>Consulta del mapa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Anticipar una acción con el puntero, el teclado o un toque.</p></div></a><a class="card caminos" href="#rutas"><img src="arte/caminos.png" alt="" loading="lazy"><div><h3>Búsqueda de rutas<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Costes, accesos y rutas para carros.</p></div></a><a class="card lugares" href="#eventos"><img src="arte/lugares.png" alt="" loading="lazy"><div><h3>Eventos y excavación<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Condiciones, recompensas y acciones.</p></div></a></div></section><section class="collection"><h2>Mundo y arte</h2><div class="cards"><a class="card heraldica" href="#facciones"><img src="arte/heraldica.png" alt="" loading="lazy"><div><h3>Facciones<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Cuatro identidades visuales y sus entornos.</p></div></a><a class="card desierto" href="#generacion"><img src="arte/desierto.png" alt="" loading="lazy"><div><h3>Generación del mapa<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Semillas, geografía y variaciones.</p></div></a><a class="card interfaz" href="#arte"><img src="arte/interfaz.png" alt="" loading="lazy"><div><h3>Referencias visuales<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Escala fija, cámara, animación e interfaz.</p></div></a></div></section><section class="collection"><h2>Referencia</h2><div class="cards"><a class="card naturaleza" href="#glosario"><img src="arte/naturaleza.png" alt="" loading="lazy"><div><h3>Glosario técnico<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Definiciones del modelo de juego.</p></div></a><a class="card despiece" href="#inventario"><img src="arte/despiece.png" alt="" loading="lazy"><div><h3>Inventario visual<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Tipos, relaciones y montaje de piezas.</p></div></a><a class="card nieve" href="#casos"><img src="arte/nieve.png" alt="" loading="lazy"><div><h3>Casos de prueba<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3><p>Resultados de referencia para dos días.</p></div></a></div></section>
   </article>
   <article id="laminas" hidden>
     <div class="eyebrow">Referencia gráfica</div><h1 id="laminas--laminas">Láminas</h1>
-    <p>Estudios de arte y composición. Ampliá una imagen para revisarla o marcar un punto. Para medir, usá la <a href="#arte--la-escala-del-mapa">escala fija del mapa</a>.</p>
-    <div class="gallery"><figure><button class="open-image" data-image="montanas" aria-label="Ampliar Relieve y pasos"><img alt="Relieve y pasos" src="arte/montanas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Relieve y pasos</figcaption></figure><figure><button class="open-image" data-image="costas" aria-label="Ampliar Costas por terreno"><img alt="Costas por terreno" src="arte/costas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Costas por terreno</figcaption></figure><figure><button class="open-image" data-image="hidrografia" aria-label="Ampliar Formas del agua"><img alt="Formas del agua" src="arte/hidrografia.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Formas del agua</figcaption></figure><figure><button class="open-image" data-image="comarca" aria-label="Ampliar Mapa regional"><img alt="Mapa regional" src="arte/comarca.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Mapa regional</figcaption></figure><figure><button class="open-image" data-image="pradera" aria-label="Ampliar Pradera"><img alt="Pradera" src="arte/pradera.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Pradera</figcaption></figure><figure><button class="open-image" data-image="tundra" aria-label="Ampliar Tundra"><img alt="Tundra" src="arte/tundra.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Tundra</figcaption></figure><figure><button class="open-image" data-image="nieve" aria-label="Ampliar Nieve"><img alt="Nieve" src="arte/nieve.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Nieve</figcaption></figure><figure><button class="open-image" data-image="desierto" aria-label="Ampliar Desierto"><img alt="Desierto" src="arte/desierto.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Desierto</figcaption></figure><figure><button class="open-image" data-image="heraldica" aria-label="Ampliar Emblemas"><img alt="Emblemas" src="arte/heraldica.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Emblemas</figcaption></figure><figure><button class="open-image" data-image="ecotonos" aria-label="Ampliar Transiciones"><img alt="Transiciones" src="arte/ecotonos.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Transiciones</figcaption></figure><figure><button class="open-image" data-image="caminos" aria-label="Ampliar Caminos"><img alt="Caminos" src="arte/caminos.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Caminos</figcaption></figure><figure><button class="open-image" data-image="naturaleza" aria-label="Ampliar Vegetación y relieve"><img alt="Vegetación y relieve" src="arte/naturaleza.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Vegetación y relieve</figcaption></figure><figure><button class="open-image" data-image="jinete" aria-label="Ampliar Estudio de héroe y montura"><img alt="Estudio de héroe y montura" src="arte/jinete.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Estudio de héroe y montura</figcaption></figure><figure><button class="open-image" data-image="despiece" aria-label="Ampliar Módulos de ciudad"><img alt="Módulos de ciudad" src="arte/despiece.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Módulos de ciudad</figcaption></figure><figure><button class="open-image" data-image="lugares" aria-label="Ampliar Lugares visitables"><img alt="Lugares visitables" src="arte/lugares.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Lugares visitables</figcaption></figure><figure><button class="open-image" data-image="bienes" aria-label="Ampliar Recursos y objetos"><img alt="Recursos y objetos" src="arte/bienes.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Recursos y objetos</figcaption></figure><figure><button class="open-image" data-image="interfaz" aria-label="Ampliar Estudio de interfaz"><img alt="Estudio de interfaz" src="arte/interfaz.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Estudio de interfaz</figcaption></figure><figure><button class="open-image" data-image="amarre" aria-label="Ampliar Estudio de materiales del muelle y del acantilado"><img alt="Estudio de materiales del muelle y del acantilado" src="arte/amarre.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Estudio de materiales del muelle y del acantilado</figcaption></figure></div>
+    <section id="litoral" aria-label="Comparar costas">
+  <div class="litoral-top">
+    <strong role="heading" aria-level="2">El muelle</strong>
+    <span>Mapa 1:1</span>
+  </div>
+  <div class="litoral-grid">
+    <div class="litoral-tools">
+      <div class="litoral-options" role="group" aria-label="Elegir terreno"><a id="laminas--costa-pradera" href="#laminas--costa-pradera" data-detail="Juncos, flores y arena entre dos salientes de roca." aria-current="true">Pradera</a><a id="laminas--costa-tundra" href="#laminas--costa-tundra" data-detail="La turba llega a la playa entre paredes de basalto." aria-current="false">Tundra</a><a id="laminas--costa-nieve" href="#laminas--costa-nieve" data-detail="El hielo queda mar adentro. Hay agua abierta frente al muelle." aria-current="false">Nieve</a><a id="laminas--costa-desierto" href="#laminas--costa-desierto" data-detail="El camino cruza las dunas y baja a una playa de arenisca." aria-current="false">Desierto</a></div>
+      <div class="litoral-controls">
+        <button id="medidas" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Medidas</button>
+        <button id="centrar">Centrar</button>
+        <button id="anotar" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Marcar punto</button>
+      </div>
+    </div>
+    <div class="litoral-scroll" tabindex="0" role="region" aria-label="Lámina desplazable a escala de mapa">
+      <div id="escena">
+        <img src="web/costa/pradera.png" width="736" height="480" alt="Pradera. Muelle con barco amarrado y jinete en el camino al sur."><img src="web/costa/tundra.png" width="736" height="480" alt="Tundra. Muelle con barco amarrado y jinete en el camino al sur." hidden><img src="web/costa/nieve.png" width="736" height="480" alt="Nieve. Muelle con barco amarrado y jinete en el camino al sur." hidden><img src="web/costa/desierto.png" width="736" height="480" alt="Desierto. Muelle con barco amarrado y jinete en el camino al sur." hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" width="736" height="480" viewBox="0 0 736 480" aria-hidden="true">
+  <defs>
+    <linearGradient id="tabla" x1="0" x2=".13" y1="0" y2="1">
+      <stop stop-color="#fff0a4"/><stop offset=".24" stop-color="#c68b48"/>
+      <stop offset=".72" stop-color="#a96430"/><stop offset="1" stop-color="#542d18"/>
+    </linearGradient>
+    <linearGradient id="poste" x2="1" y2=".1">
+      <stop stop-color="#84461f"/><stop offset=".25" stop-color="#edba68"/>
+      <stop offset=".6" stop-color="#8a4b1f"/><stop offset="1" stop-color="#391f12"/>
+    </linearGradient>
+    <g id="pilon" stroke="#3b2413" stroke-width=".8">
+      <path d="M-2.4 0v6q2.4 2 4.8 0V0Z" fill="url(#poste)"/>
+      <path d="M-2.7 2q2.7 2 5.4 0" fill="none" stroke="#efd594"/>
+      <ellipse rx="2.5" ry="1.65" fill="#ffda88"/><ellipse rx="1.25" ry=".72" fill="#925126" stroke="none"/>
+    </g>
+    <g id="ancla" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="16" cy="10" r="1.7"/>
+      <path d="M16 12v10m-4-8h8m-11 3q7 10 14 0m-14 2v-2l2 1m10 0 2-1v2"/>
+    </g>
+    <radialGradient id="reflejo"><stop stop-color="#031e29" stop-opacity=".9"/><stop offset="1" stop-color="#062136" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- La llegada está en el agua. Las ondas y el cabo no cambian la huella. -->
+  <ellipse cx="371" cy="184" rx="43" ry="10" fill="url(#reflejo)"/>
+  <g stroke="#e1fffd" stroke-linecap="round" fill="none">
+    <path d="M325 181q6-3 12 0m-4 3q7 4 17 3m31-1q14 1 22-4m-53 8 14 1m38-12 7-1" opacity=".86"/>
+    <path d="M322 185l10 1m4 3 6 1m47-1 10-2m3-3 11-1m-18-7 11-1" opacity=".73"/>
+  </g>
+  <image href="web/costa/barco.png" x="320" y="103" width="96" height="96"/>
+  <path d="M355 209l29-14 7 23-8 8-23-3Z" fill="#462411" opacity=".39"/>
+  <g id="muelle" transform="translate(352 192)">
+    <path d="M2 3h28v25l-3 2H4l-2-2Z" fill="#382011"/>
+    <path d="M4 24h24v4l-3 3H7l-3-3Z" fill="#995622"/>
+    <g fill="url(#tabla)" stroke="#421e0b" stroke-width=".65">
+      <rect x="3" y="3" width="26" height="4"/>
+      <rect x="2" y="7" width="28" height="4"/>
+      <rect x="2" y="11" width="28" height="4"/>
+      <rect x="2" y="15" width="28" height="4"/>
+      <rect x="2" y="19" width="28" height="4"/>
+      <rect x="3" y="23" width="26" height="4"/>
+      <path d="M8 27h16l2 4H6Z"/>
+    </g>
+    <path d="M7 5h8m5 4h5M3 13l7-.5m13 1h5M5 17h3m-2 4h5m9 4h4M9 29h10" stroke="#ffd58b" stroke-width=".65"/>
+    <use href="#pilon" x="4" y="2.2"/><use href="#pilon" x="28" y="2.2"/>
+    <use href="#pilon" x="4" y="23"/><use href="#pilon" x="28" y="23"/>
+    <use href="#ancla" stroke="#251a13" stroke-width="3.6"/>
+    <use href="#ancla" stroke="#fff3bf" stroke-width="1.65"/>
+  </g>
+  <path d="M394 177q-2 15-14 20" fill="none" stroke="#362218" stroke-width="3.2"/>
+  <path d="M394 177q-2 15-14 20" fill="none" stroke="#ffe9ac" stroke-width="1.6"/>
+  <path d="M370 363q28-8 55-2l24 6 5 6-12 2-16-3-31 4-12-3-12 1Z" fill="#172323" opacity=".36"/>
+  <ellipse cx="400" cy="368" rx="12" ry="4.5" fill="#221c12" opacity=".63"/>
+  <image href="web/costa/jinete.png" x="336" y="256" width="128" height="128"/>
+</svg>
+
+        <img id="regla" src="web/costa/medidas.svg" width="736" height="480" alt="Reserva de 3 por 3, muelle de 32 por 32 px y alturas del jinete de 64 y 96 px." hidden>
+      </div>
+    </div>
+    <div class="litoral-info">
+      <div id="aviso" role="status"></div>
+      <div class="litoral-ruler">32 px por casilla</div>
+      <div id="leyenda"></div>
+      <div>El cabo indica que el amarre está ocupado. El barco permanece en el agua y la salida al camino queda libre.</div>
+      <a href="#propiedades--estudio-del-litoral">Ver ficha y coordenadas</a>
+    </div>
+  </div>
+</section>
+
+    <strong class="concept-title" role="heading" aria-level="2">Estudios de arte y composición</strong>
+    <p>Estos bocetos se pueden ampliar para revisar materiales y formas. Para medir, usá la <a href="#arte--la-escala-del-mapa">escala fija del mapa</a>.</p>
+    <div class="gallery"><figure><button class="open-image" data-image="montanas" aria-label="Ampliar Relieve y pasos"><img alt="Relieve y pasos" src="arte/montanas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Relieve y pasos</figcaption></figure><figure><button class="open-image" data-image="costas" aria-label="Ampliar Costas por terreno"><img alt="Costas por terreno" src="arte/costas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Costas por terreno</figcaption></figure><figure><button class="open-image" data-image="hidrografia" aria-label="Ampliar Formas del agua"><img alt="Formas del agua" src="arte/hidrografia.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Formas del agua</figcaption></figure><figure><button class="open-image" data-image="comarca" aria-label="Ampliar Mapa regional"><img alt="Mapa regional" src="arte/comarca.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Mapa regional</figcaption></figure><figure><button class="open-image" data-image="pradera" aria-label="Ampliar Pradera"><img alt="Pradera" src="arte/pradera.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Pradera</figcaption></figure><figure><button class="open-image" data-image="tundra" aria-label="Ampliar Tundra"><img alt="Tundra" src="arte/tundra.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Tundra</figcaption></figure><figure><button class="open-image" data-image="nieve" aria-label="Ampliar Nieve"><img alt="Nieve" src="arte/nieve.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Nieve</figcaption></figure><figure><button class="open-image" data-image="desierto" aria-label="Ampliar Desierto"><img alt="Desierto" src="arte/desierto.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Desierto</figcaption></figure><figure><button class="open-image" data-image="heraldica" aria-label="Ampliar Emblemas"><img alt="Emblemas" src="arte/heraldica.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Emblemas</figcaption></figure><figure><button class="open-image" data-image="ecotonos" aria-label="Ampliar Transiciones"><img alt="Transiciones" src="arte/ecotonos.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Transiciones</figcaption></figure><figure><button class="open-image" data-image="caminos" aria-label="Ampliar Caminos"><img alt="Caminos" src="arte/caminos.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Caminos</figcaption></figure><figure><button class="open-image" data-image="naturaleza" aria-label="Ampliar Vegetación y relieve"><img alt="Vegetación y relieve" src="arte/naturaleza.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Vegetación y relieve</figcaption></figure><figure><button class="open-image" data-image="jinete" aria-label="Ampliar Estudio de héroe y montura"><img alt="Estudio de héroe y montura" src="arte/jinete.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Estudio de héroe y montura</figcaption></figure><figure><button class="open-image" data-image="despiece" aria-label="Ampliar Módulos de ciudad"><img alt="Módulos de ciudad" src="arte/despiece.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Módulos de ciudad</figcaption></figure><figure><button class="open-image" data-image="lugares" aria-label="Ampliar Lugares visitables"><img alt="Lugares visitables" src="arte/lugares.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Lugares visitables</figcaption></figure><figure><button class="open-image" data-image="bienes" aria-label="Ampliar Recursos y objetos"><img alt="Recursos y objetos" src="arte/bienes.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Recursos y objetos</figcaption></figure><figure><button class="open-image" data-image="interfaz" aria-label="Ampliar Estudio de interfaz"><img alt="Estudio de interfaz" src="arte/interfaz.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Estudio de interfaz</figcaption></figure></div>
+    <details id="archivo"><summary>Archivo de bocetos fuera de escala</summary><figure><button class="open-image" data-image="amarre" aria-label="Ampliar Boceto del muelle y del acantilado, fuera de escala"><img alt="Boceto del muelle y del acantilado, fuera de escala" src="arte/amarre.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Boceto del muelle y del acantilado, fuera de escala</figcaption></figure></details>
   </article>
   <article id="marco" data-group="Introducción" hidden><div class="eyebrow">Introducción</div><h1 id="marco--marco-narrativo">Marco narrativo</h1>
 <p>La ciudad depende de un molino que dejó de enviar provisiones. El último carro regresó vacío, con el eje cubierto de barro. El informe del carretero sitúa el corte al este del cruce, pero nadie volvió a recorrer ese tramo.</p>
@@ -1146,7 +1234,45 @@
 </table></div>
 <p>Ver <a href="#rutas">rutas</a> y <a href="#casos">pruebas de litoral</a>. Los costes navales y el embarque quedan pendientes.</p>
 <h2 id="propiedades--estudio-del-litoral">Estudio del litoral</h2>
-<figure><button class="open-image" data-image="amarre" aria-label="Ampliar Estudio de materiales del muelle y del acantilado. Las distancias de colocación se comprueban en la cuadrícula de la reserva."><img alt="Estudio de materiales del muelle y del acantilado. Las distancias de colocación se comprueban en la cuadrícula de la reserva." src="arte/amarre.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Estudio de materiales del muelle y del acantilado. Las distancias de colocación se comprueban en la cuadrícula de la reserva.</figcaption></figure></article>
+<p><a href="#laminas--costa-pradera">Comparar el muelle en cuatro terrenos</a>. En estas láminas el barco ya está amarrado. La plataforma, los cuatro postes y el ancla caben en una casilla. La vela puede sobresalir de la plaza sin impedir el paso por el agua vecina.</p>
+<p>El recorte mide 23 × 15 casillas. La primera es (0, 0), arriba a la izquierda. Las posiciones de esta muestra sirven para comparar los fondos y no condicionan al generador.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Casilla o intervalo</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reserva</td>
+<td>(10, 5) a (12, 7)</td>
+<td>Tres casillas de agua al norte y seis de suelo al sur, incluida la plataforma</td>
+</tr>
+<tr>
+<td>Llegada</td>
+<td>(11, 5)</td>
+<td>Un barco con el cabo sujeto al poste</td>
+</tr>
+<tr>
+<td>Muelle</td>
+<td>(11, 6)</td>
+<td>Una plataforma de 32 × 32 px</td>
+</tr>
+<tr>
+<td>Salida</td>
+<td>(11, 7)</td>
+<td>Camino libre</td>
+</tr>
+<tr>
+<td>Jinete</td>
+<td>(12, 11)</td>
+<td>Apoyo en el píxel (400, 368)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El tamaño dibujado de este barco es una prueba de proporción. La capacidad del muelle y la casilla ocupada en el agua se mantienen en los cuatro terrenos.</p></article>
 <article id="agua" data-group="Geografía" hidden><div class="eyebrow">Geografía</div><h1 id="agua--agua-y-litoral">Agua y litoral</h1>
 <p>El cuerpo de agua, la forma geográfica y el estado de la superficie se definen por separado. Cada tramo de costa toma sus materiales de la tierra que toca. Un mismo lago puede tener más de un tipo de orilla.</p>
 <figure><button class="open-image" data-image="costas" aria-label="Ampliar Costas de pradera y tundra arriba. Borde con hielo y costa de desierto abajo."><img alt="Costas de pradera y tundra arriba. Borde con hielo y costa de desierto abajo." src="arte/costas.png" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><figcaption>Costas de pradera y tundra arriba. Borde con hielo y costa de desierto abajo.</figcaption></figure>
@@ -1736,6 +1862,7 @@
 <h3 id="arte--archivos-y-pantalla">Archivos y pantalla</h3>
 <p>Fijar <strong>96 píxeles por pulgada (PPI)</strong> en los dos ejes de cada entrega ráster del mapa. En PNG corresponde a 3780 píxeles por metro en cada eje, redondeados al entero más próximo. Cambiar sólo ese dato de densidad conserva el número de píxeles de la imagen. El tamaño en pantalla se fija con la correspondencia 1:1 y puede medir distintos centímetros en diferentes monitores.</p>
 <p>La cámara se desplaza sin variar la escala. Cuando cambia el espacio disponible, aparecen o se recortan casillas en los bordes. Con 960 × 640 px útiles entran 30 × 20 casillas completas si el origen coincide con la cuadrícula. Un panel que ocupe 320 px de ese ancho deja visibles 20 × 20. El terreno, las construcciones, los actores, las sombras, las señales de ruta y la niebla mantienen su registro.</p>
+<p>En las <a href="#laminas--costa-pradera">cuatro láminas del muelle</a>, <strong>Medidas</strong> superpone la cuadrícula y las cotas sobre una ventana de 736 × 480 px. Al cambiar de terreno se conserva el encuadre. El fondo pintado es una referencia de composición. El jinete, el barco y el muelle se superponen como piezas independientes, siempre en las mismas coordenadas.</p>
 <h2 id="arte--alcance-por-vista">Alcance por vista</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
