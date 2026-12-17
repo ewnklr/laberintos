@@ -6,10 +6,10 @@ Atlas de diseño de un juego de estrategia por turnos. El contenido abarca regla
 
 ## Leer y comentar
 
-Abrir `index.html` con un navegador. También se puede iniciar un servidor estático desde la raíz con Python 3.
+Para leer sin conexión, abrir `index.html`. Para habilitar conversaciones privadas, seguir los pasos de la sección **Mantener el atlas** y ejecutar desde la raíz del atlas en la Mac.
 
 ```sh
-python3 -m http.server 5091 --bind 127.0.0.1
+.venv/bin/python servidor.py
 ```
 
 Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos sin tildes y se abre con la tecla `/`. El índice conserva un enlace directo a cada capítulo y apartado.
@@ -22,9 +22,17 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 
 En el [índice visual](http://127.0.0.1:5091/#storyboard), filtrar por Escenas, Assets, Pantallas o Animaciones. Los planos del muelle forman una secuencia. Las pantallas son propuestas de composición. Las animaciones tienen referencias estáticas pendientes de producción.
 
-Abrir una pieza y usar la herramienta de anotación del navegador integrado para comentar sobre la imagen. **Copiar enlace** copia la dirección de la pieza. El visor mantiene la escala fija de las escenas y permite desplazarlas cuando falta ancho.
+Abrir una pieza y elegir o escribir un concepto. Para asociar el comentario a un detalle, pulsar **Señalar detalle** y tocar la imagen, o usar las flechas y Enter. **Publicar** abre un hilo privado. Al salir sin publicar, la pestaña conserva el borrador. Cada hilo admite respuestas, cambio de concepto y cierre o reapertura. **Copiar enlace al hilo** recupera la conversación con su marca. **Copiar enlace** recupera la pieza. Las escenas conservan la escala fija.
 
-Las notas locales de versiones anteriores se consultan desde **Notas** en Láminas o en otro capítulo. **Ver referencia** abre la pieza y centra el área guardada cuando sus coordenadas son válidas. El cuaderno del atlas y las anotaciones del navegador se conservan por separado.
+En [Conversaciones](http://127.0.0.1:5091/#storyboard--conversaciones), elegir un concepto para reunir piezas, buscar en el texto y filtrar por estado. La actividad se ordena por el último evento. El visor actualiza los hilos cada diez segundos mientras está visible. **Para Codex** identifica los abiertos cuyo último mensaje es de la persona que revisa.
+
+Las notas locales de versiones anteriores se consultan desde **Notas** en Láminas o en otro capítulo. **Ver referencia** abre la pieza y centra el área guardada cuando sus coordenadas son válidas. **Llevar al Storyboard** prepara un borrador cuando la pieza tiene una correspondencia directa. La nota original sigue intacta. Las anotaciones enviadas desde el navegador integrado llegan al chat. El navegador no las transfiere automáticamente a la base de datos.
+
+### Almacenamiento y respuestas
+
+El servidor Flask escucha en la dirección local de la Mac. El archivo SQLite por defecto es `~/Library/Application Support/Laberintos/conversaciones.sqlite3`. Debe mantenerse fuera del repositorio y de cualquier carpeta publicada. Para hacer una copia, detener las escrituras y copiar ese archivo. El lector estático se puede compartir por separado sin incluir la base ni el servicio. La API local acepta comentarios de revisión. La identidad de Codex se reserva a la herramienta local.
+
+`python3 hilos.py pendientes` devuelve cada hilo pendiente con su pieza, el punto en porcentajes desde la esquina superior izquierda, los mensajes y la versión `last`. Para registrar la respuesta, ejecutar `python3 hilos.py responder ID --ultimo LAST` con los dos valores devueltos y el texto por entrada estándar. Si hay una intervención posterior, volver a leer antes de responder. `listar` incluye los hilos resueltos. Los subcomandos `incorporar` y `proponer` permiten registrar una marca recibida o iniciar una propuesta de Codex. Ambos reciben la clave de pieza y el concepto, un `--punto X Y` opcional y el texto por entrada estándar. La ejecución periódica del revisor se configura por separado en el equipo.
 
 El catálogo se compone en `storyboard.py`. Para preservar los enlaces y las referencias anteriores, cada pieza conserva su clave al reordenarse. Una composición incompatible recibe otra clave.
 
@@ -68,10 +76,12 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s pruebas
 ```
 
-Para verificar también la consulta y el encuadre del litoral, ejecutar con Node.js 22 o posterior desde la raíz del atlas.
+Para verificar también la consulta, las conversaciones y el encuadre del litoral, ejecutar con Node.js 22 o posterior desde la raíz del atlas.
 
 ```sh
 node --test pruebas/*.test.js
 ```
+
+La evaluación de navegador requiere Chrome y Playwright para Node. Con esas dependencias disponibles, `PYTHON=.venv/bin/python node pruebas/recorrido.cjs` abre un navegador aislado, levanta la aplicación en un puerto temporal y verifica el flujo completo con una base descartable.
 
 Los cambios de contenido deben incluir el `index.html` resultante. Los nombres de capítulo y los títulos de sección forman los enlaces directos. Al reorganizarlos, comprobar las referencias existentes. Las pruebas verifican el documento y sus ejemplos. La evaluación del equilibrio requiere una partida futura.

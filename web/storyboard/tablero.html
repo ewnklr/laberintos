@@ -2,12 +2,30 @@
   <div class="eyebrow">Revisión visual</div>
   <div class="sb-top">
     <h1 id="storyboard--titulo">Storyboard</h1>
-    <span id="sb-total">{{TOTAL}} piezas</span>
+    <div class="sb-hub">
+      <span id="sb-total">{{TOTAL}} piezas</span>
+      <a id="sb-talk" href="#storyboard--conversaciones" hidden><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Conversaciones <b></b></a>
+    </div>
   </div>
   <div class="sb-filters" role="group" aria-label="Categorías del storyboard">
     <a href="#storyboard">Todas</a>{{CATEGORIES}}
   </div>
+  <div id="sb-alert" role="status" hidden></div>
+  <div id="storyboard--conversaciones" hidden>
+    <div class="talk-header"><strong>Conversaciones</strong><a href="#storyboard">Ver las piezas</a></div>
+    <div id="sb-topics"></div>
+    <div id="sb-tools">
+      <input type="search" aria-label="Buscar en las conversaciones" placeholder="Buscar por pieza o comentario">
+      <select aria-label="Estado de la conversación">
+        <option value="">Todas</option><option value="open">Abiertas</option>
+        <option value="pending">Para Codex</option><option value="answered">Con respuesta de Codex</option>
+        <option value="closed">Resueltas</option>
+      </select>
+    </div>
+    <div id="sb-activity"></div>
+  </div>
   <div id="sb-index">
+    <div id="sb-recent" hidden></div>
     {{CARDS}}
   </div>
   <section id="sb-review" aria-label="Revisar pieza" hidden>
@@ -17,9 +35,12 @@
       <a id="sb-prev" aria-label="Pieza anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a id="sb-next" aria-label="Pieza siguiente"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
+    <div id="sb-work">
+    <div class="sb-canvas">
     <div class="sb-heading">
       <div class="sb-title" tabindex="-1" role="heading" aria-level="2" aria-live="polite"></div>
       <span id="sb-size"></span>
+      <button id="sb-jump-talk" hidden>Conversar ↓</button>
     </div>
     <div id="sb-detail"></div>
     <div id="sb-port" tabindex="0" role="region" aria-label="Vista desplazable de la pieza">
@@ -29,6 +50,10 @@
       <a id="sb-reference">Ver referencia del atlas</a>
       <button id="sb-center">Centrar</button>
       <button id="sb-link">Copiar enlace</button>
+    </div>
+    <div id="sb-sequence"></div>
+    </div>
+    <div id="sb-discussion" role="region" aria-label="Conversaciones de la pieza" tabindex="-1" hidden></div>
     </div>
   </section>
 </article>
