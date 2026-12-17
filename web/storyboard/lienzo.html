@@ -1,0 +1,37 @@
+<section id="canvas" hidden aria-label="Tablero libre">
+  <div class="desk-bar">
+    <a href="#inicio" title="Volver al atlas"><img src="web/rosa.svg" alt=""><span>Laberintos</span></a>
+    <strong>Storyboard</strong>
+    <button id="desk-state" role="status" title="Reintentar guardado" disabled>Abriendo…</button>
+    <button id="undo" title="Deshacer" aria-label="Deshacer" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 8v1"/></svg></button>
+    <button id="redo" title="Rehacer" aria-label="Rehacer" disabled><svg class="icon" viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m5-6H10q-7 0-7 8v1"/></svg></button>
+    <button id="origin" title="Volver al centro" aria-label="Volver al centro"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
+    <button id="locate" title="Buscar en el tablero" aria-label="Buscar en el tablero"><svg class="icon"><use href="#i-search"/></svg></button>
+  </div>
+  <div id="plane" tabindex="0" role="region" aria-label="Lienzo. Doble clic para escribir. Arrastrá el fondo para desplazarte.">
+    <div id="world"></div>
+  </div>
+  <div id="desk-hint">Doble clic para escribir. Pegá imágenes o enlaces. Arrastrá el fondo para moverte.</div>
+  <div id="desk-tools" role="toolbar" aria-label="Herramientas del tablero">
+    <button id="pan-toggle" aria-pressed="false" title="Mover el lienzo (espacio)" aria-label="Mover el lienzo"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3m0 14-3 3-3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg></button>
+    <button id="add-text" title="Escribir texto (T)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>Texto</button>
+    <button id="add-note" title="Agregar nota (N)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v11l-5 5H4zM15 20v-5h5M8 9h8M8 13h3"/></svg>Nota</button>
+    <button id="plates" aria-expanded="false" aria-controls="stock"><svg class="icon"><use href="#i-gallery"/></svg>Láminas</button>
+    <button id="upload"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v13M6 9l6-6 6 6M4 14v6h16v-6"/></svg>Referencia</button>
+    <input type="file" hidden id="attachments" multiple accept="image/png,image/jpeg,image/webp,image/gif">
+  </div>
+  <div id="object-tools" role="toolbar" aria-label="Elemento seleccionado" hidden>
+    <button id="answer">Responder</button>
+    <button id="edit-text">Editar</button>
+    <button id="smaller" aria-label="Reducir tamaño">−</button>
+    <button id="bigger" aria-label="Aumentar tamaño">+</button>
+    <button id="desk-link" aria-label="Copiar enlace al elemento" title="Copiar enlace al elemento"><svg class="icon" viewBox="0 0 24 24"><path d="m9 15 6-6m-3 8-2 2a5 5 0 0 1-7-7l4-4m10 8 4-4a5 5 0 0 0-7-7l-2 2"/></svg></button>
+    <button id="desk-remove" title="Quitar del tablero" aria-label="Quitar del tablero"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+  </div>
+  <div id="stock" hidden>
+    <div><strong>Láminas</strong><button id="stock-close" aria-label="Cerrar biblioteca">×</button></div>
+    <input type="search" placeholder="Buscar una lámina" aria-label="Buscar en la biblioteca">
+    <div id="stock-list"></div>
+  </div>
+  <button id="desk-update" hidden></button>
+</section>

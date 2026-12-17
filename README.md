@@ -6,7 +6,7 @@ Atlas de diseño de un juego de estrategia por turnos. El contenido abarca regla
 
 ## Leer y comentar
 
-Para leer sin conexión, abrir `index.html`. Para habilitar conversaciones privadas, seguir los pasos de la sección **Mantener el atlas** y ejecutar desde la raíz del atlas en la Mac.
+Para leer sin conexión, abrir `index.html`. Para editar el tablero privado, seguir los pasos de la sección **Mantener el atlas** y ejecutar desde la raíz del atlas en la Mac.
 
 ```sh
 .venv/bin/python servidor.py
@@ -20,21 +20,21 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 
 ## Storyboard
 
-En el [índice visual](http://127.0.0.1:5091/#storyboard), filtrar por Escenas, Assets, Pantallas o Animaciones. Los planos del muelle forman una secuencia. Las pantallas son propuestas de composición. Las animaciones tienen referencias estáticas pendientes de producción.
+Abrir el [tablero local](http://127.0.0.1:5091/#storyboard). La superficie se desplaza arrastrando el fondo, con la rueda o con la herramienta **Mover el lienzo**. Mantener la barra espaciadora permite desplazar desde cualquier imagen. **Volver al centro** recupera el encuadre inicial. La lupa encuentra objetos por texto o nombre.
 
-Abrir una pieza y elegir o escribir un concepto. Para asociar el comentario a un detalle, pulsar **Señalar detalle** y tocar la imagen, o usar las flechas y Enter. **Publicar** abre un hilo privado. Al salir sin publicar, la pestaña conserva el borrador. Cada hilo admite respuestas, cambio de concepto y cierre o reapertura. **Copiar enlace al hilo** recupera la conversación con su marca. **Copiar enlace** recupera la pieza. Las escenas conservan la escala fija.
-
-En [Conversaciones](http://127.0.0.1:5091/#storyboard--conversaciones), elegir un concepto para reunir piezas, buscar en el texto y filtrar por estado. La actividad se ordena por el último evento. El visor actualiza los hilos cada diez segundos mientras está visible. **Para Codex** identifica los abiertos cuyo último mensaje es de la persona que revisa.
-
-Las notas locales de versiones anteriores se consultan desde **Notas** en Láminas o en otro capítulo. **Ver referencia** abre la pieza y centra el área guardada cuando sus coordenadas son válidas. **Llevar al Storyboard** prepara un borrador cuando la pieza tiene una correspondencia directa. La nota original sigue intacta. Las anotaciones enviadas desde el navegador integrado llegan al chat. El navegador no las transfiere automáticamente a la base de datos.
+- Hacer doble clic sobre el fondo o una imagen y escribir. **Texto** y **Nota** también empiezan a escribir directamente. Pulsar Escape o tocar afuera para terminar. Los cambios se guardan en la Mac.
+- Abrir **Láminas** y pulsar una pieza o arrastrarla hasta el lugar elegido. Las escenas del mapa permanecen a escala 1:1.
+- Pegar texto, enlaces o imágenes. Para agregar archivos se puede usar **Referencia** o soltarlos sobre el tablero. Se admiten PNG, JPEG, WebP y GIF de hasta 16 MB y 48 megapíxeles. Los enlaces web se abren sólo al elegirlos.
+- Arrastrar para mover. Seleccionar un objeto para responder a su lado, cambiar el tamaño cuando corresponda, copiar su enlace o quitarlo. Deshacer y rehacer funcionan durante la sesión. La flecha de una respuesta localiza el original.
+- En **Notas** del resto del atlas, **Llevar al Storyboard** copia una nota al tablero conservando el original. Las marcas del navegador integrado siguen llegando al chat por separado.
 
 ### Almacenamiento y respuestas
 
-El servidor Flask escucha en la dirección local de la Mac. El archivo SQLite por defecto es `~/Library/Application Support/Laberintos/conversaciones.sqlite3`. Debe mantenerse fuera del repositorio y de cualquier carpeta publicada. Para hacer una copia, detener las escrituras y copiar ese archivo. El lector estático se puede compartir por separado sin incluir la base ni el servicio. La API local acepta comentarios de revisión. La identidad de Codex se reserva a la herramienta local.
+El servidor Flask escucha en la dirección local de la Mac. El archivo SQLite predeterminado es `~/Library/Application Support/Laberintos/conversaciones.sqlite3`. Contiene textos, posiciones y referencias privadas. Debe mantenerse fuera del repositorio y de cualquier carpeta publicada. Para hacer una copia, detener las escrituras y copiar ese archivo. Al abrir el servidor por primera vez se trasladan los mensajes anteriores a notas independientes sin modificar el historial original. Quitar oculta el elemento. La edición estática conserva el catálogo de lectura sin datos privados.
 
-`python3 hilos.py pendientes` devuelve cada hilo pendiente con su pieza, el punto en porcentajes desde la esquina superior izquierda, los mensajes y la versión `last`. Para registrar la respuesta, ejecutar `python3 hilos.py responder ID --ultimo LAST` con los dos valores devueltos y el texto por entrada estándar. Si hay una intervención posterior, volver a leer antes de responder. `listar` incluye los hilos resueltos. Los subcomandos `incorporar` y `proponer` permiten registrar una marca recibida o iniciar una propuesta de Codex. Ambos reciben la clave de pieza y el concepto, un `--punto X Y` opcional y el texto por entrada estándar. La ejecución periódica del revisor se configura por separado en el equipo.
+Cada objeto tiene una versión de guardado. Los textos también tienen una revisión que cambia con la escritura. El tablero consulta novedades mientras está abierto. Si dos ventanas modifican el mismo texto, se conserva una copia para evitar que una versión reemplace la otra.
 
-El catálogo se compone en `storyboard.py`. Para preservar los enlaces y las referencias anteriores, cada pieza conserva su clave al reordenarse. Una composición incompatible recibe otra clave.
+La herramienta de revisión local se ejecuta desde el directorio del atlas. `python3 lienzo.py pendientes` devuelve los textos pendientes y `python3 lienzo.py listar` permite consultar los objetos visibles y sus posiciones. Para responder, usar `python3 lienzo.py responder ID --revision WRITING` con el identificador y la revisión de escritura devueltos y el texto por entrada estándar. Se agrega una nota de Codex vinculada al original. Si la revisión ya cambió, volver a leer. La ejecución periódica se configura por separado en el equipo.
 
 ## Consultar sin gastar movimiento
 

@@ -92,8 +92,7 @@ function renderPage() {
   current = anchor?.closest("article") || byId("inicio");
   const chapter = !!current.dataset.group;
   $("#notes").hidden = current.id === "storyboard";
-  document.body.classList.toggle("studio", !!anchor?.matches(".sb-card") && board.talk?.local);
-  board.talk?.leave();
+  if (current.id !== "storyboard") board.desk?.leave();
   pages.forEach(p => p.hidden = p !== current);
   document.body.classList.toggle("reading", chapter);
   document.title = current.querySelector("h1").textContent + " | Laberintos";
@@ -171,7 +170,7 @@ window.addEventListener("keydown", e => {
     sidebar(false);
     $("#menu").focus();
   }
-  if($("dialog[open]") || e.target.matches?.("input,textarea,select")) return;
+  if($("dialog[open]") || e.target.isContentEditable || e.target.matches?.("input,textarea,select")) return;
   if(e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key === "k")) {
     e.preventDefault();
     $("#search").click();
@@ -249,11 +248,11 @@ function refreshNotes() {
       } else remove.textContent = "Confirmar eliminación";
     };
     row.append(show);
-    const target = board.talk?.destination(n);
-    if (target) {
+    if (board.desk) {
       const attach = dom("button", "Llevar al Storyboard");
       attach.onclick = () => {
-        if (board.talk.prepare(n,target)) $("#notebook").close();
+        $("#notebook").close();
+        board.desk.bring(n);
       };
       row.append(attach);
     }

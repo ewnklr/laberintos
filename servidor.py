@@ -3,7 +3,8 @@ import argparse
 from pathlib import Path
 import sqlite3
 
-from flask import Flask, abort, jsonify, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, request, send_from_directory
+import lienzo
 from hilos import DEFAULT_DB, Conflict, catalog, conversations, initialize, record
 
 ROOT = Path(__file__).resolve().parent
@@ -14,19 +15,24 @@ def create_app(path=DEFAULT_DB, port=5091):
     app.config.update(MAX_CONTENT_LENGTH=65536, TRUSTED_HOSTS=["127.0.0.1", "localhost"])
     pieces = catalog()
     initialize(path)
+    lienzo.initialize_board(path)
 
     @app.before_request
     def local():
         host = request.host
         if host not in (f"127.0.0.1:{port}", f"localhost:{port}"):
             abort(403)
-        if request.path == "/api/hilos":
+        if request.path.startswith("/api/"):
             if (request.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin" or
                     request.headers.get("Origin", f"http://{host}") != f"http://{host}"):
                 abort(403)
-            if request.method == "POST" and (request.headers.get("Origin") != f"http://{host}"
-                                              or not request.is_json):
-                abort(403)
+            if request.method == "POST":
+                if request.headers.get("Origin") != f"http://{host}":
+                    abort(403)
+                if request.path == "/api/imagenes":
+                    request.max_content_length = lienzo.LIMIT
+                elif not request.is_json:
+                    abort(403)
 
     @app.after_request
     def private(response):
@@ -62,6 +68,30 @@ def create_app(path=DEFAULT_DB, port=5091):
             return jsonify(error=str(exc)), 400
         except sqlite3.Error:
             return jsonify(error="No se pudo acceder al archivo local. Volvé a intentar."), 503
+
+    @app.route("/api/tablero", methods=["GET", "POST"])
+    @app.post("/api/imagenes")
+    def workspace():
+        try:
+            if request.method == "GET":
+                return jsonify(items=lienzo.snapshot(path))
+            if request.path == "/api/imagenes":
+                return jsonify(image=lienzo.put_picture(path, request.get_data()))
+            return jsonify(item=lienzo.update(path, request.get_json(), pieces))
+        except Conflict as exc:
+            return jsonify(error=str(exc)), 409
+        except ValueError as exc:
+            return jsonify(error=str(exc)), 400
+        except sqlite3.Error:
+            return jsonify(error="No se pudo acceder al tablero."), 503
+
+    @app.get("/api/imagenes/<ident>")
+    def picture(ident):
+        image = lienzo.get_picture(path, ident)
+        if not image:
+            abort(404)
+        return Response(image["content"], mimetype=image["mime"],
+                        headers={"Content-Security-Policy": "default-src 'none'; sandbox"})
 
     return app
 
