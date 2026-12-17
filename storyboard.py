@@ -54,6 +54,7 @@ def panel(step):
 
 def storyboard(root, gallery):
     template = (root / "web/storyboard/tablero.html").read_text(encoding="utf8")
+    template = template.replace("{{CANVAS}}", (root / "web/storyboard/lienzo.html").read_text(encoding="utf8"))
     groups, tabs = [], []
     count = 0
 

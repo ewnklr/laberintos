@@ -15,8 +15,9 @@ function createStoryboard() {
   const size = $("#sb-size");
   let active, origin, currentGroup = "", width, height, pending, lastWidth;
   let focusPoint;
-  const talk = typeof createThreads === "function" && $("#sb-discussion") ?
-    createThreads(cards, title, point => center({x:point[0]*width/100, y:point[1]*height/100})) : null;
+  const desk = typeof createDesk === "function" && $("#canvas") &&
+    location.protocol === "http:" && ["localhost","127.0.0.1"].includes(location.hostname)
+    ? createDesk(cards,title) : null;
 
   function center(pt) {
     focusPoint = pt || {x:width/2,y:height/2};
@@ -50,7 +51,6 @@ function createStoryboard() {
     active = null;
     review.hidden = true;
     $("#sb-index").hidden = false;
-    if (talk?.index(anchor,currentGroup)) return;
     const target = storyboardZones.indexTarget(anchor,back);
     if (target) {
       if (target !== back) target.tabIndex = -1;
@@ -59,6 +59,11 @@ function createStoryboard() {
     } else window.scrollTo(0,0);
   }
   function open(anchor) {
+    if (desk) {
+      desk.open(anchor,pending);
+      pending = null;
+      return;
+    }
     if (!anchor?.matches(".sb-card")) return showIndex(anchor);
     const group = category(anchor);
     const sequence = cards.filter(c => category(c) === group);
@@ -96,7 +101,6 @@ function createStoryboard() {
     size.textContent = mode === "study" ? "Estudio visual" : "Escala 1:1";
     $("#sb-center").hidden = mode !== "map" || port.clientWidth >= width;
     frame.setAttribute("aria-label", title(active) + ". " + active.dataset.detail);
-    talk?.open(anchor,sequence);
     center();
     if (continuous) {
       focusPoint = {x:left+port.clientWidth/2,y:top+port.clientHeight/2};
@@ -110,7 +114,6 @@ function createStoryboard() {
       port.scrollIntoView({block:"nearest"});
     }
     pending = null;
-    talk?.focus();
   }
   function reveal(note) {
     pending = note;
@@ -118,5 +121,5 @@ function createStoryboard() {
   }
   $("#sb-center").onclick = () => center();
   $("#sb-link").onclick = () => copy(location.href.split("#")[0]+"#"+active.id);
-  return {open,reveal,talk,has:id => !!piece(id)};
+  return {open,reveal,desk,has:id => !!piece(id)};
 }

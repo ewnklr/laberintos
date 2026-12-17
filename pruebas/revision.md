@@ -4,15 +4,13 @@ Usar un perfil de prueba con almacenamiento local habilitado. El lector aprueba 
 
 | Prueba | Procedimiento | Resultado esperado |
 |---|---|---|
-| Índice del storyboard | Abrir Storyboard desde el menú a 320, 390 y 1280 px. Filtrar Assets, abrir Madera y volver con Índice | Se conserva el filtro y el foco regresa a la pieza. Las cinco categorías de navegación, incluida Todas, están al alcance sin desbordar el documento |
-| Búsqueda desde una pieza | Desde Amarre, buscar Recursos y elegir el encabezado del Storyboard | El foco se sitúa sobre Recursos |
-| Encuadre manual | Desplazarse hasta la izquierda en Amarre a 320 px y pasar a 390 px. Abrir el plano siguiente | Se conserva a la vista el borde de la costa. Una anotación elegida desde Notas tiene precedencia sobre el encuadre manual |
-| Secuencia | Pasar de Aproximación a Amarre, Salida a tierra y Camino al interior. Pasar a otras costas | El barco se acerca y queda unido al poste, el jinete aparece en tierra. Las escenas mantienen escala y desplazamiento. La plataforma ocupa 32 × 32 px |
-| Visor del Storyboard | Recorrer una escena, un asset y una pantalla. Usar las flechas y desplazarse sobre la imagen | La imagen permite la anotación del navegador. Sólo se señala un punto tras activar la acción del formulario. Las escenas mantienen la escala fija |
-| Conversaciones | En el servidor privado, crear dos hilos con un concepto común en piezas distintas y asignar un punto. Recargar y filtrar por concepto | La lista muestra ambas piezas y autores. El enlace del hilo recupera la marca. El enlace de la pieza abre la vista general |
-| Iteración | Escribir una respuesta, cambiar de pieza, volver y simular un corte. Reintentar y responder desde la herramienta local. Resolver y reabrir | El borrador se conserva hasta la confirmación. Ningún reintento duplica el mensaje. La respuesta aparece como Codex. El historial sobrevive al reinicio |
-| Privacidad | Comparar la versión estática y el servidor local. Trasladar una nota de una lámina compatible a un borrador | El lector estático conserva las ilustraciones. Las conversaciones quedan fuera de sus archivos. Hasta publicar el borrador sólo existe la nota original |
-| Notas anteriores | Con una referencia de prueba guardada sobre Amarre, abrir Notas en Láminas y elegir Ver referencia. Volver a Láminas y abrir Notas | La pieza se centra sobre la zona guardada sin superponer controles. El cuaderno conserva el texto y las coordenadas |
+| Tablero | Abrir Storyboard a 320, 390 y 1280 px. Hacer doble clic sobre una lámina y escribir. Usar también Texto y Nota | El cursor aparece sin pedir datos previos. El texto se guarda sobre el lienzo y sobrevive a una recarga |
+| Edición | Mover la nota, editarla y quitarla. Deshacer, rehacer y volver al centro | Se recuperan posición y texto. El mapa conserva 736 × 480 píxeles |
+| Referencias | Pegar una imagen de prueba, arrastrar una lámina, cargar una referencia local y pegar una URL. Reiniciar el servidor de prueba | Los objetos se pueden mover por separado. Se recuperan posiciones, imagen y enlace sin carga remota automática |
+| Respuestas | Escribir sobre una pieza, responder mediante la herramienta local y volver a editar el original | Aparece una nota atribuida a Codex con acceso al origen. Sólo la versión nueva queda pendiente |
+| Guardado | Escribir durante un corte, restablecer conexión y reintentar. Editar una nota en dos ventanas | Las versiones en conflicto conservan ambos textos y un reintento idéntico no crea duplicados |
+| Privacidad | Abrir la copia estática. En el servidor privado llevar una nota al tablero | La copia estática permite consultar el catálogo. El original de la nota queda intacto y la copia privada aparece en el tablero |
+| Catálogo estático | Abrir el archivo local a 320, 390 y 1280 px. Pasar de Aproximación a Amarre y Salida a tierra, filtrar Assets y abrir Madera | Se conserva el filtro al volver al índice. Las escenas se desplazan sin cambiar su escala |
 | Pantallas y animaciones | Comprobar el cierre del día 2 y abrir la referencia de trote | Los saldos coinciden con el caso de dos días. El trote sigue siendo una referencia estática |
 | Navegación | Abrir Agua y litoral, entrar en Agua congelada y cruces, visitar otro tema y volver | Se recupera la sección seleccionada |
 | Búsqueda | Escribir «laminas» sin tilde, confirmar el primer resultado y repetir con «excavacion» | Se abren la galería y el capítulo o fragmento coincidente |
