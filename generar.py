@@ -128,7 +128,8 @@ def render():
     template = (ROOT / "web/atlas.html").read_text(encoding="utf8")
     values = {"NAV": "".join(navigation), "HOME": "".join([home[1],home[0],*home[2:]]), "PAGES": "\n".join(chapters),
               "STORYBOARD": storyboard(ROOT, GALLERY), "LITORAL": coast_reader(), "AMARRE": picture("amarre", GALLERY["amarre"]),
-              "GALLERY": gallery, "ICONS": (ROOT / "web/iconos.svg").read_text(encoding="utf8")}
+              "GALLERY": gallery, "ICONS": (ROOT / "web/iconos.svg").read_text(encoding="utf8"),
+              "PIEZAS": (ROOT / "web/estudios/piezas.svg").read_text(encoding="utf8")}
     return re.sub(r"\{\{([A-Z]+)}}", lambda m: values[m[1]], template)
 
 

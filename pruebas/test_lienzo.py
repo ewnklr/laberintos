@@ -155,6 +155,88 @@ class BoardTests(unittest.TestCase):
         self.save("n", 1, dict(text="Otra versión"), 409)
         self.assertEqual(self.state()["n"], edit)
 
+    def test_visual_reply_is_atomic_and_keeps_original(self):
+        a = self.save("a", 0, dict(TEXT, parent="salida"))
+        before = self.state()
+        png = self.path.with_name("variante.png")
+        Image.new("RGB", (736, 480), (74, 88, 20)).save(png, dpi=(96, 96))
+        args = ("responder", "a", "--revision", a["writing"], "--variante", png,
+                "--origen", "salida", "--mapa")
+        key = self.cli(*args, text="Cambio de contraste")
+        with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+            self.cli(*args, text="Duplicado")
+        self.restart()
+        after = self.state()
+        self.assertEqual(len(after), len(before)+2)
+        self.assertEqual({k: after[k] for k in before}, before)
+        variant = after[after[key]["variant"]]
+        self.assertEqual((variant["original"], variant["parent"], variant["width"]), ("salida", "a", 736))
+        self.assertTrue(variant["fixed"])
+        self.assertEqual(self.client.get(IMAGES+"/"+variant["image"]).data, png.read_bytes())
+        self.assertFalse(self.cli("pendientes"))
+        self.save(variant["id"], 1, dict(width=320), 400)
+        self.save(variant["id"], 1, dict(x=500))
+        self.assertEqual(self.state()[variant["id"]]["width"], 736)
+
+    def test_failed_variant_keeps_request_pending_without_orphans(self):
+        self.save("a", 0, dict(TEXT, parent="salida"))
+        current = self.save("a", 1, dict(text="Revisión"))
+        before = self.state()
+        blob = raster("PNG")
+        for kwargs in (dict(variant=blob, origin="salida", fixed=True), dict(variant=b"abc", origin="salida"),
+                       dict(variant=blob, origin="salida"), dict(variant=blob, origin="llegada"),
+                       dict(variant=blob), dict(origin="salida"), dict(variant=blob, origin="titulo")):
+            with self.assertRaises(ValueError):
+                lienzo.reply(self.path, "a", current["writing"], "Error", **kwargs)
+        with self.assertRaises(hilos.Conflict):
+            lienzo.reply(self.path, "a", 1, "Antigua", variant=blob, origin="salida")
+        with patch.object(lienzo, "add", side_effect=ValueError("Fallo de escritura")), self.assertRaises(ValueError):
+            lienzo.reply(self.path, "a", current["writing"], "Error", variant=blob, origin="estudio-jinete")
+        with hilos.connection(self.path) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM pictures").fetchone()[0], 0)
+        self.assertEqual(self.state(), before)
+        self.assertEqual(self.cli("pendientes"), [current])
+
+    def test_original_and_successive_map_variants_require_registered_scale(self):
+        self.save("a", 0, dict(TEXT, parent="salida"))
+        correct = (Path(__file__).parents[1] / "web/costa/nieve.png").read_bytes()
+        with self.assertRaisesRegex(ValueError, "--mapa"):
+            lienzo.reply(self.path, "a", 1, "Error", variant=correct, origin="salida")
+        answer = lienzo.reply(self.path, "a", 1, "Muestra", variant=correct, origin="salida", fixed=True)
+        origin = self.state()[answer]["variant"]
+        self.save("b", 0, dict(TEXT, parent=origin))
+        with self.assertRaisesRegex(ValueError, "--mapa"):
+            lienzo.reply(self.path, "b", 1, "Error", variant=raster("PNG"), origin=origin)
+        out = BytesIO()
+        Image.new("RGB", (736, 480)).save(out, format="PNG", dpi=(72, 72))
+        with self.assertRaisesRegex(ValueError, "96 PPI"):
+            lienzo.reply(self.path, "b", 1, "Error", variant=out.getvalue(), origin=origin, fixed=True)
+        self.assertEqual([i["id"] for i in self.cli("pendientes")], ["b"])
+
+    def test_map_variants_require_native_orientation(self):
+        self.save("a", 0, dict(TEXT, parent="salida"))
+        for orientation in range(2, 9):
+            with self.subTest(orientation=orientation):
+                out = BytesIO()
+                exif = Image.Exif()
+                exif[274] = orientation
+                Image.new("RGB", (736, 480)).save(out, format="PNG", dpi=(96, 96), exif=exif)
+                with self.assertRaisesRegex(ValueError, "orientación"):
+                    lienzo.reply(self.path, "a", 1, "Error", variant=out.getvalue(), origin="salida", fixed=True)
+        self.assertEqual([i["id"] for i in self.cli("pendientes")], ["a"])
+
+    def test_followup_to_private_image(self):
+        png = raster("PNG")
+        digest = lienzo.put_picture(self.path, png)
+        self.save("foto", 0, dict(kind="image", image=digest, x=0, y=0, width=360))
+        self.save("a", 0, dict(TEXT, parent="foto"))
+        with self.assertRaises(ValueError):
+            lienzo.reply(self.path, "a", 1, "Error", variant=png, origin="foto")
+        key = lienzo.reply(self.path, "a", 1, "Cambios", variant=raster("JPEG"), origin="foto")
+        items = self.state()
+        self.assertEqual(items[items[key]["variant"]]["original"], "foto")
+        self.assertEqual(items["foto"]["image"], digest)
+
     def test_concurrent_edits_are_scoped_to_each_item(self):
         self.save("a", 0, TEXT)
         self.save("b", 0, TEXT)

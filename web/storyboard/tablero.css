@@ -1,6 +1,8 @@
 /* El índice recorta los planos. El visor del mapa siempre representa un píxel por unidad. */
 article#storyboard{max-width:1210px;font-size:16px;line-height:1.55;container-type:inline-size;color:var(--green)}
 .sb-jump{display:inline-block;margin-top:12px;font-size:15px}
+.sb-revisions{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-top:16px;font-size:15px}
+.sb-revisions strong{font-family:Georgia,serif;font-weight:normal;color:var(--gold);font-size:18px}
 .sb-top,.sb-filters,.sb-steps,.sb-heading,.sb-links{display:flex;align-items:center;gap:12px}
 .sb-top{justify-content:space-between;flex-wrap:wrap;gap:5px 15px}
 #sb-total,#sb-detail,.sb-caption>span,#sb-size{font-size:14px;color:var(--dim)}

@@ -2,12 +2,13 @@
 import argparse
 import hashlib
 import json
+from pathlib import Path
 import re
 import sqlite3
 import sys
 import uuid
 
-from hilos import DEFAULT_DB, Conflict, clean, connection
+from hilos import DEFAULT_DB, Conflict, catalog, clean, connection
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS board(
@@ -151,6 +152,8 @@ def update(path, body, pieces):
                 return dict(id=ident, version=1, writing=old["writing"], **data)
             raise Conflict("Este elemento ya existe.")
         allowed = {"x", "y", "width", "hidden"}
+        if data.get("fixed"):
+            allowed.remove("width")
         kind = data.get("kind", change.get("kind"))
         if not old:
             allowed.add("kind")
@@ -195,14 +198,70 @@ def pending(items):
             and (i["id"], i["writing"]) not in answered]
 
 
-def reply(path, ident, writing, text):
+def variant_image(blob, fixed):
+    """Validar la imagen antes de tomar el bloqueo de escritura."""
+    from io import BytesIO
+    from PIL import Image
+    digest, mime = image_data(blob)
+    with Image.open(BytesIO(blob)) as img:
+        if fixed:
+            dpi = img.info.get("dpi", ())
+            if (img.format != "PNG" or img.size != (736, 480) or len(dpi) != 2
+                    or any(abs(value-96) > .05 for value in dpi)):
+                raise ValueError("El plano del mapa debe ser un PNG de 736 × 480 px y 96 PPI.")
+            # Los PNG pueden incluir EXIF después de los datos de imagen.
+            img.load()
+            if img.getexif().get(274, 1) != 1:
+                raise ValueError("El plano del mapa debe conservar la orientación original.")
+        return digest, mime, img.width if fixed else min(736, max(96, img.width))
+
+
+def add_variant(db, items, note, origin, blob, details, fixed):
+    source = next((i for i in items if i["id"] == origin and not i.get("hidden")), None)
+    if not source or source["kind"] not in ("plate", "image"):
+        raise Conflict("Falta la lámina de origen. Volvé a leer el tablero.")
+    is_map = source.get("fixed") or (source["kind"] == "plate" and
+                                    catalog(attribute="data-mode").get(source["piece"]) == "map")
+    if is_map and not fixed:
+        raise ValueError("Conservá la escala del mapa con --mapa.")
+    digest, mime, width = details
+    if source.get("image") == digest:
+        raise ValueError("La variante es idéntica a la imagen original.")
+    # La franja a la derecha queda libre incluso si cambia el alto de las notas.
+    x = source["x"] + source["width"] + 48
+    for item in sorted(items, key=lambda i: i["x"]):
+        if item.get("hidden"):
+            continue
+        right = item["x"] + item["width"]
+        if item["x"] < x+width+360 and right+48 > x:
+            x = right+48
+    db.execute("INSERT OR IGNORE INTO pictures VALUES(?,?,?)", (digest, mime, blob))
+    data = dict(kind="image", image=digest, original=origin, parent=note["id"], fixed=fixed,
+                x=x, y=source["y"], width=width)
+    validate(data, db, {})
+    key = uuid.uuid4().hex
+    add(db, key, data)
+    return key, x+width+28, source["y"]
+
+
+def reply(path, ident, writing, text, *, variant=None, origin=None, fixed=False):
     text = clean(text, 16000)
+    if (variant is None) != (origin is None) or (fixed and variant is None):
+        raise ValueError("Usá --variante y --origen juntos. --mapa requiere una variante.")
+    details = variant_image(variant, fixed) if variant is not None else None
     with connection(path, write=True) as db:
         items = rows(db)
         target = next((i for i in pending(items) if i["id"] == ident and i["writing"] == writing), None)
         if not target:
             raise Conflict("La nota cambió, se retiró o ya tiene respuesta.")
-        x, y = target["x"]+target["width"]+28, target["y"]
+        extra = {}
+        if details:
+            key, x, y = add_variant(db, items, target, origin, variant, details, fixed)
+            extra["variant"] = key
+            if x > 1000000:
+                raise ValueError("No hay espacio para la respuesta en el tablero.")
+        else:
+            x, y = target["x"]+target["width"]+28, target["y"]
         for item in sorted(items, key=lambda i:i["y"]):
             if (not item.get("hidden") and item["kind"] in ("text", "note")
                     and item["x"] < x+320 and item["x"]+item["width"] > x):
@@ -212,7 +271,7 @@ def reply(path, ident, writing, text):
         x, y = min(x, 1000000), min(y, 1000000)
         key = uuid.uuid4().hex
         add(db, key, dict(kind="note", author="codex", parent=ident, reviewed=writing,
-                          text=text, width=300, x=x, y=y))
+                         text=text, width=300, x=x, y=y, **extra))
         return key
 
 
@@ -225,17 +284,25 @@ def main():
     cmd = sub.add_parser("responder")
     cmd.add_argument("id")
     cmd.add_argument("--revision", type=int, required=True)
+    cmd.add_argument("--variante", type=Path, help="Archivo local de la nueva imagen")
+    cmd.add_argument("--origen", help="ID de la lámina o imagen a comparar")
+    cmd.add_argument("--mapa", action="store_true", help="Validar y fijar la escala de exploración")
     args = parser.parse_args()
     if not args.db.is_file():
         parser.error("Falta el archivo de trabajo.")
     try:
         if args.command == "responder":
-            print(reply(args.db, args.id, args.revision, sys.stdin.read(16001)))
+            blob = None
+            if args.variante:
+                with args.variante.open("rb") as source:
+                    blob = source.read(LIMIT+1)
+            print(reply(args.db, args.id, args.revision, sys.stdin.read(16001),
+                        variant=blob, origin=args.origen, fixed=args.mapa))
         else:
             items = snapshot(args.db)
             print(json.dumps(pending(items) if args.command == "pendientes" else
                              [i for i in items if not i.get("hidden")], ensure_ascii=False, indent=2))
-    except (ValueError, sqlite3.Error) as exc:
+    except (OSError, ValueError, sqlite3.Error) as exc:
         parser.error(str(exc))
 
 

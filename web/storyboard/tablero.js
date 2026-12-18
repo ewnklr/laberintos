@@ -81,6 +81,13 @@ function createStoryboard() {
     $("#sb-detail").textContent = anchor.dataset.detail;
     $(".sb-title").textContent = title(anchor);
     $("#sb-reference").href = "#" + anchor.dataset.ref;
+    const compare = $("#sb-compare");
+    const other = anchor.dataset.original || cards.find(c=>c.dataset.original===anchor.id)?.id;
+    compare.hidden = !other;
+    if (other) {
+      compare.href = "#" + other;
+      compare.textContent = anchor.dataset.original ? "Ver original" : "Ver variante";
+    }
     document.title = title(anchor) + " | Storyboard | Laberintos";
     for (const [link,target] of [[previous,sequence[i-1]],[next,sequence[i+1]]]) {
       if (target) link.href = target.hash;

@@ -1,8 +1,13 @@
 """Componer las tarjetas y los cuadros del storyboard con el arte del atlas."""
 from html import escape
+import estudios
 
 CATEGORIES = {
     "escenas": "Escenas", "assets": "Assets", "pantallas": "Pantallas", "animaciones": "Animaciones",
+}
+REVISIONS = {
+    "muelle-v2": "salida", "ruta-v2": "exploracion",
+    "minas-v2": "estudio-montanas", "jinetes-v2": "estudio-jinete",
 }
 # Recortes en píxeles del estudio de bienes. Cada elemento conserva identidad propia.
 GOODS = (
@@ -64,13 +69,15 @@ def storyboard(root, gallery):
         groups.append(f'<section data-category="{category}"><h2 id="storyboard--{category}-{len(groups)+1}">'
                       f'{title}</h2><div class="sb-cards">{"".join(cards)}</div></section>')
 
-    def card(key, title, subtitle, visual, detail, ref, mode="map", focus=240):
+    def card(key, title, subtitle, visual, detail, ref, mode="map", focus=240, shift=0):
         # El identificador permanece estable aunque cambie el orden o la descripción.
         target = f"storyboard--{key}"
-        return (f'<a class="sb-card" id="{target}" href="#{target}" data-ref="{ref}" '
+        original = f' data-original="storyboard--{REVISIONS[key]}"' if key in REVISIONS else ""
+        offset = f";--shift:{shift}px" if shift else ""
+        return (f'<a class="sb-card" id="{target}" href="#{target}" data-ref="{ref}"{original} '
                 f'data-detail="{escape(detail, quote=True)}" data-mode="{mode}">'
                 f'<span class="sb-window"><span class="sb-art {mode}" aria-hidden="true" '
-                f'style="--focus:{focus}px">{visual}</span></span>'
+                f'style="--focus:{focus}px{offset}">{visual}</span></span>'
                 f'<span class="sb-caption"><strong>{escape(title)}</strong><span>{escape(subtitle)}</span></span></a>')
 
     group("escenas", "Del mar al camino", [
@@ -129,6 +136,39 @@ def storyboard(root, gallery):
         card("fin-dia", "Transición de día", "Pendiente", panel("cierre"),
              "Referencia estática del cierre. Revisar qué información debe permanecer visible al pasar al día siguiente.",
              "turnos", focus=226)])
+
+    group("escenas", "Desembarco en escorzo", [
+        card("muelle-v2", "Muelle en escorzo", "Salida a tierra / II", estudios.landing(),
+             "La pasarela une la borda y las roderas. Los postes, el ancla y el entablado ocupan una casilla.",
+             "propiedades--estudio-del-litoral", focus=202)])
+    group("pantallas", "Planificación del viaje", [
+        card("ruta-v2", "Trazar ruta", "Interfaz de exploración / II", estudios.route(),
+             "Tres herraduras llenas hasta agotar los 5 PM disponibles. Dos huecas para los 3 PM siguientes.",
+             "arte--interfaz-de-exploracion", focus=338, shift=-34)])
+    group("assets", "Variantes a escala del mapa", [
+        card("jinetes-v2", "Jinetes de las cuatro facciones", "Reposo y paso / II", estudios.riders(),
+             "Dos monturas por facción. El jinete mide 64 px y llega a 96 px con pendón.",
+             "facciones", focus=146, shift=92),
+        card("minas-v2", "Minas y relieve", "Bocaminas y pozo / II", estudios.mines(),
+             "Cinco accesos integrados en roca y un pozo con torno para los terrenos llanos.",
+             "relieve", focus=132)])
+    group("assets", "Jinetes y monturas", [
+        card(f"f{n:02}-{mount}", f"{biome}, {name}", "actor.jinete",
+             f'<img src="web/estudios/f{n:02}-{mount}.png" width="128" height="128" alt="">',
+             "Estudio de perfil a escala fija, con el mismo apoyo entre los cascos.",
+             "inventario--plantilla-del-heroe-de-exploracion", "sprite")
+        for n, biome in enumerate(estudios.FACTIONS, 1)
+        for mount, name in zip(estudios.MOUNTS, ("castaño", "alazán"))])
+    group("assets", "Minas", [
+        card(f"mina-{key}", "Mina / " + label, "Productor",
+             f'<img src="web/estudios/{key}.png" width="224" height="192" alt="">',
+             "El acceso visitable queda delante de la boca. El relieve conserva su huella.",
+             "relieve", "sprite") for key, label in estudios.MINES.items()])
+    group("assets", "Amarre", [
+        card("pasarela", "Pasarela oblicua", "costa.muelle",
+             '<svg width="32" height="32"><use href="#muelle-oblicuo"/></svg>',
+             "La plataforma mantiene sus dimensiones en reposo y durante el amarre.",
+             "inventario--piezas-de-acceso-costero", "sprite")])
 
     for key, label in CATEGORIES.items():
         tabs.append(f'<a id="storyboard--{key}" href="#storyboard--{key}">{label}</a>')

@@ -41,7 +41,22 @@ No se deduce la colisión de los píxeles del dibujo. La huella bloquea casillas
 
 **Paso.** Corredor de casillas transitables reservado entre huellas. Se especifican bocas, ancho y continuidad. Si una boca termina en agua o en una pared, el corredor se descarta. Pintar un sendero sobre una cima bloqueada no habilita el paso.
 
-**Mina.** Lugar anclado a una ladera compatible. La boca se dibuja sobre roca. El acceso se sitúa en suelo transitable exterior y el recurso depende del productor, no del color de la piedra.
+**Mina.** Productor con una entrada exterior transitable. Se prefiere una bocamina integrada en roca. En un llano compatible se admite un pozo con torno independiente. El recurso lo determina el productor. La roca y el torno conservan su huella aunque cambie el propietario.
+
+### Implantación de minas
+
+La [lámina de minas](#storyboard--minas-v2) compara seis conjuntos. En todos se reserva una casilla libre ante la entrada. La vagoneta, los escombros y el farol se colocan fuera de esa casilla.
+
+| Soporte | Lectura de la entrada | Restricción |
+|---|---|---|
+| Ladera | Vigas sobre roca expuesta bajo una cumbre | No interrumpir la continuidad del flanco |
+| Pie de monte | Arco bajo de piedra entre bloques | Dejar una explanada al pie del macizo |
+| Colina | Corte en la hierba con dintel de madera | Mantener visible el perfil redondeado |
+| Talud | Galería en una pared escalonada de arenisca | Conservar una terraza firme bajo los rieles |
+| Desfiladero | Galería lateral con camino entre dos paredes | Reservar la vía antes de elegir la boca |
+| Llano | Torno alto con cobertizo | Requiere suelo firme y una huella propia |
+
+La primera selección del generador filtra los soportes por accesibilidad y compatibilidad. Si hay varios válidos, se desempata con la semilla del escenario. La semilla de apariencia puede cambiar la madera y el desgaste una vez elegido el emplazamiento. En un desfiladero se comprueba que el corredor siga conectado tras la colocación.
 
 ## Ejemplo de validación
 

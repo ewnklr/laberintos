@@ -45,7 +45,7 @@ function createDesk(cards,title) {
   const middle = () => ({x:Math.round(box().width/2-pan.x),y:Math.round((box().height-70)/2-pan.y)});
   function label(item) {
     if (item.kind==="plate") return card(item.piece) ? title(card(item.piece)) : "Lámina archivada";
-    if (item.kind==="image") return "Referencia propia";
+    if (item.kind==="image") return item.original ? "Variante visual" : "Referencia propia";
     return item.text.trim().slice(0,90) || "Texto";
   }
   function sizeOf(c) {
@@ -198,6 +198,7 @@ function createDesk(cards,title) {
   }
   async function load() {
     const data=await read();
+    for (const i of data) objects.set(i.id,i);
     for (const i of data) {saved.set(i.id,i); replace(i);}
     loaded=true;
     root.classList.add("ready");
@@ -285,6 +286,27 @@ function createDesk(cards,title) {
       body.append(a);
     } else body.textContent=text;
   }
+  function jump(id) {
+    const target=objects.get(id);
+    if (target && !target.hidden) focusItem(target);
+    else feedback("El elemento fue retirado del tablero.");
+  }
+  function jumpLink(id,title) {
+    const link=dom("button",title);
+    link.onclick=()=>jump(id);
+    return link;
+  }
+  function comparison(c,caption) {
+    const other=c.dataset.original || cards.find(item=>item.dataset.original===c.id)?.id;
+    if (!other) return;
+    const link=dom("button",c.dataset.original ? "Ver original" : "Ver variante");
+    link.onclick=()=>{
+      const target=[...objects.values()].find(o=>o.piece===other && !o.hidden);
+      if (target) focusItem(target);
+      else library("plates",title(card(other)));
+    };
+    caption.append(link);
+  }
   function replace(item) {
     const i={...item};
     objects.set(i.id,i);
@@ -304,8 +326,10 @@ function createDesk(cards,title) {
         visual.style.aspectRatio=w+"/"+h;
         el.append(visual);
       }
-      const caption=dom("div",label(i));
+      const caption=dom("div","");
+      caption.append(dom("span",label(i)));
       caption.className="desk-caption";
+      if (c) comparison(c,caption);
       if (c?.dataset.mode==="map") caption.append(dom("small","1:1"));
       el.append(caption);
     } else if (i.kind==="image") {
@@ -313,20 +337,29 @@ function createDesk(cards,title) {
       img.src="api/imagenes/"+i.image;
       img.alt="Referencia";
       img.draggable=false;
+      if (i.fixed) {
+        img.width=736;
+        img.height=480;
+      }
       el.append(img);
+      if (i.original) {
+        const caption=dom("div","");
+        caption.className="desk-caption";
+        caption.append(dom("span",label(i)),jumpLink(i.original,"Ver original"),jumpLink(i.parent,"Ver nota"));
+        if (i.fixed) caption.append(dom("small","1:1"));
+        el.append(caption);
+      }
     } else {
       if (i.kind==="note") {
         const by=dom("div",i.author==="codex"?"Codex":"Vos");
         by.className="by";
+        const iteration=i.variant || (i.author==="codex" && i.parent &&
+          [...objects.values()].find(o=>o.kind==="plate" && o.parent===i.parent && o.reviewed===i.reviewed)?.id);
+        if (iteration) by.append(jumpLink(iteration,"Ver variante"));
         if (i.parent) {
-          const source=dom("button","↖");
+          const source=jumpLink(i.parent,"↖");
           source.title="Ir al origen";
           source.setAttribute("aria-label","Ir al origen");
-          source.onclick=()=>{
-            const other=objects.get(i.parent);
-            if (other && !other.hidden) focusItem(other);
-            else feedback("El origen fue retirado del tablero.");
-          };
           by.append(source);
         }
         el.append(by);
@@ -355,7 +388,7 @@ function createDesk(cards,title) {
     toolbar.hidden=!i || !!typing;
     if (!i) return;
     nodes.get(i.id).classList.add("chosen");
-    const fixed=card(i.piece) && card(i.piece).dataset.mode!=="study";
+    const fixed=i.fixed || (card(i.piece) && card(i.piece).dataset.mode!=="study");
     $("#edit-text").hidden=!editable(i);
     $("#smaller").hidden=$("#bigger").hidden=!!fixed;
     placeTools();
