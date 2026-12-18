@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <!-- Piezas de comparación. La vista anterior conserva sus propios grupos. -->
+    <g id="muelle-tabla">
+      <path d="M0 0 13-6 15.8-2.6 2.9 3.6Z" stroke="#3f200f" stroke-width=".7" fill="#b77739"/>
+      <path d="M.7.1 12.6-5.4M6.5-.5l5-2.5" stroke="#ffe09a" stroke-width=".8"/>
+      <path d="m3 2 3-1.4m3-1.2 4-2" stroke="#633016" stroke-width=".75"/>
+    </g>
+    <g id="muelle-oblicuo">
+      <!-- El eje largo va del mar al arranque de las roderas. Los postes son verticales. -->
+      <path d="M3 13 15 6 31 25 18 31Z" fill="#3f2412" opacity=".58"/>
+      <path d="M3 11 16 5 30 22 30 26 17 32 3 15Z" fill="#492413"/>
+      <path d="M4 12 17 28 17 31 4 15Z" fill="#82451d"/>
+      <path d="M17 28 30 22 30 25 17 31Z" fill="#5a2d14"/>
+      <use href="#pilon" x="16" y="2.4"/>
+      <use href="#muelle-tabla" x="3" y="11"/>
+      <use href="#muelle-tabla" x="5.8" y="14.4"/>
+      <use href="#muelle-tabla" x="8.6" y="17.8"/>
+      <use href="#muelle-tabla" x="11.4" y="21.2"/>
+      <use href="#muelle-tabla" x="14.2" y="24.6"/>
+      <use href="#pilon" x="3" y="7"/>
+      <use href="#pilon" x="28.8" y="17.8"/>
+      <use href="#pilon" x="17" y="24"/>
+      <g transform="translate(1 -.4)">
+        <use href="#ancla" stroke="#301f0e" stroke-width="3.8"/>
+        <use href="#ancla" stroke="#ffefba" stroke-width="1.65"/>
+      </g>
+    </g>
+    <g id="cabo-oblicuo" fill="none" stroke-linecap="round">
+      <path d="M394 177 Q390 193 368 196" stroke="#392514" stroke-width="3.2"/>
+      <path d="M394 177 Q390 193 368 196" stroke="#f3cf84" stroke-width="1.6"/>
+      <path d="M391 183l2 1m-5 3 1 1m-6 2 1 2m-6 0 1 2m-6 0 1 2" stroke="#7a4b26"/>
+    </g>
+    <image id="modelo-interfaz" href="arte/interfaz.png" width="1536" height="1024"/>
+    <pattern id="nogal" patternUnits="userSpaceOnUse" width="114" height="46">
+      <use href="#modelo-interfaz" x="-293" y="-18"/>
+    </pattern>
+    <pattern id="pano-verde" patternUnits="userSpaceOnUse" width="37" height="88">
+      <use href="#modelo-interfaz" x="-1199" y="-220"/>
+    </pattern>
+    <pattern id="papel-fibra" patternUnits="userSpaceOnUse" width="184" height="72">
+      <image href="arte/jinete.png" width="1536" height="1024" x="-506" y="-942"/>
+    </pattern>
+    <linearGradient id="bronce-luz" x2=".18" y2="1">
+      <stop stop-color="#ffe698"/><stop offset=".35" stop-color="#b67128"/>
+      <stop offset=".65" stop-color="#e9ba64"/><stop offset="1" stop-color="#835620"/>
+    </linearGradient>
+    <g id="filete-oro">
+      <path d="M0 0H736" stroke="#28180b" stroke-width="5"/>
+      <path d="M0-1H736" stroke="#d19541" stroke-width="1.5"/>
+      <path d="M0-2H736" stroke="#f8de88" stroke-width=".65"/>
+    </g>
+    <g id="floron">
+      <path d="M0-5 5 0 0 5-5 0Z" stroke="#432316" fill="url(#bronce-luz)"/>
+      <path d="M-37 0H-7M7 0H37" stroke="#bb8439"/>
+    </g>
+    <path id="pisada" d="M-5-6C-9 1-5 7 0 7S9 1 5-6L2-5C5 2 2 4 0 4S-5 2-2-5Z" stroke-linejoin="round"/>
+    <g id="huella-llena">
+      <use href="#pisada" stroke="#301709" stroke-width="3.8"/>
+      <use href="#pisada" stroke="#fff1ae" stroke-width="1" fill="#ffca50"/>
+      <path d="M-5-3l-.2 2m10-2 .2 2M-1 5.6h2" stroke="#9a5118" stroke-width="1.1"/>
+    </g>
+    <g id="huella-hueca">
+      <use href="#pisada" stroke="#352313" stroke-width="3.5"/>
+      <use href="#pisada" fill="#172835" stroke="#cce7f5" stroke-width="1.15"/>
+    </g>
+    <g id="destino-abierto" fill="none" stroke-linecap="round">
+      <path d="M-6-10a12 12 0 1 0 12 0" stroke="#271506" stroke-width="4"/>
+      <path d="M-6-10a12 12 0 1 0 12 0" stroke="#ffe5a0" stroke-width="1.8"/>
+    </g>
+  </defs>
+</svg>

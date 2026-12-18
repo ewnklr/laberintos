@@ -109,7 +109,7 @@ async function run(b) {
   assert.equal(list().find(i=>i.text==="De acuerdo").parent,reply);
   await snap("intercambio");
   await press("Láminas");
-  assert.equal(await at("#stock-list button").count(),39);
+  assert.equal(await at("#stock-list button").count(),await at("#sb-index .sb-card").count());
   await at("#stock input").fill("Tundra");
   await at("#stock-list button").first().click();
   await done();
@@ -184,6 +184,41 @@ async function run(b) {
   await at(".desk-item").filter({hasText:"Apoyo"}).waitFor();
   await done();
   assert.ok(list().find(i=>i.text==="Apoyo"));
+  for (const key of ["muelle","jinetes","minas","ruta"]) {
+    const piece="storyboard--"+key+"-v2";
+    const card=at("#"+piece);
+    const name=await card.locator("strong").innerText();
+    await press("Láminas");
+    await at("#stock input").fill(name);
+    await at("#stock-list button").filter({hasText:name}).first().click();
+    await done();
+    const added=list().find(i=>i.piece===piece);
+    const area=at('[data-id="'+added.id+'"] .sb-art');
+    const box=await area.boundingBox();
+    assert.deepEqual([box.width,box.height],[736,480]);
+    assert.equal(await at("#bigger").isVisible(),false);
+    await snap(key);
+  }
+  await p.setViewportSize({width:1280,height:900});
+  await p.goto(url+"#storyboard--muelle-v2");
+  await p.reload();
+  await done();
+  const selected=at(".desk-item.chosen");
+  await selected.getByRole("button",{name:"Ver original"}).click();
+  assert.equal(await selected.getAttribute("data-id"),"salida");
+  await selected.getByRole("button",{name:"Ver variante"}).click();
+  assert.equal(await selected.getAttribute("aria-label"),"Muelle en escorzo");
+  const note2=list().find(i=>i.text==="Apoyo");
+  const answer=cli(["responder",note2.id,"--revision",String(note2.writing),
+    "--variante",path.join(root,"web/costa/nieve.png"),"--origen","salida","--mapa"],"Contraste");
+  await p.goto(url+"#storyboard?objeto="+answer);
+  await p.reload();
+  await done();
+  await selected.getByRole("button",{name:"Ver variante"}).click();
+  assert.equal((await selected.locator("img").boundingBox()).width,736);
+  assert.equal(await at("#bigger").isVisible(),false);
+  await selected.getByRole("button",{name:"Ver original"}).click();
+  assert.equal(await selected.getAttribute("data-id"),"salida");
   assert.deepEqual(errors,[]);
   console.log("OK: texto, nota, arrastre, deshacer, rehacer, lámina, enlace, imagen, respuesta, recuperación, reinicio y tres anchos.");
 }

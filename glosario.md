@@ -68,6 +68,8 @@ Términos del mapa de aventura. Las fórmulas y los casos de prueba se definen e
 
 **Ruta**. Secuencia ordenada de casillas que conecta el origen con un destino mediante pasos legales.
 
+**Trazar ruta**. Consultar el recorrido y su coste sin mover la unidad. Se distinguen el tramo alcanzable hoy y el que queda fuera del presupuesto. **Derrota** es el término náutico para el trayecto de una embarcación. La interfaz emplea «Trazar ruta» en ambos medios.
+
 **Búsqueda de rutas (pathfinding)**. Cálculo de una ruta de coste mínimo a partir de las casillas conocidas y las restricciones de paso.
 
 **Alcance de movimiento**. Conjunto de casillas a las que se puede llegar con los PM restantes según el mapa conocido.

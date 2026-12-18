@@ -26,6 +26,7 @@ Abrir el [tablero local](http://127.0.0.1:5091/#storyboard). La superficie se de
 - Abrir **Láminas** y pulsar una pieza o arrastrarla hasta el lugar elegido. Las escenas del mapa permanecen a escala 1:1.
 - Pegar texto, enlaces o imágenes. Para agregar archivos se puede usar **Referencia** o soltarlos sobre el tablero. Se admiten PNG, JPEG, WebP y GIF de hasta 16 MB y 48 megapíxeles. Los enlaces web se abren sólo al elegirlos.
 - Arrastrar para mover. Seleccionar un objeto para responder a su lado, cambiar el tamaño cuando corresponda, copiar su enlace o quitarlo. Deshacer y rehacer funcionan durante la sesión. La flecha de una respuesta localiza el original.
+- Abrir los jinetes, las minas, el muelle y la ruta desde **Láminas**. Usar **Ver original** y **Ver variante** para alternar. Si una pieza todavía no está en el tablero, el enlace la busca en la biblioteca.
 - En **Notas** del resto del atlas, **Llevar al Storyboard** copia una nota al tablero conservando el original. Las marcas del navegador integrado siguen llegando al chat por separado.
 
 ### Almacenamiento y respuestas
@@ -35,6 +36,8 @@ El servidor Flask escucha en la dirección local de la Mac. El archivo SQLite pr
 Cada objeto tiene una versión de guardado. Los textos también tienen una revisión que cambia con la escritura. El tablero consulta novedades mientras está abierto. Si dos ventanas modifican el mismo texto, se conserva una copia para evitar que una versión reemplace la otra.
 
 La herramienta de revisión local se ejecuta desde el directorio del atlas. `python3 lienzo.py pendientes` devuelve los textos pendientes y `python3 lienzo.py listar` permite consultar los objetos visibles y sus posiciones. Para responder, usar `python3 lienzo.py responder ID --revision WRITING` con el identificador y la revisión de escritura devueltos y el texto por entrada estándar. Se agrega una nota de Codex vinculada al original. Si la revisión ya cambió, volver a leer. La ejecución periódica se configura por separado en el equipo.
+
+Para adjuntar una variante privada se usa el intérprete de la aplicación con Pillow. Añadir `--variante ARCHIVO --origen ID_ORIGINAL` al comando de respuesta. El origen es el objeto del tablero que contiene la pieza, distinto del texto que se contesta. Los planos requieren además `--mapa` y una imagen PNG de 736 × 480 px a 96 PPI sin giros ni reflejos por metadatos. La imagen y la respuesta se guardan juntas, sin cambiar los objetos previos. Una revisión obsoleta, una respuesta previa o una imagen inválida cancelan la operación completa.
 
 ## Consultar sin gastar movimiento
 
@@ -66,6 +69,8 @@ Consultar la [lámina acotada del mapa](http://127.0.0.1:5091/#arte--la-escala-d
 | Validación | [Casos de prueba](capitulos/casos.md) y [revisión del lector](pruebas/revision.md) |
 
 ## Mantener el atlas
+
+Los PNG de `web/estudios/` usan Git LFS. Al clonar, comprobar que Git LFS esté instalado y ejecutar `git lfs pull` para materializar las piezas antes de abrir el atlas o ejecutar las pruebas.
 
 Los capítulos Markdown son la fuente de los textos. Las ilustraciones de concepto se encuentran en `arte/`. El lector utiliza rutas relativas y se puede consultar sin conexión. Para regenerar la edición estática desde las fuentes locales se necesita Python 3.10 o posterior con las dependencias de `requirements.txt`.
 

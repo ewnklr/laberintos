@@ -144,14 +144,14 @@ def record(path, data, pieces, author="user"):
         return thread
 
 
-def catalog():
+def catalog(*, attribute="data-detail"):
     from html.parser import HTMLParser
 
     class Cards(HTMLParser):
         def handle_starttag(self, tag, attrs):
             a = dict(attrs)
             if a.get("class") == "sb-card":
-                pieces[a["id"]] = a["data-detail"]
+                pieces[a["id"]] = a[attribute]
 
     pieces = {}
     Cards().feed(Path(__file__).with_name("index.html").read_text(encoding="utf8"))

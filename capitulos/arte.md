@@ -75,7 +75,7 @@ Armar dos versiones con igual entrada y distinta cubierta. Al tocar el techo se 
 
 ![Molino, mina, torre, ruinas y dos estados de una posta opcional.](../arte/lugares.png)
 
-El molino se anuncia por el aspa y el trigal, la mina por el hueco de roca y el carro, la torre por su coronamiento solitario. En las ruinas se distinguen fustes rotos y dos claros de entrada. Al seleccionar un conjunto se ilumina el umbral elegido. Un desvío que pasa por delante no cobra la visita.
+El molino se anuncia por el aspa y el trigal, la mina por el carro junto a la bocamina o al torno, la torre por su coronamiento solitario. En las ruinas se distinguen fustes rotos y dos claros de entrada. Al seleccionar un conjunto se ilumina el umbral elegido. Un desvío que pasa por delante no cobra la visita.
 
 Un lugar neutral carece de bandera de propiedad. Capturarlo añade la insignia del jugador. La carga recogida desaparece y el cofre queda abierto al cobrar. La actividad de un productor se identifica por separado del estado de su premio inicial.
 
@@ -88,6 +88,12 @@ Arriba se muestran cinco iconos con saldo y producción prevista. Al costado, re
 Seleccionar revela herraduras llenas hasta agotar puntos y huecas a partir de ahí. Un anillo abierto marca el destino y una cruz indica bloqueo. Alcance dibuja pequeñas muescas en el contorno transitable. Viajar exige el coste completo. Para acortar, elegir la última marca llena. Al avanzar se borran las pisadas recorridas y al llegar se retiran las demás.
 
 Las marcas estimadas incluyen un signo de interrogación. La cobertura opaca de zonas desconocidas oculta incluso las siluetas de las piezas. La lista y el minimapa respetan la visión. El teclado permite elegir, confirmar y cancelar. En anchos inferiores a 760 píxeles se usa un panel plegable con controles de 44 píxeles.
+
+### Trazar ruta
+
+En el [estudio de interfaz](#storyboard--ruta-v2) se ve una consulta de movimiento en el día 3. El panel reserva una franja a la derecha para el retrato y el coste. El paño oscuro separa los números del paisaje. La barra de madera muestra los saldos del cierre anterior y la producción prevista. Esta vista parcial se concentra en la consulta.
+
+El jinete parte de (10, 9) con 5 PM. Entra en (11, 10), (12, 11) y (12, 12) por camino. Los pasos cuestan 2, 2 y 1 PM. Las tres herraduras son de latón. Las dos marcas huecas, en (11, 13) y (11, 14), indican los 3 PM que faltan. Un anillo abierto señala el destino. El trazado completo cuesta 8 PM. La consulta conserva los 5 PM hasta que se elige un tramo alcanzable y se confirma el viaje.
 
 ## Animación del desplazamiento
 

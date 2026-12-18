@@ -30,7 +30,7 @@ Cada zona declara el terreno base, la cota relativa, la humedad, la temperatura,
 ## Restricciones de siembra
 
 - Sembrar primero los objetos obligatorios y las conexiones. Elegir una casilla únicamente entre candidatos compatibles. Si no hay ninguno, reintentar la zona o rechazar el mapa, sin saltarse una condición obligatoria.
-- Una mina puede anclarse al pie de una ladera y necesita un acceso libre. Un molino requiere suelo firme y espacio para su huella. Las palmeras del desierto sólo se siembran cerca de agua dulce u oasis. Ninguna raíz cierra un acceso reservado.
+- Para una [mina](relieve.md) se prefiere roca compatible con un acceso libre. Si el escenario admite un pozo, también se puede reservar suelo firme en llano. Un molino requiere suelo firme y espacio para su huella. Las palmeras del desierto sólo se siembran cerca de agua dulce u oasis. Ninguna raíz cierra un acceso reservado.
 - Trazar el agua desde la cuenca hasta su destino. Reservar los brazos de un delta antes de distribuir las islas. En un estuario reservar la salida ancha al mar. Una entrada de fiordo debe seguir conectada al mar entre flancos de relieve alto.
 - Resolver los materiales de cada margen por separado y aplicar la congelación sólo en zonas compatibles. Comprobar continuidad de los pasos sobre hielo, de los puentes y de sus accesos. No activar lava ni volcanes.
 - Un cambio de apariencia no desplaza un río, seca un paso ni altera el coste. Cambiar una zona vuelve a validar los contactos, caminos, instancias dependientes y objetivos afectados.

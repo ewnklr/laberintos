@@ -1,6 +1,6 @@
 # Inventario visual
 
-Catálogo de 132 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
+Catálogo de 133 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
 
 ## Relaciones de la ontología
 
@@ -85,6 +85,7 @@ El peso se escribe entre paréntesis. Primero se filtran opciones compatibles co
 | `roca.macizo` | Afloramiento | volumen | bloquea | laja (3), granito (2), cresta (1) |
 | `sitio.atalaya` | Torre de observación | volumen | hereda | piedra clara (3), piedra con musgo (2) |
 | `sitio.bocamina` | Bocamina | volumen | hereda | vigas (2), arco (1) |
+| `sitio.torno` | Torno de pozo | volumen | suelo firme | rueda de madera y cobertizo (1) |
 | `sitio.carreta` | Carreta de posta | volumen | estado | de lona (1), de tablas (2) |
 | `sitio.cofre` | Cofre | volumen | estado | herrajes (1) |
 | `sitio.columnas` | Ruinas | volumen | hereda | dintel (3), fuste partido (2) |
@@ -177,7 +178,7 @@ El primer término de cada par es el anclaje, el segundo es el tipo. Los conjunt
 - **laguna**. `agua` → `agua.laguna`, `orilla` → `agua.orilla`, `junco` → `flora.junco`, `canto` → `roca.canto`, `flor` → `flora.nenufar`.
 - **cruce**. `suelo` → `suelo.pradera`, `base` → `via.lecho`, `nudo` → `via.cruce`, `borde` → `via.arcen`, `huellas` → `via.rodera`.
 - **heroe**. `caballo` → `actor.montura`, `capa` → `actor.jinete`, `bandera` → `marca.pendon`, `apoyo` → `efecto.contacto`.
-- **mina**. `boca` → `sitio.bocamina`, `roca` → `roca.macizo`, `carga` → `molino.carro`.
+- **mina**. En roca, `boca` → `sitio.bocamina` y `roca` → `roca.macizo`. En llano, `pozo` → `sitio.torno`. Ambos usan `carga` → `molino.carro` y una casilla de acceso libre. Ver [soportes](relieve.md).
 - **posta**. `toldo` → `sitio.posta`, `propietario` → `marca.pendon`, `carro` → `sitio.carreta`.
 - **puente**. `tablero` → `via.puente`, `norte` → `via.umbral`, `sur` → `via.umbral`.
 
@@ -201,6 +202,8 @@ La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tabl
 | `interfaz.amarre` | Indicador de acceso | interfaz | Conserva la silueta del muelle e indica disponibilidad | ancla, cabo |
 
 La receta de la [lámina de amarre](propiedades.md) combina muelle → `costa.muelle`, poste → `costa.poste` y barco → `actor.barco`. La pared → `relieve.cantil` se sitúa fuera de la reserva. En una ribera sin muelle se excluyen postes de amarre y anclas decorativas. El indicador → `interfaz.amarre` debe leerse a tamaño de juego sin activar la selección.
+
+El [muelle en escorzo](#storyboard--muelle-v2) mantiene el mismo acceso y la misma plaza de agua. El entablado se dibuja en diagonal dentro de los 32 × 32 px para exponer el canto frontal y un lateral. Los cuatro pilotes se mantienen verticales y el cabo llega al pilote del fondo. La inclinación de los tablones no habilita una maniobra diagonal.
 
 ## Plantilla del héroe de exploración
 
