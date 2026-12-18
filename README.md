@@ -20,7 +20,7 @@ Abrir [la portada local](http://127.0.0.1:5091/). El buscador admite términos s
 
 ## Storyboard
 
-Abrir el [tablero local](http://127.0.0.1:5091/#storyboard). La superficie se desplaza arrastrando el fondo, con la rueda o con la herramienta **Mover el lienzo**. Mantener la barra espaciadora permite desplazar desde cualquier imagen. **Volver al centro** recupera el encuadre inicial. La lupa encuentra objetos por texto o nombre.
+En **Vista general**, pulsar **Storyboard** junto a **Marco narrativo** para abrir el [tablero local](http://127.0.0.1:5091/#storyboard). La superficie se desplaza arrastrando el fondo, con la rueda o con la herramienta **Mover el lienzo**. Mantener la barra espaciadora permite desplazar desde cualquier imagen. **Volver al centro** recupera el encuadre inicial. La lupa encuentra objetos por texto o nombre.
 
 - Hacer doble clic sobre el fondo o una imagen y escribir. **Texto** y **Nota** también empiezan a escribir directamente. Pulsar Escape o tocar afuera para terminar. Los cambios se guardan en la Mac.
 - Abrir **Láminas** y pulsar una pieza o arrastrarla hasta el lugar elegido. Las escenas del mapa permanecen a escala 1:1.

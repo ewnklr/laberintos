@@ -37,6 +37,11 @@ class AtlasTests(TestCase):
     def test_reproducible(self):
         self.assertEqual(self.document, (ROOT / "index.html").read_text(encoding="utf8"))
 
+    def test_home_offers_direct_access_to_board(self):
+        home = self.document.split('<article id="inicio"')[1].split('</article>')[0]
+        self.assertEqual(home.count('href="#storyboard"'), 1)
+        self.assertIn('href="#marco"', home)
+
     def test_internal_links_and_icons(self):
         ids = self.refs.ids
         self.assertEqual(len(ids), len(set(ids)))

@@ -41,7 +41,9 @@ article:not(#inicio,#laminas,#storyboard),footer{max-width:820px;font-size:17px;
 .hero .eyebrow:before{content:"";width:29px;height:1px;background:currentColor}
 .hero h1{font-size:clamp(43px,4.4vw,74px);letter-spacing:-1.7px;line-height:1.06}
 .hero p{margin:12px 0 24px;font-size:16px;max-width:365px;line-height:1.5;color:#fbf8eede}
-.hero a{background:#fcf7e8;color:var(--green);font-weight:600;padding:10px 16px;border-radius:6px;font-size:14px;gap:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;padding-right:28px}
+.hero a{background:#fcf7e8;color:var(--green);font-weight:600;padding:10px 16px;border-radius:6px;font-size:14px;gap:12px;min-height:44px}
+.hero a:where([href="#storyboard"]){background:#f2d397}
 .hero a:hover{background:white}
 .enlarge,.open-image>.icon{position:absolute;bottom:12px;right:12px;color:white;background:rgba(18,37,29,.67);border-radius:6px;width:34px;height:34px;padding:8px}
 .collection h2{margin:31px 0 17px;font-size:28px;display:flex;align-items:center;gap:20px}
