@@ -58,7 +58,9 @@ async function run(b) {
     } else data.setData("text/plain",text);
     document.dispatchEvent(new ClipboardEvent("paste",{clipboardData:data,cancelable:true}));
   },{text,img});
-  await p.goto(url+"#storyboard");
+  await p.goto(url);
+  const boardLink=at("#inicio").getByRole("link",{name:"Storyboard",exact:true});
+  await boardLink.click();
   await done();
   assert.equal(await at("#canvas form, #canvas select").count(),0);
   await snap("inicio");
@@ -163,6 +165,12 @@ async function run(b) {
   assert.equal(await at(".desk-item.chosen").getAttribute("data-id"),note.id);
   for (const width of [1280,390,320]) {
     await p.setViewportSize({width,height:820});
+    await at('#canvas a[href="#inicio"]').click();
+    await boardLink.waitFor();
+    const box=await boardLink.boundingBox();
+    assert.ok(box.x>=0 && box.x+box.width<=width && box.y>=0 && box.y+box.height<=820);
+    await boardLink.click();
+    await done();
     await press("Volver al centro");
     const r=await at('[data-id="llegada"] .sb-art').boundingBox();
     assert.deepEqual([r.width,r.height],[736,480]);
