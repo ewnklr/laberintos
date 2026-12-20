@@ -49,6 +49,13 @@ La prueba usa 48 columnas y 32 filas. Este recorte queda sin asignar a un format
 6. Reservar los recorridos antes de plantar. Fuera de las reservas, recorrer por fila y columna y sortear para cada celda libre con anclaje raíz/fila/columna. Usar pesos de presencia sobre 100 de 9 en pradera, 2 en tundra, 6 en nieve y 2 en desierto. Para pradera sortear pino, roble, abedul o roca con pesos 5, 3, 1 y 1. Para el resto usar árbol local o roca a partes iguales, excluyendo palmeras sin agua dulce u oasis a distancia Manhattan de dos o menos. Los grupos auxiliares de detalle siguen siendo transitables. Esta receta admite un árbol por posición elegida. Las masas más densas se reservan para las recetas de bosque.
 7. Verificar que la ciudad, el molino y la mina se puedan visitar, que la producción y el retorno sean posibles y que exista una cadena de caminos apta para carros entre ciudad y molino. La expedición debe poder descubrirla por avances a fronteras conocidas. Mantener un camino libre desde el inicio y una alternativa de exploración. Si falla cualquiera de las condiciones, descartar el intento y avanzar al siguiente. Tras 16 intentos rechazados informar la causa.
 
+## Bosque por casillas
+
+1. Marcar la ocupación del bosque sobre el terreno compatible. Conservar libres los accesos, los claros y los corredores reservados. La zona se define antes de sortear las piezas.
+2. Para cada casilla ocupada, sumar 1 por norte, 2 por este, 4 por sur y 8 por oeste si el vecino pertenece al bosque. El valor 0 indica un árbol aislado. El 15 indica interior. Los demás valores describen el borde o una unión. Una diagonal por sí sola no une dos grupos.
+3. Componer la [familia de bosque](#inventario--bosque-denso) de arriba abajo. Variar las copas y las bases por coordenada y capa, evitando repetir frentes cercanos. Usar la versión `bosque.1`, el ámbito `apariencia` y el anclaje columna/fila/capa para el sorteo estable. Conservar la orientación y escala de cada pieza.
+4. Verificar las rutas sobre las casillas ocupadas. Cambiar la semilla de apariencia conserva las rutas. En la [prueba del paso](#storyboard--bosque-huella), la única diferencia de ocupación entre las dos versiones es la casilla (11, 7).
+
 ## Sorteo estable de una pieza
 
 Revisión de referencia para el caso bosque/alto. El texto es UTF-8 en forma NFC y la semilla se recorta en ambos extremos. Serializar un arreglo JSON sin espacios intermedios, en este orden, versión, semilla, ámbito y anclaje. Ejemplo exacto `["cruce.1","ALBA-001","apariencia","bosque/alto"]`.

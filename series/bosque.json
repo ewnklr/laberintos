@@ -1,0 +1,14 @@
+{
+  "copa-umbria": {"nombre":"Copa de roble","tipo":"bosque.copa","apoyo":[61,53],"tamano":[121,106]},
+  "copa-sol": {"nombre":"Copa al sol","tipo":"bosque.copa","apoyo":[56,50],"tamano":[112,100]},
+  "copa-pinos": {"nombre":"Copa de pinos","tipo":"bosque.copa","apoyo":[70,63],"tamano":[140,125]},
+  "copa-mixta": {"nombre":"Copa mixta","tipo":"bosque.copa","apoyo":[63,56],"tamano":[126,111]},
+  "frente-robles": {"nombre":"Robles","tipo":"bosque.frente","apoyo":[81,124],"tamano":[161,140]},
+  "frente-abedules": {"nombre":"Abedules","tipo":"bosque.frente","apoyo":[75,118],"tamano":[149,134]},
+  "frente-pinos": {"nombre":"Pinos","tipo":"bosque.frente","apoyo":[87,141],"tamano":[173,157]},
+  "frente-mixto": {"nombre":"Frente mixto","tipo":"bosque.frente","apoyo":[81,126],"tamano":[161,142]},
+  "base-helechos": {"nombre":"Helechos","tipo":"bosque.sotobosque","apoyo":[38,40],"tamano":[75,53]},
+  "base-zarzas": {"nombre":"Zarzas","tipo":"bosque.sotobosque","apoyo":[36,38],"tamano":[72,51]},
+  "base-raices": {"nombre":"Raíces y rocas","tipo":"bosque.sotobosque","apoyo":[39,42],"tamano":[77,55]},
+  "base-acebo": {"nombre":"Acebo","tipo":"bosque.sotobosque","apoyo":[35,37],"tamano":[70,50]}
+}

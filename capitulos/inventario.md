@@ -1,6 +1,6 @@
 # Inventario visual
 
-Catálogo de 140 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
+Catálogo de 144 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
 
 ## Relaciones de la ontología
 
@@ -183,6 +183,21 @@ El primer término de cada par es el anclaje, el segundo es el tipo. Los conjunt
 - **puente**. `tablero` → `via.puente`, `norte` → `via.umbral`, `sur` → `via.umbral`.
 
 La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tablones en lugar de la torre central y la escalera pétrea. F03 eleva el pináculo central. F04 sustituye las tres cubiertas por cúpula baja y dos parapetos de adobe. Conservar el vano y el único umbral. Los pendones aplican el corte y la figura de la facción. Intercambiar norte y sur por oeste y este en el puente horizontal. Las cargas dispersas se retiran al entrar en su casilla. La carreta de posta sólo aparece con enlace.
+
+## Bosque denso
+
+En pradera, un árbol aislado ocupa una casilla. Cuando dos o más casillas de árboles comparten lados, forman una zona continua. El conjunto conserva las casillas ocupadas y comparte el dibujo del follaje. Dos árboles que sólo se tocan en diagonal quedan separados. Para cruzar en diagonal deben estar libres las dos casillas laterales.
+
+| Tipo | Pieza | Capa | Función | Variante |
+|---|---|---|---|---|
+| `bosque.denso` | Conjunto de árboles | huella | bloquea el paso terrestre | forma de la zona |
+| `bosque.copa` | Follaje superior | volumen | hereda | roble, copa al sol, pinos, mixta |
+| `bosque.frente` | Grupo de troncos | volumen | hereda | robles, abedules, pinos, mixto |
+| `bosque.sotobosque` | Pie del bosque | detalle | hereda | helechos, zarzas, raíces y rocas, acebo |
+
+La [lámina de piezas](#storyboard--bosque-denso) reúne las doce variantes a escala del mapa. Las copas se superponen en el interior. Los troncos y el sotobosque delimitan el borde que mira al jugador. El sombreado de contacto sigue la zona entera para evitar juntas entre casillas. Una rama que sobresale deja transitable el suelo de al lado. La zona permite ver detrás dentro del radio de visión.
+
+Comparar el [paso abierto](#storyboard--bosque-paso) con el [paso cerrado](#storyboard--bosque-cierre). Desde el jinete en (5, 7) se ve una franja de pasto de una casilla de ancho. Al ocupar (11, 7) se unen ambos bosques y se corta el cruce. La [huella del bosque](#storyboard--bosque-huella) muestra sólo el bloqueo forestal del primer plano. Las cinco casillas doradas van de (9, 7) a (13, 7). La cuadrícula sólo se usa para revisar la composición.
 
 ## Bosque y aserradero
 

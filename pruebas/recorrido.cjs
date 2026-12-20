@@ -239,6 +239,20 @@ async function run(b) {
   const frozen=at('[data-id="'+pine.id+'"] img');
   assert.equal(await frozen.getAttribute("src"),"api/imagenes/"+pine.snapshot);
   assert.equal((await frozen.boundingBox()).height,167);
+  for (const [label,key,w,h] of [["Paso abierto","bosque-paso",736,480],["Paso cerrado","bosque-cierre",736,480],
+                                ["Huella del bosque","bosque-huella",736,480],["Copa al sol","copa-sol",112,100]]) {
+    await press("Láminas");
+    await at("#stock input").fill("Bosque denso");
+    assert.equal(await at("#stock-list button").count(),16);
+    await at("#stock-list button").filter({hasText:label}).click();
+    await done();
+    const card=list().find(i=>i.piece==="storyboard--"+key);
+    assert.ok(card.snapshot);
+    const img=at('[data-id="'+card.id+'"] img');
+    await img.evaluate(i=>i.decode());
+    assert.deepEqual(await img.evaluate(i=>[i.width,i.height]),[w,h]);
+    await snap(key);
+  }
   // Emular una nueva composición mientras el tablero está abierto.
   const publish=(name,source=revision)=>JSON.parse(execFileSync(python,["-B","-c",
     'import json,sys;from pathlib import Path;from series.actualizar import publish;'+
@@ -306,7 +320,7 @@ async function run(b) {
   await done();
   assert.equal(await at('[data-id="'+upload.id+'"] .desk-caption').count(),0);
   assert.deepEqual(errors,[]);
-  console.log("OK: texto, nota, arrastre, deshacer, rehacer, lámina, enlace, imagen, respuesta, recuperación, reinicio, tres anchos, piezas y versiones.");
+  console.log("OK: texto, nota, arrastre, deshacer, rehacer, lámina, enlace, imagen, respuesta, recuperación, reinicio, tres anchos, piezas, bosque denso y versiones.");
 }
 (async()=>{
   let b;

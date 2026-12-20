@@ -8,7 +8,7 @@ import sqlite3
 import sys
 import uuid
 
-from series import CARDS, SHEET
+from series import CARDS, is_sheet
 from hilos import DEFAULT_DB, Conflict, catalog, clean, connection
 
 SCHEMA = """
@@ -195,7 +195,7 @@ def update(path, body, pieces):
                        (json.dumps(result), version+1, writing, ident))
         else:
             if kind == "plate" and result["piece"] in CARDS:
-                if result["width"] != (736 if result["piece"] == "storyboard--"+SHEET else 224):
+                if result["width"] != (736 if is_sheet(result["piece"]) else 224):
                     raise ValueError("Conservá el ancho de la pieza.")
                 result["snapshot"] = store_picture(db, CARDS[result["piece"]].read_bytes())
             add(db, ident, result, writing)
