@@ -29,6 +29,16 @@ En **Vista general**, pulsar **Storyboard** junto a **Marco narrativo** para abr
 - Abrir los jinetes, las minas, el muelle y la ruta desde **Láminas**. Usar **Ver original** y **Ver variante** para alternar. Si una pieza todavía no está en el tablero, el enlace la busca en la biblioteca.
 - En **Notas** del resto del atlas, **Llevar al Storyboard** copia una nota al tablero conservando el original. Las marcas del navegador integrado siguen llegando al chat por separado.
 
+### Versiones de bosque y aserradero
+
+En **Láminas**, buscar «Bosque y aserradero» para ver el conjunto y las doce piezas sueltas. Al colocar una pieza, el tablero guarda una copia del PNG. **Siguiente**, **Anterior** y **Última** permiten comparar las versiones de una misma colocación. El primer paso hacia atrás se llama **Ver original**. Los enlaces y las notas permanecen en su versión.
+
+Las escenas usan [apoyos y sombras por pieza](series/piezas.json) y [recetas de composición](series/escenas.json). La sombra general y la de contacto aceptan opacidades de 0 a 1. La semilla entera elige la variante de cada roble sin desplazar el apoyo. Cada receta parte siempre del fondo limpio de esa escena. Los planos miden 736 × 480 px a 96 PPI.
+
+Al ejecutar `generar.py` con un tablero local existente se recompone la lámina de piezas y se revisan las colocaciones vinculadas. Si cambian los píxeles respecto de la última versión, se agrega una sola copia a la derecha en el primer espacio disponible. Quitar la primera o la última versión de una serie pausa su actualización. Las fotos pegadas, las comparaciones históricas y las láminas sin receta se conservan tal como están.
+
+Para vincular una escena anterior, usar un archivo privado `series.json` junto a la base SQLite. El campo `laminas` asocia el identificador de cada imagen de origen con tres campos. En `imagen` se registra su SHA-256, en `escena` la receta (`bosque`, `taller`, `patio` o `inventario`) y en `fondo` la ruta al PNG sin las capas que agrega la receta. El inventario prescinde de fondo. Las claves opcionales de `globales` en ese archivo tienen precedencia sobre las del atlas. Mantener el archivo y los fondos privados fuera del repositorio.
+
 ### Almacenamiento y respuestas
 
 El servidor Flask escucha en la dirección local de la Mac. El archivo SQLite predeterminado es `~/Library/Application Support/Laberintos/conversaciones.sqlite3`. Contiene textos, posiciones y referencias privadas. Debe mantenerse fuera del repositorio y de cualquier carpeta publicada. Para hacer una copia, detener las escrituras y copiar ese archivo. Al abrir el servidor por primera vez se trasladan los mensajes anteriores a notas independientes sin modificar el historial original. Quitar oculta el elemento. La edición estática conserva el catálogo de lectura sin datos privados.
@@ -72,16 +82,17 @@ Consultar la [lámina acotada del mapa](http://127.0.0.1:5091/#arte--la-escala-d
 
 Los PNG de `web/estudios/` usan Git LFS. Al clonar, comprobar que Git LFS esté instalado y ejecutar `git lfs pull` para materializar las piezas antes de abrir el atlas o ejecutar las pruebas.
 
-Los capítulos Markdown son la fuente de los textos. Las ilustraciones de concepto se encuentran en `arte/`. El lector utiliza rutas relativas y se puede consultar sin conexión. Para regenerar la edición estática desde las fuentes locales se necesita Python 3.10 o posterior con las dependencias de `requirements.txt`.
+Los capítulos Markdown son la fuente de los textos. Las ilustraciones de concepto se encuentran en `arte/`. El lector utiliza rutas relativas y se puede consultar sin conexión. Para regenerar el atlas y las series se necesita Python 3.10 o posterior y Node.js 22.12 o posterior. Para reconstruir sólo el HTML sin acceder al tablero ni usar Node.js, ejecutar `.venv/bin/python generar.py --estatico` después de instalar las dependencias de Python.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+npm ci --prefix series
 .venv/bin/python generar.py
 .venv/bin/python -m unittest discover -s pruebas
 ```
 
-Para verificar también la consulta, las conversaciones y el encuadre del litoral, ejecutar con Node.js 22 o posterior desde la raíz del atlas.
+Para verificar también la consulta, las conversaciones y el encuadre del litoral, ejecutar desde la raíz del atlas.
 
 ```sh
 node --test pruebas/*.test.js

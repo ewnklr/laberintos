@@ -1,0 +1,31 @@
+{
+  "globales": {"sombra": 0.46, "contacto": 0.75, "semilla": 15},
+  "bosque": {
+    "titulo": "Bosque de ribera",
+    "objetos": [
+      ["pino", 80, 208], ["abedul", 208, 240], ["roble-ancho", 112, 240],
+      ["roble-inclinado", 144, 304], ["renoval", 211, 303],
+      ["pino", 656, 208], ["roble-ancho", 592, 240], ["abedul", 656, 272],
+      ["renoval", 541, 251], ["roble", 112, 432], ["abedul", 208, 432], ["renoval", 163, 455]
+    ]
+  },
+  "taller": {
+    "titulo": "Aserradero de la laguna",
+    "objetos": [
+      ["pino", 80, 208], ["roble-ancho", 112, 240], ["abedul", 208, 240], ["renoval", 133, 269],
+      ["roble", 592, 240], ["abedul", 656, 272], ["renoval", 581, 268],
+      ["aserradero", 517, 394], ["carro", 438, 411], ["tajo", 426, 447],
+      ["renoval", 172, 429]
+    ]
+  },
+  "patio": {
+    "titulo": "Patio de secado",
+    "objetos": [
+      ["pino", 80, 208], ["abedul", 208, 240], ["roble", 112, 240],
+      ["renoval", 131, 265], ["roble-inclinado", 592, 240], ["pino", 656, 240],
+      ["cobertizo", 196, 363], ["cerca", 119, 384], ["tablas", 166, 396],
+      ["caballete", 242, 405], ["tajo", 203, 437], ["carro", 273, 452],
+      ["renoval", 582, 280]
+    ]
+  }
+}

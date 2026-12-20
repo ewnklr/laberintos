@@ -1,0 +1,14 @@
+{
+  "roble-ancho": {"nombre":"Roble ancho","tipo":"flora.roble","apoyo":[88,136],"tamano":[164,150],"sombra":[32,8,7,-2],"contacto":"M-19 0Q-8 -6 9 -4L17 0 10 2 -6 3Z"},
+  "pino": {"nombre":"Pino","tipo":"flora.pino","apoyo":[62,154],"tamano":[126,167],"sombra":[22,7,6,-2],"contacto":"M-13 1L-4 -4 6 -4 14 1 4 2 -6 2Z"},
+  "abedul": {"nombre":"Abedul","tipo":"flora.abedul","apoyo":[55,131],"tamano":[116,144],"sombra":[19,6,4,-2],"contacto":"M-10 2L-6 -3 8 -3 10 2Z"},
+  "roble-inclinado": {"nombre":"Roble inclinado","tipo":"flora.roble","apoyo":[54,123],"tamano":[148,138],"sombra":[31,8,6,-3],"contacto":"M-23 0L-7 -6 12 -4 20 1 0 3Z"},
+  "aserradero": {"nombre":"Aserradero","tipo":"sitio.aserradero","apoyo":[71,117],"tamano":[161,134],"sombra":[66,15,9,-3],"contacto":"M-58 -8L-9 -27 50 -17 72 -9 58 1 19 6 1 4 -24 6Z"},
+  "cobertizo": {"nombre":"Cobertizo","tipo":"aserradero.cobertizo","apoyo":[53,75],"tamano":[116,90],"sombra":[44,10,4,-2],"contacto":"M-40 -7L14 -22 51 -16 3 5Z"},
+  "carro": {"nombre":"Carro de troncos","tipo":"aserradero.carro","apoyo":[40,52],"tamano":[80,65],"sombra":[26,6,5,-3],"contacto":"M-26 2L-7 -11 22 -6 17 0 -3 -3Z"},
+  "tablas": {"nombre":"Tablas","tipo":"aserradero.tablas","apoyo":[34,36],"tamano":[67,49],"sombra":[24,6,1,-3],"contacto":"M-23 -6L7 -13 22 -7 -5 2Z"},
+  "caballete": {"nombre":"Caballete","tipo":"aserradero.caballete","apoyo":[29,40],"tamano":[57,53],"sombra":[16,5,2,-2],"contacto":"M-15 0L-12 -4 10 -7 16 -4 -1 2Z"},
+  "tajo": {"nombre":"Tajo con hacha","tipo":"aserradero.tajo","apoyo":[25,36],"tamano":[50,49],"sombra":[13,4,1,-1],"contacto":"M-13 0L-5 -4 11 -2 12 2 -6 2Z"},
+  "cerca": {"nombre":"Cerca","tipo":"aserradero.cerca","apoyo":[33,46],"tamano":[65,59],"sombra":[20,3,1,-7],"contacto":"M-18 1L14 -14 18 -13 -12 2Z"},
+  "renoval": {"nombre":"Renoval","tipo":"flora.renoval","apoyo":[37,61],"tamano":[76,75],"sombra":[24,7,3,-2],"contacto":"M-21 0L-8 -5 20 -6 17 0 -2 4Z"}
+}

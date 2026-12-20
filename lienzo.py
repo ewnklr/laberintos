@@ -8,6 +8,7 @@ import sqlite3
 import sys
 import uuid
 
+from series import CARDS, SHEET
 from hilos import DEFAULT_DB, Conflict, catalog, clean, connection
 
 SCHEMA = """
@@ -95,11 +96,15 @@ def image_data(blob):
     return hashlib.sha256(blob).hexdigest(), mime
 
 
-def put_picture(path, blob):
+def store_picture(db, blob):
     ident, mime = image_data(blob)
-    with connection(path, write=True) as db:
-        db.execute("INSERT OR IGNORE INTO pictures VALUES(?,?,?)", (ident, mime, blob))
+    db.execute("INSERT OR IGNORE INTO pictures VALUES(?,?,?)", (ident, mime, blob))
     return ident
+
+
+def put_picture(path, blob):
+    with connection(path, write=True) as db:
+        return store_picture(db, blob)
 
 
 def get_picture(path, ident):
@@ -148,11 +153,12 @@ def update(path, body, pieces):
         data = json.loads(old["data"]) if old else {}
         if old and version == 0 and "kind" in change:
             expected = {**change, "author":"user"} if change["kind"] in ("note","text") else change
-            if data == expected and old["version"] == 1 and data.get("author") != "codex":
+            visible = {k:v for k,v in data.items() if k != "snapshot"}
+            if visible == expected and old["version"] == 1 and data.get("author") != "codex":
                 return dict(id=ident, version=1, writing=old["writing"], **data)
             raise Conflict("Este elemento ya existe.")
         allowed = {"x", "y", "width", "hidden"}
-        if data.get("fixed"):
+        if data.get("fixed") or data.get("snapshot"):
             allowed.remove("width")
         kind = data.get("kind", change.get("kind"))
         if not old:
@@ -188,6 +194,10 @@ def update(path, body, pieces):
             db.execute("UPDATE board SET data=?,version=?,writing=? WHERE id=?",
                        (json.dumps(result), version+1, writing, ident))
         else:
+            if kind == "plate" and result["piece"] in CARDS:
+                if result["width"] != (736 if result["piece"] == "storyboard--"+SHEET else 224):
+                    raise ValueError("Conservá el ancho de la pieza.")
+                result["snapshot"] = store_picture(db, CARDS[result["piece"]].read_bytes())
             add(db, ident, result, writing)
         return dict(id=ident, version=version+1, writing=writing, **result)
 

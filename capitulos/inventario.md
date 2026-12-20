@@ -1,6 +1,6 @@
 # Inventario visual
 
-Catálogo de 133 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
+Catálogo de 140 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
 
 ## Relaciones de la ontología
 
@@ -57,7 +57,7 @@ El peso se escribe entre paréntesis. Primero se filtran opciones compatibles co
 | `flora.nenufar` | Nenúfar | detalle | sólo agua dulce tranquila | blanco (3), hoja (2) |
 | `flora.palmera` | Palmera | volumen | bloquea | palm-a (1) |
 | `flora.pino` | Pino | volumen | bloquea | pine-a (5), pine-b (3), pine-c (2) |
-| `flora.roble` | Roble | volumen | bloquea | oak-a (1) |
+| `flora.roble` | Roble | volumen | bloquea | ancho (1), inclinado (1) |
 | `flora.seto` | Matorral | detalle | decoración | chaparro (4), extendido (2), baya (1) |
 | `interfaz.alcance` | Contorno de alcance | interfaz | estado | muesca (1) |
 | `interfaz.cierre` | Sol de cierre | interfaz | estado | disco (1) |
@@ -183,6 +183,22 @@ El primer término de cada par es el anclaje, el segundo es el tipo. Los conjunt
 - **puente**. `tablero` → `via.puente`, `norte` → `via.umbral`, `sur` → `via.umbral`.
 
 La receta ciudad representa F01. F02 usa dos hastiales laterales, pilotes y tablones en lugar de la torre central y la escalera pétrea. F03 eleva el pináculo central. F04 sustituye las tres cubiertas por cúpula baja y dos parapetos de adobe. Conservar el vano y el único umbral. Los pendones aplican el corte y la figura de la facción. Intercambiar norte y sur por oeste y este en el puente horizontal. Las cargas dispersas se retiran al entrar en su casilla. La carreta de posta sólo aparece con enlace.
+
+## Bosque y aserradero
+
+La [lámina de conjunto](#storyboard--bosque-aserradero) muestra doce piezas de pradera a escala de exploración. Cada árbol se apoya en el centro de una casilla. El roble ancho y el inclinado comparten huella. La semilla y las coordenadas del apoyo determinan cuál aparece. El renoval es decorativo.
+
+| Tipo | Pieza | Capa | Función | Variante |
+|---|---|---|---|---|
+| `flora.renoval` | Árboles jóvenes | detalle | decoración | helecho |
+| `aserradero.cobertizo` | Secadero | volumen | hereda | techo de tablas |
+| `aserradero.carro` | Carro de troncos | volumen | hereda | dos ruedas |
+| `aserradero.tablas` | Pila de tablas | detalle | hereda | dos durmientes |
+| `aserradero.caballete` | Caballete | detalle | hereda | sierra de mano |
+| `aserradero.tajo` | Tajo de leña | detalle | hereda | hacha |
+| `aserradero.cerca` | Cerca | volumen | hereda | dos travesaños |
+
+La rueda del [aserradero](#storyboard--aserradero) toca la orilla. La entrada queda en tierra firme, libre de carga. El patio comparte la interacción del productor. Las tablas y el carro del patio forman parte del edificio y se distinguen de los recursos sueltos. Las sombras de contacto se dibujan debajo de las ruedas, postes y raíces antes de ordenar los volúmenes por su apoyo vertical.
 
 ## Reglas de montaje
 

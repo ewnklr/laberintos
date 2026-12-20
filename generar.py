@@ -134,4 +134,14 @@ def render():
 
 
 if __name__ == "__main__":
+    import argparse
+    from hilos import DEFAULT_DB
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--estatico", action="store_true", help="Omitir el tablero privado.")
+    parser.add_argument("--db", type=Path, default=DEFAULT_DB)
+    args = parser.parse_args()
+    if not args.estatico and args.db.exists():
+        from series.actualizar import generate
+        for change in generate(args.db):
+            print(change)
     (ROOT / "index.html").write_text(render(), encoding="utf8")

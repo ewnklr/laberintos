@@ -1,6 +1,7 @@
 """Componer las tarjetas y los cuadros del storyboard con el arte del atlas."""
 from html import escape
 import estudios
+from series import PIECES, SHEET
 
 CATEGORIES = {
     "escenas": "Escenas", "assets": "Assets", "pantallas": "Pantallas", "animaciones": "Animaciones",
@@ -169,6 +170,17 @@ def storyboard(root, gallery):
              '<svg width="32" height="32"><use href="#muelle-oblicuo"/></svg>',
              "La plataforma mantiene sus dimensiones en reposo y durante el amarre.",
              "inventario--piezas-de-acceso-costero", "sprite")])
+
+    group("assets", "Bosque y aserradero", [
+        card(SHEET, "Bosque y aserradero", "12 piezas a escala del mapa",
+             f'<img src="web/estudios/{SHEET}.png" width="736" height="480" alt="">',
+             "Árboles, edificios y herramientas. Cada pieza tiene su propio apoyo.",
+             "inventario--bosque-y-aserradero", focus=140, shift=92),
+        *[card(key, piece["nombre"], piece["tipo"],
+               f'<img src="web/estudios/{key}.png" width="{w}" height="{h}" alt="">',
+               f'Bosque y aserradero. Apoyo en ({x}, {y}) px. Lienzo de {w} × {h} px a 96 PPI.',
+               "inventario--bosque-y-aserradero", "sprite")
+          for key, piece in PIECES.items() for x, y in [piece["apoyo"]] for w, h in [piece["tamano"]]]])
 
     for key, label in CATEGORIES.items():
         tabs.append(f'<a id="storyboard--{key}" href="#storyboard--{key}">{label}</a>')
