@@ -44,7 +44,9 @@ function createDesk(cards,title) {
   const newId = () => crypto.randomUUID();
   const middle = () => ({x:Math.round(box().width/2-pan.x),y:Math.round((box().height-70)/2-pan.y)});
   function label(item) {
-    if (item.kind==="plate") return card(item.piece) ? title(card(item.piece)) : "Lámina archivada";
+    const edition=item.edition ? " / v"+item.edition : "";
+    if (item.kind==="plate") return (card(item.piece) ? title(card(item.piece)) : "Lámina archivada")+edition;
+    if (item.title) return item.title+edition;
     if (item.kind==="image") return item.original ? "Variante visual" : "Referencia propia";
     return item.text.trim().slice(0,90) || "Texto";
   }
@@ -81,6 +83,15 @@ function createDesk(cards,title) {
     const rect=bounds(i);
     camera((box().width-rect.width)/2-i.x,(box().height-76-Math.min(box().height-120,rect.height))/2-i.y);
     choose(i);
+    // Al abrir un enlace directo la foto puede no tener aún una altura.
+    // Centrarla al cargar sólo si el usuario no se desplazó ni cambió de objeto.
+    const photo=i.kind==="image" && !i.fixed && nodes.get(i.id).querySelector("img");
+    if (photo && !photo.naturalWidth) {
+      const {x,y}=pan;
+      photo.addEventListener("load",()=>{
+        if (visible() && current===i && !drag && !typing && pan.x===x && pan.y===y) focusItem(i);
+      },{once:true});
+    }
   }
   function saveDraft() {
     try {
@@ -154,6 +165,9 @@ function createDesk(cards,title) {
         }
         if (!res.ok) throw Error(reply.error || "Falló el guardado.");
         saved.set(id,reply.item);
+        if (reply.item.snapshot && !objects.get(id)?.snapshot) {
+          replace({...objects.get(id),snapshot:reply.item.snapshot});
+        }
         if (pending.get(id)===entry) pending.delete(id);
         else pending.get(id).version=reply.item.version;
         saveDraft();
@@ -184,9 +198,9 @@ function createDesk(cards,title) {
       for (const i of data) {
         if (pending.has(i.id) || typing?.id===i.id || drag?.item?.id===i.id) continue;
         if (i.version===saved.get(i.id)?.version) continue;
-        if (!saved.has(i.id) && i.author==="codex" && !i.hidden) {
+        if (!saved.has(i.id) && (i.author==="codex" || i.seriesRoot) && !i.hidden) {
           notice.hidden=false;
-          notice.textContent="Respuesta de Codex ↗";
+          notice.textContent=i.seriesRoot ? "Nueva versión ↗" : "Respuesta de Codex ↗";
           notice.onclick=()=>{focusItem(i);notice.hidden=true;};
         }
         forget(i.id);
@@ -307,6 +321,33 @@ function createDesk(cards,title) {
     };
     caption.append(link);
   }
+  function versionLinks(item) {
+    const id=item.seriesRoot || item.id;
+    const chain=[objects.get(id),...[...objects.values()].filter(i=>i.seriesRoot===id)]
+      .filter(i=>i && !i.hidden);
+    for (const [n,entry] of chain.entries()) {
+      const node=nodes.get(entry.id);
+      if (!node) continue;
+      let caption=node.querySelector(".desk-caption");
+      caption?.querySelector(".versions")?.remove();
+      if (chain.length===1) {
+        if (caption?.classList.contains("series-only")) caption.remove();
+        continue;
+      }
+      if (!caption) {
+        caption=dom("div","");
+        caption.className="desk-caption series-only";
+        caption.append(dom("span",label(entry)));
+        node.append(caption);
+      }
+      const links=dom("div","");
+      links.className="versions";
+      if (n) links.append(jumpLink(chain[n-1].id,chain[n-1].id===id ? "Ver original" : "Anterior"));
+      if (n<chain.length-1) links.append(jumpLink(chain[n+1].id,"Siguiente"));
+      if (n<chain.length-2) links.append(jumpLink(chain.at(-1).id,"Última"));
+      caption.append(links);
+    }
+  }
   function replace(item) {
     const i={...item};
     objects.set(i.id,i);
@@ -323,6 +364,7 @@ function createDesk(cards,title) {
       if (c) {
         const [w,h]=sizeOf(c);
         const visual=art(c);
+        if (i.snapshot) visual.querySelector("img").src="api/imagenes/"+i.snapshot;
         visual.style.aspectRatio=w+"/"+h;
         el.append(visual);
       }
@@ -335,17 +377,19 @@ function createDesk(cards,title) {
     } else if (i.kind==="image") {
       const img=dom("img","");
       img.src="api/imagenes/"+i.image;
-      img.alt="Referencia";
+      img.alt=label(i);
       img.draggable=false;
       if (i.fixed) {
         img.width=736;
         img.height=480;
       }
       el.append(img);
-      if (i.original) {
+      if (i.original || i.fixed) {
         const caption=dom("div","");
         caption.className="desk-caption";
-        caption.append(dom("span",label(i)),jumpLink(i.original,"Ver original"),jumpLink(i.parent,"Ver nota"));
+        caption.append(dom("span",label(i)));
+        if (i.original && !i.seriesRoot) caption.append(jumpLink(i.original,"Ver original"));
+        if (i.parent) caption.append(jumpLink(i.parent,"Ver nota"));
         if (i.fixed) caption.append(dom("small","1:1"));
         el.append(caption);
       }
@@ -373,6 +417,7 @@ function createDesk(cards,title) {
     if (old) old.replaceWith(el);
     else world.append(el);
     nodes.set(i.id,el);
+    if (i.seriesRoot || i.kind==="image" || i.snapshot) versionLinks(i);
     if (current?.id===i.id) choose(i.hidden ? null : i);
     return i;
   }
@@ -578,7 +623,11 @@ function createDesk(cards,title) {
         const b=dom("button","");
         const preview=dom("span","");
         preview.className="sb-window";
-        if (c) preview.append(art(c));
+        if (c) {
+          const visual=art(c);
+          if (src.snapshot) visual.querySelector("img").src="api/imagenes/"+src.snapshot;
+          preview.append(visual);
+        }
         else if (src.kind==="image") {
           const image=dom("img","");
           image.src="api/imagenes/"+src.image;

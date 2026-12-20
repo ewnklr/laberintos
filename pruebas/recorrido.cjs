@@ -227,8 +227,86 @@ async function run(b) {
   assert.equal(await at("#bigger").isVisible(),false);
   await selected.getByRole("button",{name:"Ver original"}).click();
   assert.equal(await selected.getAttribute("data-id"),"salida");
+  await press("Láminas");
+  await at("#stock input").fill("Bosque y aserradero");
+  assert.equal(await at("#stock-list button").count(),13);
+  await at("#stock-list button").filter({hasText:"Pino"}).click();
+  await done();
+  const pine=list().find(i=>i.piece==="storyboard--pino");
+  assert.ok(pine.snapshot);
+  await p.reload();
+  await done();
+  const frozen=at('[data-id="'+pine.id+'"] img');
+  assert.equal(await frozen.getAttribute("src"),"api/imagenes/"+pine.snapshot);
+  assert.equal((await frozen.boundingBox()).height,167);
+  // Emular una nueva composición mientras el tablero está abierto.
+  const publish=(name,source=revision)=>JSON.parse(execFileSync(python,["-B","-c",
+    'import json,sys;from pathlib import Path;from series.actualizar import publish;'+
+    'print(json.dumps(publish(Path(sys.argv[1]), {sys.argv[2]:("Estudio",sys.argv[3],Path(sys.argv[4]).read_bytes())})))',
+    db, source.id, source.image, path.join(root,"web/costa",name+".png")],{cwd:root,encoding:"utf8"}));
+  const revision=list().find(i=>i.kind==="image" && i.parent===note2.id);
+  const [second]=publish("pradera");
+  assert.deepEqual(publish("pradera"),[]);
+  assert.ok(second.x>revision.x+revision.width);
+  await p.evaluate(()=>window.dispatchEvent(new Event("focus")));
+  await at("#desk-update").click();
+  assert.equal(await selected.getAttribute("data-id"),second.id);
+  assert.equal(await selected.getByRole("button",{name:"Ver nota"}).count(),0);
+  await selected.getByRole("button",{name:"Ver original"}).click();
+  assert.equal(await selected.getAttribute("data-id"),revision.id);
+  await selected.getByRole("button",{name:"Siguiente"}).click();
+  assert.equal(await selected.getAttribute("data-id"),second.id);
+  assert.deepEqual(await selected.locator("img").evaluate(i=>[i.width,i.height]),[736,480]);
+  const [third]=publish("tundra");
+  await p.goto(url+"#storyboard?objeto="+revision.id);
+  await p.reload();
+  await done();
+  await selected.getByRole("button",{name:"Última"}).click();
+  assert.equal(await selected.getAttribute("data-id"),third.id);
+  await selected.getByRole("button",{name:"Anterior"}).click();
+  assert.equal(await selected.getAttribute("data-id"),second.id);
+  await snap("versiones");
+  for (const width of [390,320]) {
+    await p.setViewportSize({width,height:820});
+    await p.goto(url+"#storyboard?objeto="+second.id);
+    await p.reload();
+    await done();
+    const next=selected.getByRole("button",{name:"Siguiente"});
+    const box=await next.boundingBox();
+    assert.ok(box.x>=0 && box.x+box.width<=width && box.height>=44);
+    const frame=await selected.locator("img").boundingBox();
+    assert.ok(box.y>=frame.y+frame.height,JSON.stringify({box,frame}));
+    assert.equal((await selected.locator("img").boundingBox()).width,736);
+    await next.click();
+    assert.equal(await selected.getAttribute("data-id"),third.id);
+    await selected.getByRole("button",{name:"Anterior"}).click();
+    assert.equal(await selected.getAttribute("data-id"),second.id);
+    await snap("versiones"+width);
+  }
+  const upload=list().find(i=>i.kind==="image" && !i.original);
+  const photo=at('[data-id="'+upload.id+'"]');
+  const beforeHeight=(await photo.boundingBox()).height;
+  const [linked]=publish("nieve",upload);
+  let loaded;
+  const delay=new Promise(resolve=>{loaded=resolve;});
+  const urlPhoto="**/api/imagenes/"+upload.image;
+  await p.route(urlPhoto,async route=>{await delay;await route.continue();});
+  await p.goto(url+"#storyboard?objeto="+upload.id);
+  await p.reload({waitUntil:"domcontentloaded"});
+  await done();
+  loaded();
+  await p.waitForLoadState("load");
+  await p.unroute(urlPhoto);
+  const nextPhoto=await selected.getByRole("button",{name:"Siguiente"}).boundingBox();
+  assert.ok(nextPhoto.y+nextPhoto.height<730);
+  assert.equal((await photo.boundingBox()).height,beforeHeight);
+  await selected.getByRole("button",{name:"Siguiente"}).click();
+  assert.equal(await selected.getAttribute("data-id"),linked.id);
+  await at("#desk-remove").click();
+  await done();
+  assert.equal(await at('[data-id="'+upload.id+'"] .desk-caption').count(),0);
   assert.deepEqual(errors,[]);
-  console.log("OK: texto, nota, arrastre, deshacer, rehacer, lámina, enlace, imagen, respuesta, recuperación, reinicio y tres anchos.");
+  console.log("OK: texto, nota, arrastre, deshacer, rehacer, lámina, enlace, imagen, respuesta, recuperación, reinicio, tres anchos, piezas y versiones.");
 }
 (async()=>{
   let b;

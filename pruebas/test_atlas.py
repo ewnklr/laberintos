@@ -61,7 +61,7 @@ class AtlasTests(TestCase):
 
     def test_markdown_links(self):
         for source in ROOT.rglob("*.md"):
-            if ".venv" in source.parts:
+            if {".venv", "node_modules"}.intersection(source.parts):
                 continue
             for ref in re.findall(r"\]\(([^)]+)\)", source.read_text(encoding="utf8")):
                 if ref.startswith("#"):
