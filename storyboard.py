@@ -1,7 +1,7 @@
 """Componer las tarjetas y los cuadros del storyboard con el arte del atlas."""
 from html import escape
 import estudios
-from series import PIECES, SHEET
+from series import PIECES, SHEET, WOODS
 
 CATEGORIES = {
     "escenas": "Escenas", "assets": "Assets", "pantallas": "Pantallas", "animaciones": "Animaciones",
@@ -171,16 +171,29 @@ def storyboard(root, gallery):
              "La plataforma mantiene sus dimensiones en reposo y durante el amarre.",
              "inventario--piezas-de-acceso-costero", "sprite")])
 
-    group("assets", "Bosque y aserradero", [
-        card(SHEET, "Bosque y aserradero", "12 piezas a escala del mapa",
-             f'<img src="web/estudios/{SHEET}.png" width="736" height="480" alt="">',
-             "Árboles, edificios y herramientas. Cada pieza tiene su propio apoyo.",
-             "inventario--bosque-y-aserradero", focus=140, shift=92),
-        *[card(key, piece["nombre"], piece["tipo"],
-               f'<img src="web/estudios/{key}.png" width="{w}" height="{h}" alt="">',
-               f'Bosque y aserradero. Apoyo en ({x}, {y}) px. Lienzo de {w} × {h} px a 96 PPI.',
-               "inventario--bosque-y-aserradero", "sprite")
-          for key, piece in PIECES.items() for x, y in [piece["apoyo"]] for w, h in [piece["tamano"]]]])
+    for sheet, title, items, description in (
+        (SHEET, "Bosque y aserradero", PIECES, "Árboles, edificios y herramientas. Cada pieza tiene su propio apoyo."),
+        ("bosque-denso", "Bosque denso", WOODS, "Cuatro copas, cuatro frentes de troncos y cuatro grupos de sotobosque."),
+    ):
+        ref = "inventario--"+("bosque-y-aserradero" if sheet == SHEET else sheet)
+        group("assets", title, [
+            card(sheet, title, f"{len(items)} piezas a escala del mapa",
+                 f'<img src="web/estudios/{sheet}.png" width="736" height="480" alt="">',
+                 description, ref, focus=140, shift=92),
+            *[card(key, piece["nombre"], piece["tipo"],
+                   f'<img src="web/estudios/{key}.png" width="{w}" height="{h}" alt="">',
+                   f'{title}. Apoyo en ({x}, {y}) px. Lienzo de {w} × {h} px a 96 PPI.', ref, "sprite")
+              for key, piece in items.items() for x, y in [piece["apoyo"]] for w, h in [piece["tamano"]]]])
+
+    group("escenas", "Paso de bosque", [
+        card("bosque-"+key, name, "Pradera / Bosque denso",
+             f'<img src="web/estudios/bosque-{key}.png" width="736" height="480" alt="">',
+             "Bosque denso. "+detail, "inventario--bosque-denso")
+        for key, name, detail in (
+            ("paso", "Paso abierto", "Queda una fila libre de una casilla de ancho entre las dos masas."),
+            ("cierre", "Paso cerrado", "Un grupo de árboles en la casilla (11, 7) une los dos bosques."),
+            ("huella", "Huella del bosque", "Las casillas oscuras pertenecen al bosque. Las cinco doradas forman el paso."),
+        )])
 
     for key, label in CATEGORIES.items():
         tabs.append(f'<a id="storyboard--{key}" href="#storyboard--{key}">{label}</a>')

@@ -122,6 +122,8 @@ _Evitar_: objeto para referirse indistintamente al tipo y al ejemplar.
 **Punto de apoyo**. Punto donde el elemento toca el suelo. Sitúa el sprite en el mundo y determina qué elementos quedan delante o detrás.
 _Evitar_: centro para indicar dónde plantar un árbol.
 
+**Bosque denso**. Grupo de casillas arboladas conectadas por lados. Bloquea el movimiento terrestre en toda su huella. Las copas, los troncos y el sotobosque se componen como una sola masa.
+
 **Huella**. Área de suelo ocupada por el elemento que puede impedir el paso del héroe. No equivale al tamaño de su copa ni al rectángulo de la imagen.
 
 **Copa**. Parte aérea del árbol que puede cubrir visualmente otras instancias aunque sus huellas no se toquen.

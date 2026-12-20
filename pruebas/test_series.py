@@ -12,7 +12,7 @@ from PIL.PngImagePlugin import PngInfo
 
 import hilos
 import lienzo
-from series import CARDS, HERE, PIECES, SHEET
+from series import CARDS, HERE, PIECES, SHEETS, WOODS
 from series.actualizar import free_space, generate, pixels, publish
 
 
@@ -46,19 +46,41 @@ class SeriesTests(TestCase):
 
     def test_art_contract(self):
         inventory = (HERE.parent / "capitulos/inventario.md").read_text()
-        self.assertEqual(len(PIECES), 12)
+        self.assertEqual((len(PIECES), len(WOODS)), (12, 12))
         self.assertTrue(CARDS.keys() <= hilos.catalog().keys())
-        for key, piece in PIECES.items():
+        for key, piece in (PIECES | WOODS).items():
             self.assertIn("`"+piece["tipo"]+"`", inventory)
             with self.subTest(key=key), Image.open(CARDS["storyboard--"+key]) as image:
                 self.assertEqual(image.size, tuple(piece["tamano"]))
                 self.assertEqual(tuple(round(d) for d in image.info["dpi"]), (96, 96))
                 l, t, r, b = image.getchannel("A").getbbox()
+                self.assertEqual((l, t, image.width-r, image.height-b), (11, 11, 11, 11))
                 self.assertGreaterEqual(min(l/image.width, t/image.height,
                                             1-r/image.width, 1-b/image.height), .06)
                 x, y = piece["apoyo"]
                 self.assertTrue(l <= x < r and t <= y < b)
-        lienzo.variant_image(CARDS["storyboard--"+SHEET].read_bytes(), True)
+        for name in SHEETS:
+            lienzo.variant_image(CARDS["storyboard--"+name].read_bytes(), True)
+
+    def test_forest_sheet_versions_preserve_scale_and_position(self):
+        key = "storyboard--bosque-paso"
+        with self.assertRaises(ValueError):
+            self.insert("angosto", "plate", 0, piece=key, width=224)
+        plate = self.insert("bosque", "plate", 1700, piece=key)
+        closed = CARDS["storyboard--bosque-cierre"].read_bytes()
+        new, = publish(self.path, {}, cards={key: closed})
+        self.assertEqual(self.items()["bosque"], plate)
+        self.assertEqual(self.items()[new["id"]]["width"], 736)
+        self.assertEqual(new["x"], 1700+736+40)
+        self.assertEqual(publish(self.path, {}, cards={key: closed}), [])
+        self.assertEqual(lienzo.get_picture(self.path, plate["snapshot"])["content"], CARDS[key].read_bytes())
+        with patch("series.actualizar.ART", self.dir):
+            original, = generate(self.path)
+            self.assertEqual(original["edition"], 3)
+            self.assertEqual(generate(self.path), [])
+            for name in SHEETS:
+                self.assertEqual(pixels((self.dir / (name+".png")).read_bytes()),
+                                 pixels(CARDS["storyboard--"+name].read_bytes()))
 
     def test_place_twice_freeze_and_retry(self):
         piece = "storyboard--pino"

@@ -50,7 +50,9 @@ Pino estrecho de 128 a 150 unidades, roble ancho de 108 a 136, abedul de 112 a 1
 
 ### Agrupar sin tapar el mapa
 
-Reservar primero accesos y caminos. Alrededor de un árbol madre se admiten de cero a tres ejemplares a entre dos y cuatro casillas. Variar contorno y altura dentro de la especie. Alternar grupos con claros. Un mismo perfil no puede repetirse tres veces seguidas a lo largo de una hilera.
+Reservar primero accesos y caminos. En la siembra dispersa, alrededor de un árbol madre se admiten de cero a tres ejemplares a entre dos y cuatro casillas. Variar contorno y altura dentro de la especie. Alternar grupos con claros. Un mismo perfil no puede repetirse tres veces seguidas a lo largo de una hilera.
+
+En una [zona de bosque denso](#inventario--bosque-denso) los árboles ocupan casillas contiguas. Resolver primero los límites y los claros. Un paso de una casilla debe reconocerse por la continuidad del suelo. Evitar que las copas del borde sur oculten el paso o los cascos del jinete.
 
 ### Primer plano
 

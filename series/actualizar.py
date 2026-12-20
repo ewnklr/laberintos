@@ -11,7 +11,7 @@ from PIL import Image
 
 from hilos import DEFAULT_DB, connection
 import lienzo
-from series import ART, CARDS, HERE, SHEET
+from series import ART, CARDS, HERE, SHEET, SHEETS, is_sheet
 
 
 def pixels(blob):
@@ -69,7 +69,7 @@ def publish(path, plans, *, cards=None):
             digest = prev.get("snapshot") or prev["image"]
             old = db.execute("SELECT content FROM pictures WHERE id=?", (digest,)).fetchone()[0]
             card = root.get("piece")
-            sprite = card and card != "storyboard--"+SHEET
+            sprite = card and not is_sheet(card)
             if sprite:
                 with Image.open(BytesIO(blob)) as img:
                     dpi = img.info.get("dpi", ())
@@ -108,37 +108,41 @@ def generate(path=DEFAULT_DB, *, static=False):
     config = {} if static or not manifest.is_file() else json.loads(manifest.read_text(encoding="utf8"))
     scenes = json.loads((HERE / "escenas.json").read_text(encoding="utf8"))
     with TemporaryDirectory() as folder:
-        sheet = Path(folder) / "inventario.png"
-        jobs = [dict(scene="inventario", output=str(sheet))]
+        targets = {key: Path(folder) / (key+".png") for key in SHEETS}
+        jobs = [dict(scene=name, output=str(targets[key])) for key, name in SHEETS.items()]
         bindings = config.get("laminas", {})
         for index, entry in enumerate(bindings.values()):
             name = entry["escena"]
             if name == "inventario":
                 continue
-            if name == "globales" or name not in scenes:
+            if "titulo" not in scenes.get(name, {}):
                 raise ValueError("Escena desconocida.")
             jobs.append(dict(scene=name, background=str(manifest.parent / entry["fondo"]),
                              output=str(Path(folder) / f"{index}.png"), options=config.get("globales", {})))
         subprocess.run(["node", HERE / "componer.cjs"], input=json.dumps(jobs), text=True, check=True)
-        inventory = sheet.read_bytes()
-        lienzo.variant_image(inventory, True)
+        rendered = {key: file.read_bytes() for key, file in targets.items()}
+        for blob in rendered.values():
+            lienzo.variant_image(blob, True)
         if not static:
             plans = {}
             for index, (ident, entry) in enumerate(bindings.items()):
                 name = entry["escena"]
                 if name == "inventario":
-                    title, blob = "Bosque y aserradero", inventory
+                    title, blob = "Bosque y aserradero", rendered[SHEET]
                 else:
                     title, blob = scenes[name]["titulo"], (Path(folder) / f"{index}.png").read_bytes()
                 if not entry["imagen"]:
                     raise ValueError("Falta la huella de la imagen de origen.")
                 plans[ident] = title, entry["imagen"], blob
-            cards = {key: inventory if file.stem == SHEET else file.read_bytes() for key, file in CARDS.items()}
+            cards = {key: rendered[file.stem] if is_sheet(key) else file.read_bytes()
+                     for key, file in CARDS.items()}
             changes = publish(path, plans, cards=cards)
-        target = ART / (SHEET+".png")
-        if not target.exists() or pixels(target.read_bytes()) != pixels(inventory):
+        for key, blob in rendered.items():
+            target = ART / (key+".png")
+            if target.exists() and pixels(target.read_bytes()) == pixels(blob):
+                continue
             with NamedTemporaryFile(dir=target.parent, delete=False) as temp:
-                temp.write(inventory)
+                temp.write(blob)
             Path(temp.name).replace(target)
         return [] if static else changes
 
