@@ -4,6 +4,8 @@ Atlas de diseño de un juego de estrategia por turnos. El contenido abarca regla
 
 ![Mapa de referencia con cuatro regiones](arte/comarca.png)
 
+El [laboratorio de cámaras en Godot](laboratorio/README.md) permite recorrer el mismo valle en 2D y con dos cámaras ortográficas, inspeccionar las piezas y comparar las vistas con un separador.
+
 ## Leer y comentar
 
 Para leer sin conexión, abrir `index.html`. Para editar el tablero privado, seguir los pasos de la sección **Mantener el atlas** y ejecutar desde la raíz del atlas en la Mac.
