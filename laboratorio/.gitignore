@@ -1,0 +1,9 @@
+.godot/
+salida/
+tmp/
+**/export_credentials.cfg
+herramientas/arboles/sprites/
+herramientas/puente/*.glb
+!godot/arte/*.png
+herramientas/terreno.png
+herramientas/puente/*.png
