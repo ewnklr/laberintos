@@ -8,8 +8,29 @@ const {verificar} = require('./visibilidad.cjs')
 const scene = require('../godot/arte/valle.json')
 const arte = path.join(__dirname,'../godot/arte')
 
-test('Las 3 vistas dejan a la vista los cinco bienes, el jinete y el puente', async () => {
+test('Las tres vistas de referencia conservan la lectura de los bienes, el jinete y el puente', async () => {
   assert.deepEqual(await verificar(),[])
+})
+test('La prueba a 22° conserva las posiciones y limita la oclusión de las piezas principales',async()=>{
+  const solapes=await verificar([3])
+  // Registrar por separado las oclusiones del ángulo de prueba. Un nuevo
+  // objeto oculto o un empeoramiento en cualquiera de ellos debe fallar.
+  const limites = new Map([
+    ['madera:900:858',70], ['ambar:987:410',37],
+    ['mineral:619:704',91], ['desfiladero:532:688',95]
+  ])
+  for (const s of solapes) {
+    const umbral = limites.get([s.key,s.x,s.y].join(':')) ?? 98
+    assert(s.visible >= umbral,JSON.stringify(s))
+  }
+  assert.equal(scene.piezas.length,422)
+  const {project}=require('../herramientas/sembrar.cjs')
+  for (const [,x,y] of scene.piezas) {
+    const [u,v]=project(x-748,y-716,2)
+    const [s,t]=project(x-748,y-716,3)
+    assert.equal(u,s)
+    assert(Math.abs(t-v*Math.sin(22*Math.PI/180)*2)<1e-6)
+  }
 })
 test('Atlas y apoyos en píxeles enteros, sin sangrado',async () => {
   const {data,info:{width,height}} = await sharp(path.join(arte,'piezas.png')).raw().toBuffer({resolveWithObject:true})
@@ -45,7 +66,7 @@ test('El jinete coincide con la pieza original hasta el último píxel opaco', a
   }
 })
 test('Capas continuas, nativas y sin mipmaps en las texturas principales',async()=>{
-  for (const key of ['suelo','sombras-2d','sombras-3d','puente','puente-45','piezas','minimapa']){
+  for (const key of ['suelo','sombras-2d','sombras-3d','puente','puente-45','puente-45-22','piezas','minimapa']){
     const m=await sharp(path.join(arte,key+'.png')).metadata()
     assert.equal(m.density,96)
     if(key==='suelo'||key.startsWith('sombras-'))assert.deepEqual([m.width,m.height],[1600,1600])

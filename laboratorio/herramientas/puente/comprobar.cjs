@@ -10,12 +10,13 @@ const vertices=new Float32Array(glb.buffer,glb.byteOffset+end+8+(buf.byteOffset|
 const index=info.accessors[prim.indices], ixView=info.bufferViews[index.bufferView]
 const ix=new Uint16Array(glb.buffer,glb.byteOffset+end+8+ixView.byteOffset,index.count)
 const area=(a,b,x,y)=>(x-a[0])*(b[1]-a[1])-(y-a[1])*(b[0]-a[0])
-async function verify(deg, png) {
+async function verify(deg, png, elevation=30) {
+ const pitch=elevation*Math.PI/180
  const aa=4, w=192*aa, h=128*aa, pixels=Buffer.alloc(w*h)
  const yaw=deg*Math.PI/180, cs=Math.cos(yaw),sn=Math.sin(yaw), proj=[]
  for(let j=0;j<vertices.length;j+=3){
   const [x,y,z]=vertices.slice(j,j+3)
-  proj.push([(96+cs*x-sn*z)*aa,(80+.5*(sn*x+cs*z)-Math.sqrt(3)/2*y)*aa])
+  proj.push([(96+cs*x-sn*z)*aa,(80+Math.sin(pitch)*(sn*x+cs*z)-Math.cos(pitch)*y)*aa])
  }
  for(let i=0;i<ix.length;i+=3){
    const [a,b,c]=[proj[ix[i]],proj[ix[i+1]],proj[ix[i+2]]]
@@ -41,4 +42,4 @@ async function verify(deg, png) {
  console.log(png,{overlap,union,iou:r,alphaError:total/union})
  assert(r>.98)
 }
-void Promise.all([verify(0,'puente.png'),verify(45,'puente-45.png')])
+void Promise.all([verify(0,'puente.png'),verify(45,'puente-45.png'),verify(45,'puente-45-22.png',22)])

@@ -110,7 +110,7 @@ func mostrar(modo: int) -> void:
 	espacio.visible = modo != 0
 	disable_3d = modo == 0
 	if modo > 0:
-		camara_3d.rotation_degrees = Vector3(-P.ELEVACION, P.giro(modo), 0)
+		camara_3d.rotation_degrees = Vector3(-P.elevacion(modo), P.giro(modo), 0)
 		camara_3d.current = true
 		msaa_3d = Viewport.MSAA_4X
 		# Una traslación común sobre el rayo de vista evita cortar la franja
