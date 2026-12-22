@@ -13,15 +13,9 @@ test('Las tres vistas de referencia conservan la lectura de los bienes, el jinet
 })
 test('La prueba a 22° conserva las posiciones y limita la oclusión de las piezas principales',async()=>{
   const solapes=await verificar([3])
-  // Registrar por separado las oclusiones del ángulo de prueba. Un nuevo
-  // objeto oculto o un empeoramiento en cualquiera de ellos debe fallar.
-  const limites = new Map([
-    ['madera:900:858',70], ['ambar:987:410',37],
-    ['mineral:619:704',91], ['desfiladero:532:688',95]
-  ])
+  // Sólo el borde inferior de la montaña admite el solape con el jinete.
   for (const s of solapes) {
-    const umbral = limites.get([s.key,s.x,s.y].join(':')) ?? 98
-    assert(s.visible >= umbral,JSON.stringify(s))
+    assert(s.key==='desfiladero' && s.visible>=95,JSON.stringify(s))
   }
   assert.equal(scene.piezas.length,422)
   const {project}=require('../herramientas/sembrar.cjs')

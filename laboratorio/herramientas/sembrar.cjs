@@ -8,8 +8,8 @@ const SEED = 45271
 const HIGHLIGHTS = [
   ['jinete',688,816], ['puente',800,800], ['aserradero',1008,688],
   ['desfiladero',532,688], ['carro',914,733], ['tablas',1083,716],
-  ['tajo',1102,672], ['cerca',929,694], ['caballete',1090,748],
-  ['oro',654,881], ['madera',900,858], ['mineral',619,704], ['provisiones',1034,777],
+  ['tajo',1116,672], ['cerca',929,694], ['caballete',1090,748],
+  ['oro',654,881], ['madera',900,858], ['mineral',638,704], ['provisiones',1034,777],
   ['ambar',592,788], ['cobertizo',1242,732], ['carro',1154,795],
   ['tablas',1220,780], ['cerca',1309,715], ['tajo',1327,751],
   ['colina',258,670], ['mineral',288,697], ['oro',371,787],
@@ -65,14 +65,15 @@ function scatter(seed=SEED){
   }
   function place(k,x,y){
     if(!clear(k,x,y))return false
-    entries.push([k,x,y])
-    woods.push([k,x,y])
+    const item=[k,x,y]
+    entries.push(item)
+    woods.push(item)
     return true
   }
   // Pies de referencia de los bosquecillos próximos al puente.
   for (const t of [['a1',663,694],['r3',591,728],['p3',627,641],['a3',891,649],
     ['j2',716,759],['a2',557,1010],['r1',493,1031],['p3',690,1072],
-    ['p1',1147,835],['j2',1001,959],['r2',1074,1064],['j1',948,970]])place(...t)
+    ['p1',1147,835],['j2',1009,959],['r2',1074,1064],['j1',948,970]])place(...t)
   for(const [cx,cy,rx,ry,count] of WOODS){
     let added=0
     for(let i=0;i<count*6 && added<count;i++){
@@ -86,6 +87,25 @@ function scatter(seed=SEED){
     if(next()<.64){
       const a=Math.round(x+(next()-.5)*72),b=Math.round(y+next()*18)
       if(!nearPath(a,b,14))entries.push([pick(DETAIL),a,b])
+    }
+  }
+  // En la diagonal baja, conservar los apoyos del bosque pero elegir el
+  // ejemplar joven de la misma especie frente a un bien o a la zona de trabajo.
+  const despejados=HIGHLIGHTS.filter(([k])=>['oro','ambar','madera','mineral','provisiones','cobertizo','tajo','aserradero'].includes(k))
+  const joven={roble:'j1',pino:'j2',abedul:'j3'}
+  for(const item of woods){
+    const [k,x,y]=item
+    if(k.startsWith('j'))continue
+    const [especie,,,ancho,alto]=presets[k]
+    const altura={roble:126,pino:140,abedul:127}[especie]*alto
+    for(const [,a,b] of despejados){
+      const [u,v]=project(x-a,y-b,3)
+      // Un pino se afina hacia la punta. Un roble mantiene la copa ancha.
+      const radio=ancho*(especie==='pino'?42*(1-v/altura):especie==='roble'?48:32)
+      if(v>0&&v<altura&&Math.abs(u)<radio+8){
+        item[0]=joven[especie]
+        break
+      }
     }
   }
   return entries

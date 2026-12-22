@@ -34,18 +34,20 @@ const maps=sources.map((v,i)=>calcMap(v,180,265,360,368,1.52,1))
 function lit(map,pt,id){
  const {w,h,x,y,v,S,dx,dy,index,depth}=map
  const ix=round(dot(x,pt)*S+dx),iy=round(dy-dot(y,pt)*S),z=dot(v,pt),q=ix+w*iy
+ // Compensar el espesor de la ramita al tomar la luz desde su centro.
+ const bias=P[id].k ? .54 : 0
  let f=0
  for(let k of [0,1,-1,w,-w]){
-   const dist=depth[q+k]-z
+   const dist=depth[q+k]-z-bias
    f+=dist<1.04?1:dist<3?.63:dist<5?.33:dist<13?.13:0
  }
  return f/5
 }
 let palette={
-  leaves:[[11,17,12],[25,36,13],[48,62,14],[80,91,14],[123,127,20],[166,155,22],[202,178,35],[241,206,55],[253,227,73],[255,239,134]],
+  leaves:[[11,17,16],[24,34,20],[42,59,19],[73,88,19],[116,122,23],[155,145,27],[191,169,36],[232,199,60],[252,224,93],[255,239,154]],
   wood:[[19,14,12],[41,28,17],[62,40,21],[83,55,29],[105,74,39],[123,90,56],[153,117,80],[185,148,97],[221,188,131],[251,218,151]]
 }
-if(type==='pino')palette.leaves=[[11,19,19],[22,37,26],[35,54,33],[49,73,34],[72,97,44],[101,125,52],[126,144,59],[177,183,76],[218,210,88],[249,237,149]]
+if(type==='pino')palette.leaves=[[11,19,19],[21,35,30],[31,52,36],[44,71,39],[67,95,43],[96,122,53],[131,149,64],[181,184,83],[218,210,102],[249,237,149]]
 if(type==='abedul')palette.leaves=[[19,24,12],[39,48,12],[69,74,17],[93,110,16],[143,137,30],[173,164,37],[215,182,31],[236,215,59],[255,231,101],[255,241,151]]
 function color(t,arr){
  const d=sat(t,.0,.9999)*(arr.length-1),a=floor(d)
@@ -58,10 +60,10 @@ function illuminate(){
    const ambient=sky*.47+right*.28+left*.25
    const N=dot(a.n,L)
    if(a.k){
-      const shine=pow(sat(.28+N*.72),1.3)
-      const base=.073+.19*ambient+.046*sky+.05*(a.clr-.4)
-      const radiance=base*.79+(.107+shine*.51)*sun
-      const gain=sat(a.d,.21,1.4)*(type==="pino"?1.01:1)
+      const shine=pow(sat(.28+N*.72),1.16)
+      const base=.104+.175*ambient+.043*sky+.051*(a.clr-.4)
+      const radiance=base*.84+(.087+shine*.419)*sun**1.48
+      const gain=sat(a.d,.21,1.4)*(type==="pino" ? .93 : 1)
       const rgb=color(radiance*gain,palette.leaves)
       let stain=31*(a.clr-.55);if(key==="r2"||key==="j1"||key==="a2"){rgb[0]*=.81;rgb[1]*=.95;rgb[2]+=4}if(key==="r3"||key==="a1"){rgb[0]*=1.025;rgb[1]*=.91;rgb[2]*=.92}
       a.color=[sat(rgb[0]+stain*.9,4,255),sat(rgb[1]-stain*.15,7,255),sat(rgb[2]-stain*.18,0,255)]
@@ -72,20 +74,65 @@ function illuminate(){
    }
  }
 }
+// Tras resolver la cobertura a 4x, descartar píxeles opacos desconectados.
+// En la copa, cerrar poros de una o dos celdas y limitar brillos aislados.
+// El contorno continuo, los huecos de rama y la corteza quedan intactos.
+function finishLeaves(rgba,foliage,width){
+ const steps=[-width,-1,1,width]
+ const ring=[...steps,-width-1,-width+1,width-1,width+1]
+ const solid=i=>rgba[4*i+3]>=128
+ const inside=i=>solid(i) && foliage[i]
+ const value=i=>.21*rgba[i*4]+.72*rgba[i*4+1]+.07*rgba[i*4+2]
+ const output=Buffer.from(rgba)
+ for(let i=width+1;i<foliage.length-width-1;i++){
+   if(solid(i)&&!ring.some(d=>solid(i+d))){
+     output.fill(0,4*i,4*i+4)
+     continue
+   }
+   if(inside(i)){
+     if(!ring.every(d=>inside(i+d)))continue
+     const limit=14+max(...ring.map(d=>value(i+d)))
+     const here=value(i)
+     if(here>limit){
+       for(let c=0;c<3;c++)output[4*i+c]=round(rgba[4*i+c]*limit/here)
+     }
+     continue
+   }
+   if(solid(i))continue
+   if(!steps.some(d=>inside(i+d)))continue
+   const gaps=steps.filter(d=>!inside(i+d))
+   if(gaps.length>1)continue
+   if(gaps.length===1){
+     const j=i+gaps[0]
+     if(solid(j) || !steps.every(d=>j+d===i||inside(j+d)))continue
+   }
+   const rim=steps.map(d=>i+d).filter(inside).sort((a,b)=>value(a)-value(b))
+   rgba.copy(output,i*4,rim[1]*4,rim[1]*4+3)
+   output[i*4+3]=255
+ }
+ return output
+}
+// Realzar las crestas iluminadas y el envés de cada masa según su relieve.
+function edgeGain(point,above,below){
+ if(!point.k)return above>2 ? .76 : 1
+ if(below<-4.5)return .76
+ if(above<-6 && point.color[1]>76)return 1.18
+ return above>3.8 ? .87 : 1
+}
 function view(deg){
  const angle=deg/180*PI
  const S=4,width=192,height=192,ax=96,ay=164
- const {w,h,index,depth}=calcMap([0,-cos(angle),sin(angle)],S*ax,S*ay,S*width,S*height,S,0)
- const rgba=Buffer.alloc(width*height*4)
+ const {w,index,depth}=calcMap([0,-cos(angle),sin(angle)],S*ax,S*ay,S*width,S*height,S,0)
+ const rgba=Buffer.alloc(width*height*4),foliage=new Uint8Array(width*height)
  let top=height,bottom=0,left=width,right=0,wood=0,leaves=0,uncovered=0
  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
-    let sample=[0,0,0],n=0,leavesN=0,woodN=0,highest=-1
+    let sample=[0,0,0],n=0,leavesN=0,woodN=0
     for(let v=0;v<S;v++)for(let u=0;u<S;u++){
       const q=(j*S+v)*w+i*S+u,id=index[q]
       if(id<0)continue
       const a=P[id]
-      const other=depth[q-S*w-S]
-      const outline=other-depth[q]>2?.76:1
+      const offset=S*(w+1)
+      const outline=edgeGain(a,depth[q-offset]-depth[q],depth[q+offset]-depth[q])
       for(let k=0;k<3;k++)sample[k]+=a.color[k]*outline
       n++
       if(a.k)leavesN++
@@ -95,6 +142,7 @@ function view(deg){
     const z=(i+j*width)*4
     for(let k=0;k<3;k++)rgba[z+k]=sat(round((sample[k]/n-62)*1.18+62),0,255)
     rgba[z+3]=round(255*sat((n-2.5)/(S*S-4)))
+    foliage[z/4]=leavesN>woodN?1:0
     if(n>7){
       if(woodN>leavesN)wood++;else leaves++
       if(woodN>leavesN&&Math.abs(i-ax)<13&&j>ay-50)uncovered++
@@ -103,14 +151,14 @@ function view(deg){
  }
  const raw={width,height,channels:4}
  const stats={deg,wood,leaves,uncovered,top,bottom,left,right,crownTop:ay-top};
- return {rgba,raw,ax,ay,stats}
+ return {rgba:finishLeaves(rgba,foliage,width),raw,ax,ay,stats}
 }
 
 ;(async()=>{
   fs.mkdirSync(dir,{recursive:true})
   illuminate()
   const results=[]
-  for(const deg of [30]){
+  for(const deg of [30,22]){
    const {rgba,raw,ax,ay,stats}=view(deg)
    assert(stats.top>1&&stats.bottom<191&&stats.left>1&&stats.right<191,JSON.stringify(stats))
    results.push(stats)

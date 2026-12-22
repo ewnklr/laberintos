@@ -1,12 +1,12 @@
 'use strict'
-// Control de cobertura por píxel con las tres máscaras de la malla de Blender.
+// Cobertura por píxel de la máscara que usa cada cámara para dibujar e inspeccionar.
 const {join}=require('node:path')
 const assert=require('node:assert/strict')
 const sharp=require('../../series/node_modules/sharp')
 const {project}=require('../herramientas/sembrar.cjs')
 const map=require('../godot/arte/valle.json')
 const images=join(__dirname,'../godot/arte')
-const important=new Set(['oro','ambar','mineral','provisiones','madera','aserradero','jinete','puente','desfiladero'])
+const important=new Set(['oro','ambar','mineral','provisiones','madera','aserradero','cobertizo','jinete','puente','desfiladero'])
 
 async function verificar(modos=[0,1,2]){
   const {data,info}=await sharp(join(images,'piezas.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true})
@@ -14,7 +14,7 @@ async function verificar(modos=[0,1,2]){
   for(const mode of modos){
     const pixels=new Int32Array(2400*1800).fill(-1)
     const layers=map.piezas.map(([key,x,y],i)=> {
-      const [cx,cy]=project(x-800,y-800,mode)
+      const [cx,cy]=project(x-748,y-716,mode)
       return {i,key,x,y,cx:Math.round(cx)+1200,cy:Math.round(cy)+900,z:cy}
     })
     const refs=layers.map(o=>o.key)
@@ -22,7 +22,7 @@ async function verificar(modos=[0,1,2]){
     let count=0
     for(const o of layers){
       const {key,x,y,cx,cy,i}=o
-      const mask=key==='puente' ? ['puente','puente','puente-45','puente-45-22'][mode] : key
+      const mask=map.proyecciones[key]?.[mode] ?? key
       const [u,v,w,h,ax,ay]=map.sprites[mask]
       const src=data, stride=info.width
       let total=0,covered=0

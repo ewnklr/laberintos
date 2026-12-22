@@ -12,14 +12,6 @@ const ELEVACION_BAJA := 22.0
 static func elevacion(vista: int) -> float:
 	return ELEVACION_BAJA if vista == Vista.BAJA else ELEVACION
 
-static func mascara(id: String, vista: int) -> String:
-	if id == "puente":
-		if vista == Vista.BAJA:
-			return "puente-45-22"
-		if vista == Vista.DIAGONAL:
-			return "puente-45"
-	return id
-
 static func giro(vista: int) -> float:
 	return 45.0 if vista in [Vista.DIAGONAL,Vista.BAJA] else 0.0
 

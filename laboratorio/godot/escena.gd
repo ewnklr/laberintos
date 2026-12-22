@@ -19,6 +19,7 @@ var centro := P.INICIO
 var objetivo := P.INICIO
 var datos: Dictionary
 var elementos: Array[Sprite3D] = []
+var nombres: Array[String] = []
 var apoyos: Array[Vector2] = []
 var tiempo := 0.0
 var animar := true
@@ -63,6 +64,11 @@ func _crear_suelos() -> void:
 	piso.material_override = tinte_3d
 	espacio.add_child(piso)
 
+func mascara(id: String) -> String:
+	if datos.proyecciones.has(id):
+		return datos.proyecciones[id][vista]
+	return id
+
 func _crear_objetos() -> void:
 	var bosque := Node2D.new()
 	bosque.y_sort_enabled = true
@@ -93,13 +99,12 @@ func _crear_objetos() -> void:
 		var tarjeta := Sprite3D.new()
 		tarjeta.texture = PIEZAS
 		tarjeta.region_enabled = true
-		tarjeta.region_rect = rect
-		tarjeta.offset = (rect.size * .5 - apoyo) * Vector2(1,-1)
 		tarjeta.pixel_size = 1.0
 		tarjeta.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		tarjeta.shaded = false
 		tarjeta.sorting_use_aabb_center = false
 		tarjeta.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		nombres.append(nombre)
 		elementos.append(tarjeta)
 		apoyos.append(p)
 		espacio.add_child(tarjeta)
@@ -117,6 +122,10 @@ func mostrar(modo: int) -> void:
 		# transparente del pie con el piso sin alterar el ancla proyectada.
 		var base := camara_3d.basis
 		for i in elementos.size():
+			var s: Array = datos.sprites[mascara(nombres[i])]
+			var rect := Rect2(s[0], s[1], s[2], s[3])
+			elementos[i].region_rect = rect
+			elementos[i].offset = (rect.size * .5 - Vector2(s[4], s[5])) * Vector2(1,-1)
 			var punto := apoyos[i]
 			var pos := Vector3(punto.x, 0, punto.y)
 			elementos[i].transform = Transform3D(base, pos + base.z * 74.0)
