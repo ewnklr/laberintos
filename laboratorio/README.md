@@ -26,9 +26,9 @@ El área de observación mide 736 × 480 píxeles lógicos. Si falta espacio se 
 
 - El suelo mide 1600 × 1600 unidades, una muestra de 50 × 50 casillas para comparar cámaras. Los tamaños de escenario definidos en el atlas se mantienen.
 - El norte corresponde a la dirección negativa del segundo eje. Para la vista 3D se rota el desplazamiento del suelo según el giro y se multiplica su segunda componente por el seno de la elevación. El desplazamiento por arrastre invierte esa transformación. En los bordes, el centro se limita al área que pueden mostrar ambas cámaras.
-- El jinete usa la pieza del atlas a 64 px hasta la coronilla y 96 px hasta el asta. Árboles, edificios y jinete son sprites orientados a cámara con un apoyo individual. Conservan el frente pintado cuando gira el mapa. El suelo 3D usa filtrado lineal para el escorzo y las figuras usan muestreo puntual sin mipmaps.
+- El jinete usa la pieza del atlas a 64 px hasta la coronilla y 96 px hasta el asta. Cada sprite se orienta a cámara y tiene su propio punto de apoyo. El jinete conserva el frente pintado. Los talleres y los árboles cambian de región según la proyección. El suelo 3D usa filtrado lineal para el escorzo y las figuras usan muestreo puntual sin mipmaps.
 - El puente es un modelo de 5770 triángulos con color por vértice. Su proyección frontal también sirve como sprite en la vista plana. Cada cámara 3D tiene su propia máscara para señalar el puente. Los huecos de los arcos dejan ver el río. Las sombras son capas precalculadas. Cambiar el ángulo no recalcula la luz.
-- [valle.json](godot/arte/valle.json) almacena la semilla, el lado del terreno, las regiones `[x, y, ancho, alto, apoyoX, apoyoY]` y las instancias `[tipo, x, y]`. El motor compone cada fotograma con esas piezas. El minimapa se genera por separado.
+- [valle.json](godot/arte/valle.json) almacena la semilla, el lado del terreno, las regiones `[x, y, ancho, alto, apoyoX, apoyoY]` y las instancias `[tipo, x, y]`. Para cada tipo con varias vistas, `proyecciones` identifica la región del plano, norte, diagonal a 30° y diagonal a 22°, en ese orden. El dibujo y la inspección consultan la misma región. El motor compone cada fotograma con esas piezas. El minimapa se genera por separado.
 
 ## Ejecutar y exportar
 
@@ -54,7 +54,11 @@ codesign --verify --deep --strict laboratorio/salida/Laberintos.app
 
 ## Reproducir el arte y evaluar
 
-La semilla 45271 produce 422 instancias y 36 regiones. [Sembrar](herramientas/sembrar.cjs) distribuye variantes de robles, abedules, pinos y renuevos en agrupaciones. Comprueba la separación del agua, los caminos y las siluetas prioritarias en las tres cámaras de referencia. La diagonal de 22° reutiliza todas las posiciones del sembrado original para observar la superposición al variar únicamente la elevación. Parte de la madera junto al puente y un depósito de ámbar en el norte quedan detrás de las copas. La prueba de visibilidad mide estos solapes por separado. Los puntos de referencia son fijos. La generación se hace antes de exportar. Se puede estudiar otra distribución cambiando la semilla del sembrado y volviendo a generar las texturas y las sombras.
+La semilla 45271 produce 422 instancias y 54 regiones. Las cuatro vistas comparten las posiciones y el tamaño del mapa. Las texturas se generan antes de exportar el proyecto.
+
+- [Edificios](herramientas/edificios.cjs) define el aserradero y el cobertizo en coordenadas locales. El origen es el centro del umbral. Para cada cámara 3D se proyectan los vértices de la estructura, las tejas, los tablones y la rueda con el mismo giro y elevación que el suelo. Se rasteriza a cuatro veces la resolución de destino y se reduce una vez. La vista plana conserva la ilustración original. La sombra 3D sigue la planta, los postes y la rueda.
+- [Botánica](herramientas/arboles/botanica.cjs) agrupa las hojas con una orientación e iluminación común por rama. [Proyección](herramientas/arboles/proyeccion.cjs) resuelve la cobertura del mismo ejemplar a 22° y 30°, elimina píxeles opacos aislados y cierra huecos de uno o dos píxeles dentro del follaje. El plano y el norte comparten la copa de 30°. Las doce variantes conservan el pie del tronco.
+- [Sembrado](herramientas/sembrar.cjs) excluye el agua, los caminos y los accesos. En el último paso comprueba la altura y anchura estimadas de cada copa en la diagonal baja. Si invade el centro de un recurso, un taller o un tajo, sustituye el árbol por un ejemplar joven de la misma especie en el mismo lugar. El cambio se aplica al mundo entero. Para evaluar otra distribución hay que cambiar la semilla y regenerar las texturas y las sombras.
 
 Las herramientas usan Node.js 24 y la dependencia Sharp del atlas. El paso opcional `--puente` requiere Blender 5.0.1, a través de `blender` en el PATH o de la variable `BLENDER`. Sin esa opción se conservan el GLB y las máscaras existentes.
 
@@ -66,7 +70,7 @@ godot --headless --path laboratorio/godot --import
 godot --headless --path laboratorio/godot --script ../pruebas/motor.gd
 ```
 
-Las pruebas validan la continuidad de los caminos, el área visible de las piezas principales, las dimensiones del atlas, el modelo, las cuatro proyecciones, su inversa, los bordes, las capas y los objetos identificables. En caso de cambiar el arte hay que volver a exportar antes del recorrido web.
+Las pruebas validan la continuidad de los caminos, el área visible de las piezas principales, las dimensiones del atlas, el modelo, las cuatro proyecciones, su inversa, los bordes, las capas y los objetos identificables. [Lectura](pruebas/lectura.test.cjs) mide el ángulo de las cumbreras sobre los píxeles finales. En diagonal, la pendiente esperada es el seno de la elevación y se toleran 2° de diferencia angular. Para las copas se cuenta la fracción de píxeles interiores cuya luminancia difiere más de 36 niveles de la mediana de sus ocho vecinos. El límite conjunto es 11 % en cada elevación. También se comprueban contraste, perforaciones y bordes. [Visibilidad](pruebas/visibilidad.cjs) calcula oclusiones a partir de las máscaras y del centro inicial. Cada taller y recurso de esta escena debe conservar al menos el 98 % visible en las cuatro cámaras. En caso de cambiar el arte hay que volver a exportar antes del recorrido web.
 
 Con Playwright disponible en Node.js y Chrome instalado, el siguiente recorrido sirve la exportación temporalmente en la interfaz local, ejercita los controles y deja las capturas fuera del repositorio.
 
@@ -74,6 +78,6 @@ Con Playwright disponible en Node.js y Chrome instalado, el siguiente recorrido 
 node laboratorio/pruebas/web.cjs laboratorio/salida/web
 ```
 
-El recorrido compara los píxeles de cada lado del separador con las vistas independientes, comprueba la nitidez en dos densidades y usa eventos de toque emulados en vertical y horizontal. El segundo argumento opcional elige una carpeta para las capturas.
+El recorrido compara los píxeles de cada lado del separador con las vistas independientes, señala la rueda del aserradero y los techos de los dos cobertizos tras arrastrar el mapa, comprueba la nitidez en dos densidades y usa eventos de toque emulados en vertical y horizontal. El segundo argumento opcional elige una carpeta para las capturas.
 
 La distribución incluye las licencias de [Godot](godot/licencias/Godot-LICENSE.txt) y de la fuente [Alegreya](godot/licencias/OFL.txt).

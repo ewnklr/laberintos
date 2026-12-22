@@ -205,7 +205,7 @@ func inspeccionar(p: Vector2) -> void:
 		var delta := P.proyectar(apoyo-lado.centro,lado.vista)
 		if delta.y<mayor:
 			continue
-		var mascara := P.mascara(id,lado.vista)
+		var mascara := lado.mascara(id)
 		var s: Array = juego.datos.sprites[mascara]
 		var local := (rel-delta.round()+Vector2(s[4],s[5])).floor()
 		if not Rect2(0,0,s[2],s[3]).has_point(local):

@@ -112,14 +112,14 @@ function water(x,y,d){
   const t=x+noise(y,50,21)*2
   const z=y+drift*.64-x*.028
   const edge=ramp(1,18,d),pool=noise(t+500,y,56,58)
-  const wave=noise(t,z,10,3.1)*.63+noise(t,z,7.5,1.6)*.41+noise(t,z,3.1,1.1)*.38
-  const grain=jitter()*18
+  const wave=noise(t,z,10,3.1)*.63+noise(t,z,7.5,1.6)*.36+noise(t,z,3.1,1.1)*.22
+  const grain=jitter()*8
   const patch=noise(t,z,25,9)
   const hue=15*pool+12*patch
   const depth=(edge-1)*(x<rio[y]?53:31)+hue
   const crest=ramp(.35,.84,wave+.16*patch-.16)
-  const shimmer=137*crest+42*max(0,wave)+grain
-  const sweep=ramp(.62,.88,noise(t+453,z,6,1)+.45*wave+.14*pool)*rand()*112
+  const shimmer=111*crest+33*max(0,wave)+grain
+  const sweep=ramp(.62,.88,noise(t+453,z,6,1)+.45*wave+.14*pool)*rand()*73
   const lumin=depth+30*wave+shimmer*.66+sweep
   write(3*(x+y*size), 3+shimmer+depth*.13+sweep*.88, 85+lumin, 106+lumin+8*pool-9*patch)
 }
@@ -139,16 +139,18 @@ function world(pasto,w,h){
     const soil=noise(x,y,3.2,2.3)
     const pebble=jitter()
     const shadow=(1-ramp(0,26,d))
-    const green=shadow*17 + mid*8+low*14+high*3
+    const green=shadow*17 + mid*7+low*13+high*3
     const hay=ramp(.26,.77,-.54*low+.53*mid+.48*high+.17*soil)
     const rain=ramp(.13,.87,noise(x+56,y,123,84)-mid*.17+high*.23+soil*.25)
     const grassland=noise(x,y+42,50,35)*6+hay*5-rain*15-16*(1-ramp(8,59,d))
-    const value=soil*11+pebble*13+low*7+mid*5+high*6
-    let r=pasto[tex]*1.06-18+value-green+hay*4+grassland
-    let g=pasto[tex+1]*1.28-48+value*.81-green*.31-hay*10+grassland
-    let b=12+value*.44-green*.2+soil*10+pebble*5+hay*23+rain*9
+    const value=soil*4+pebble*4+low*8+mid*7+high*6
+    // El tapiz comparte tonos entre briznas. Reservar los acentos puntuales
+    // para los grupos de flores y las piedras de la orilla.
+    let r=96+(pasto[tex]-126)*.52+value-green+hay*12+grassland
+    let g=113+(pasto[tex+1]-131)*.69+value*.81-green*.31-hay*8+grassland
+    let b=27+value*.39-green*.17+soil*6+pebble*2+hay*16+rain*13
     if(d<18){
-      const grit=pebble*31+high*11+soil*19
+      const grit=pebble*19+high*11+soil*15
       const dirt=ramp(14,3,d+soil*3+mid*4+high*3)
       const ledge=ramp(6,0,d+high)
       const light=grit+high*12-ledge*45
@@ -172,7 +174,7 @@ function world(pasto,w,h){
       const ridge= -57*bell(rut/1.07) +22*bell((rut-1.27)/1.18) +18*bell((rut+1.23)/1.35)
         -26*bell((v-10.3-wear)/.8)+16*bell((v-9.1-wear*.78)/1.05)
         -21*bell((v-2.86+wear)/.76) -7*bell((v-.2)/1.3)
-      const value=tracks*ridge+mid*7+low*4+high*11+pebble*31+soil*15-15*ramp(6,12,v)
+      const value=tracks*ridge+mid*7+low*4+high*10+pebble*21+soil*11-15*ramp(6,12,v)
       r=lerp(r,213+value*1.09,ink)
       g=lerp(g,155+value,ink)
       b=lerp(b,80+value*.83,ink)
@@ -221,7 +223,7 @@ function stone(x,y,r,wet=false,moss=false){
       else if(crack<.09) intensity=-24-22*v
       else if(crack<.41) intensity=13-12*u-29*v
       else intensity=-22-24*u-14*v
-      intensity+=jitter()*31+noise(i,j,1.23)*12-35*ramp(.08,.6,v)
+      intensity+=jitter()*22+noise(i,j,1.23)*12-35*ramp(.08,.6,v)
       let color=add(palette,intensity,intensity*.95,intensity*.87)
       if(moss && v>-.25 && noise(i+20,j,2)+v*.63>.65) color=mix(color,[106,113,21],.65)
       if(wet && v>.24)color=mix(color,[33,45,42],ramp(.24,.65,v)*.51)
@@ -276,20 +278,20 @@ function grass(x,y,r,reeds=false){
 
 const petals=[[255,222,177],[246,199,19],[244,236,214],[227,77,36],[175,139,218],[232,121,152]]
 function flowers(x,y,r,type){
-  const color=petals[type]
+  const color=mix([106,111,42],petals[type],.71)
   const shade=mix([42,22,5],color,.32)
   for(let i=0;i<r*1.56;i++){
     const xx=round(x+jitter()*r), yy=round(y+jitter()*r*.59)
     if(!inside(xx,yy) || distBank(xx,yy)<0 || distRoad(xx,yy)<10) continue
     const h=1+rand()*3
-    const tint=add(color,jitter()*34)
-    if(rand()>.48)stroke(xx+1,yy+1,xx+1,yy+h,dark,.77)
+    const tint=add(color,jitter()*26)
+    if(rand()>.48)stroke(xx+1,yy+1,xx+1,yy+h,dark,.48)
     if(rand()>.38)pixel(xx-1,yy+1,[133,134,19])
-    pixel(xx+1,yy,shade,.8);pixel(xx,yy+1,shade)
+    pixel(xx+1,yy,shade,.72);pixel(xx,yy+1,shade,.83)
     pixel(xx,yy,tint)
     if(rand()>.54){
-      pixel(xx-1,yy,mix(tint,[255,248,122],.32))
-      pixel(xx,yy-1,add(tint,25))
+      pixel(xx-1,yy,mix(tint,[247,230,135],.17))
+      pixel(xx,yy-1,add(tint,13))
       pixel(xx-1,yy+1,mix(tint,[191,89,11],.45))
     }
   }
@@ -336,7 +338,7 @@ function decorate(){
       clusters.push([x,y,()=>grass(x,y,h)])
     }
   }
-  for(let i=0;i<47000;i++){
+  for(let i=0;i<19000;i++){
     const x=floor(rand()*size), y=floor(rand()*size)
     if(distBank(x,y)<1) continue
     const d=distRoad(x,y)
@@ -347,17 +349,17 @@ function decorate(){
     if(d<17 && rand()>.65) chip(x,y,false)
     else if(d<24 && rand()>.65) grass(x,y,rand()*3+1.8)
     else if(d>13){
-      const yellow=rand()>.52
-      const c=yellow?[233,192,45]:[120,141,11]
+      const yellow=rand()>.75
+      const c=yellow?[209,176,65]:[125,146,30]
       const dd=rand()
-      pixel(x+1,y+1,dark,.35+dd*.3)
-      pixel(x,y,c,.37+dd*.47)
+      pixel(x+1,y+1,dark,.19+dd*.21)
+      pixel(x,y,c,.26+dd*.35)
       if(rand()>.61)pixel(x-1,y+1,c,.57)
       if(yellow && rand()>.83){
         for(let k=0;k<3;k++){
           const u=round(x+jitter()*5),v=round(y+jitter()*3)
-          pixel(u,v+1,[68,46,1],.6);pixel(u,v,[245,207,61],.79)
-          if(rand()>.58)pixel(u-1,v,[255,221,74],.72)
+          pixel(u,v+1,[68,46,1],.49);pixel(u,v,[225,181,65],.59)
+          if(rand()>.58)pixel(u-1,v,[245,201,79],.57)
         }
       }
     }
@@ -415,7 +417,7 @@ function decorate(){
   }
   clusters.sort((a,b)=>a[1]-b[1]).forEach(site=>site[2]())
   // Separar el borde de rodadura con grava y semillas claras.
-  for(let i=0;i<7350;i++){
+  for(let i=0;i<3950;i++){
     const x=floor(rand()*size), y=floor(rand()*size),d=distRoad(x,y)
     if(distBank(x,y)<9 || d<11) continue
     if(d<20){

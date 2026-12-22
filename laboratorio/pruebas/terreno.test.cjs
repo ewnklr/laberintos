@@ -39,3 +39,22 @@ test('Escala y continuidad de las calzadas hasta las dos orillas',async()=>{
     assert(r<g&&r<b)
   }
 })
+
+test('La pradera conserva volumen sin competir con las copas por contraste',async()=>{
+  const textura=sharp(join(__dirname,'../godot/arte/suelo.png')).removeAlpha()
+  for(const [left,top] of [[637,915],[903,825],[643,629]]){
+    const n=40
+    const data=await textura.clone().extract({left,top,width:n,height:n}).raw().toBuffer()
+    const y=i=>.21*data[3*i]+.72*data[3*i+1]+.07*data[3*i+2]
+    let ruido=0
+    const intensidades=[]
+    for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++){
+      const q=i+j*n
+      intensidades.push(y(q))
+      ruido+=Math.abs(y(q)-(y(q-1)+y(q+1)+y(q-n)+y(q+n))*.25)
+    }
+    intensidades.sort((a,b)=>a-b)
+    assert(ruido/intensidades.length<12,'Textura de alta frecuencia en '+[left,top])
+    assert(intensidades.at(-72)-intensidades[72]>28,'Pradera sin variación tonal')
+  }
+})

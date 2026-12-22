@@ -32,16 +32,23 @@ func pruebas() -> void:
 	comprobar(P.proyectar(Vector2(32,0),2).is_equal_approx(Vector2(22.627417,11.313708)),"Rombo")
 	comprobar(j.vista==P.Vista.BAJA and lab.previa==P.Vista.DIAGONAL, "Arranque con las dos diagonales")
 	comprobar(P.proyectar(Vector2(32,0),3).is_equal_approx(Vector2(22.627417,8.47638)), "Rombo a 22 grados")
-	comprobar(P.mascara("puente",3)=="puente-45-22", "Silueta de la malla a 22 grados")
-	comprobar(P.mascara("puente",2)=="puente-45", "Silueta de la malla a 30 grados")
+	comprobar(j.mascara("puente")=="puente-45-22", "Silueta de la malla a 22 grados")
 	lab.accion(lab.Accion.COMPARAR)
-	comprobar(lab.otra.vista==2 and j.vista==3, "Comparación inicial de la inclinación")
+	comprobar(lab.otra.vista==2 and j.vista==3 and lab.otra.mascara("puente")=="puente-45", "Comparación inicial de la inclinación")
 	lab.accion(lab.Accion.COMPARAR)
 	for m in 4:
 		lab.accion(m)
 		await process_frame
 		if m > 0:
 			comprobar(j.camara_3d.rotation_degrees.is_equal_approx(Vector3(-22 if m==3 else -30,45 if m>=2 else 0,0)), "Ángulos de la cámara")
+			for clave: String in ["aserradero","cobertizo","r1","a2","p3","j1"]:
+				var id: String = j.mascara(clave)
+				var sufijo: String = ["","-norte","-45","-45-22"][m] if clave in ["aserradero","cobertizo"] else ("-22" if m==3 else "")
+				comprobar(id==clave+sufijo,"Proyección de %s en modo %s" % [clave,m])
+				var ficha: Array = j.datos.sprites[id]
+				var tarjeta: Sprite3D = j.elementos[j.nombres.find(clave)]
+				comprobar(tarjeta.region_rect==Rect2(ficha[0],ficha[1],ficha[2],ficha[3]),"Máscara y dibujo de "+id)
+				comprobar(tarjeta.offset==(tarjeta.region_rect.size*.5-Vector2(ficha[4],ficha[5]))*Vector2(1,-1),"Apoyo de "+id)
 		comprobar(j.centro==P.INICIO, "Cambiar de vista conserva el centro")
 		comprobar(j.mundo.visible==(m==0) and j.espacio.visible==(m!=0),"Árbol visible")
 		for pos: Vector2 in [Vector2(688,816),Vector2(800,800),Vector2(1200,110),Vector2(980,455)]:
@@ -58,7 +65,7 @@ func pruebas() -> void:
 				for punto in P.esquinas(P.limitar(destino,vista,m),vista,m):
 					comprobar(punto.x>=-.001 and punto.y>=-.001 and punto.x<=1600.001 and punto.y<=1600.001,"Contención del mapa")
 		for clave: String in ["jinete","aserradero","ambar","mineral","oro","madera","provisiones","desfiladero","puente"]:
-			var id := P.mascara(clave,m)
+			var id: String = j.mascara(clave)
 			var ficha: Array = j.datos.sprites[id]
 			var hallado := false
 			for item: Array in j.datos.piezas:
@@ -74,6 +81,35 @@ func pruebas() -> void:
 						break
 				break
 			comprobar(hallado,"Objeto inspeccionable %s en vista %s" % [clave,m])
+		# Los dos cobertizos requieren desplazar la cámara para ver la pieza completa.
+		# Inspeccionar también partes del techo que antes quedaban fuera de la máscara.
+		for item: Array in j.datos.piezas:
+			var tipo: String = item[0]
+			if tipo not in ["aserradero","cobertizo"]:
+				continue
+			var pie := Vector2(item[1],item[2])
+			j.enfocar(pie)
+			var centro: Vector2 = lab.pantalla.get_center()+P.proyectar(pie-j.centro,m).round()
+			var dibujo: Array = j.datos.sprites[j.mascara(tipo)]
+			var plano: Array = j.datos.sprites[tipo]
+			var cubierto := false
+			for y in range(1,int(dibujo[3])):
+				for x in range(1,int(dibujo[2]),3):
+					var d := Vector2(x-dibujo[4],y-dibujo[5])
+					if lab.pixeles.get_pixel(int(dibujo[0]+x),int(dibujo[1]+y)).a<.9:
+						continue
+					var antes := d+Vector2(plano[4],plano[5])
+					if m>0 and Rect2(0,0,plano[2],plano[3]).has_point(antes):
+						if lab.pixeles.get_pixel(int(plano[0]+antes.x),int(plano[1]+antes.y)).a>=.25:
+							continue
+					lab.inspeccionar(centro+d)
+					if lab.destacado==lab.NOMBRES[tipo] and lab.coordenada==pie:
+						cubierto = true
+						break
+				if cubierto:
+					break
+			comprobar(cubierto,"Silueta seleccionable de %s en %s, vista %s" % [tipo,pie,m])
+		lab.accion(lab.Accion.CENTRAR)
 		j.desplazar(Vector2(-6,12))
 		comprobar(P.proyectar(j.centro-P.INICIO,m).distance_to(Vector2(-6,12))<.001,"Arrastre")
 		lab.accion(lab.Accion.CENTRAR)

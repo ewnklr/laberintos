@@ -10,6 +10,13 @@ const dir=path.join(__dirname,'../godot/arte')
 const file=name=>path.join(dir,name)
 const atlas=name=>path.join(__dirname,'../../web/estudios',name+'.png')
 const trees=require('./arboles/tipos.json')
+const {edificio,dimensiones}=require('./edificios.cjs')
+// Los cuatro índices siguen el orden de Vista en Godot. Render, inspección y
+// prueba de oclusiones comparten el mismo nombre de región en cada vista.
+const proyecciones={puente:['puente','puente','puente-45','puente-45-22']}
+const talleres=Object.keys(dimensiones)
+for(const k of talleres)proyecciones[k]=[k,k+'-norte',k+'-45',k+'-45-22']
+for(const k of Object.keys(trees))proyecciones[k]=[k,k,k,k+'-22']
 const catalog={...require('../../series/piezas.json'),...require('../../series/bosque.json')}
 const make=(image,name)=>image.withMetadata({density:96,orientation:1}).png().toFile(file(name+'.png'))
 const seeds=scatter()
@@ -31,7 +38,9 @@ async function resource([left,top,width,height,target]){
   return [await sharp(p,{raw:info}).png().toBuffer(),Math.round(target/2),info.height-3]
 }
 async function sprite(k){
-  if (trees[k])return [path.join(__dirname,'arboles/sprites/'+k+'-30.png'),96,164]
+  const [nombre,sufijo]=k.split('-')
+  if(trees[nombre])return [path.join(__dirname,'arboles/sprites/'+nombre+'-'+(sufijo||30)+'.png'),96,164]
+  if(talleres.includes(nombre)&&sufijo)return edificio(nombre,k.endsWith('-22')?22:30,sufijo==='norte'?0:45)
   if (goods[k]) return resource(goods[k])
   if (k==='puente-45'||k==='puente-45-22')return [file(k+'.png'),96,80]
   if (k==='puente')return [file('puente.png'),96,80]
@@ -63,11 +72,27 @@ function cast(d,k,x,y) {
     deposit(x+Math.round(dx*(plant?.79:.94)+dy*drift),y+Math.round(dy*.21+dx*.075),strength*255*a)
   }
 }
+// La entrada está en (0,0). La sombra de contacto recorre la planta
+// completa, también al mirar la fachada desde el norte.
+function apoyoEdificio(k,x,y){
+  const [a,f,h]=dimensiones[k]
+  const molino=k==='aserradero'
+  for(let j=-f-6;j<=h*.3+8;j++)for(let i=-a-6;i<=a+h*.4+7;i++){
+    const planta=Math.abs(i)<=a+3&&j>=-f-3&&j<=3
+    const lateral=molino&&i>=a&&i<=a+24&&j>=-61&&j<=-17
+    const rampa=molino&&i>=-24&&i<=8&&j>=0&&j<=26
+    const sombra=i>=-a+8&&i<=a+h*.36&&j>=-f+10&&j<=h*.21
+    const poste=Math.abs(Math.abs(i)-a)<6 && Math.min(Math.abs(j),Math.abs(j+f))<6
+    const rueda=molino&&i>=a&&i<=a+24&&Math.abs(j+39)<7
+    deposit(x+i,y+j,poste||rueda?211:planta||rampa?156:lateral?112:sombra?77:0)
+  }
+}
+
 async function materialize(){
   const all={},sheets=[]
   const width=1024
   let left=3,top=3,line=0
-  for(const key of [...new Set([...seeds.map(a=>a[0]),'puente-45','puente-45-22'])].sort()){
+  for(const key of [...new Set([...seeds.map(a=>a[0]),...Object.values(proyecciones).flat()])].sort()){
     const [input,px,py]=await sprite(key)
     const {data:pixels,info}=await sharp(input).ensureAlpha().trim({threshold:1}).raw().toBuffer({resolveWithObject:true})
     const w=info.width,h=info.height,ax=px+info.trimOffsetLeft,ay=py+info.trimOffsetTop
@@ -81,14 +106,21 @@ async function materialize(){
   await make(sharp({create:{width,height:top+line+3,channels:4,background:'#0000'}}).composite(sheets),'piezas')
   const recipes={}
   for(const [name,{rect}] of Object.entries(all))recipes[name]=rect
-  fs.writeFileSync(file('valle.json'),JSON.stringify({semilla:SEED,ancho:1600,sprites:recipes,piezas:seeds},null,0)+'\n')
-  for (const [key,x,y] of seeds)if(key!=='puente')cast(all[key],key,x,y)
-  const soft=await sharp(dirt,{raw:{width:1600,height:1600,channels:1}}).blur(1.4).greyscale().raw().toBuffer()
-  const shadows=Buffer.alloc(1600*1600*4)
-  for(let i=0;i<soft.length;i++){
-    shadows[4*i]=28;shadows[4*i+1]=22;shadows[4*i+2]=7;shadows[4*i+3]=soft[i]
-  }
+  fs.writeFileSync(file('valle.json'),JSON.stringify({semilla:SEED,ancho:1600,sprites:recipes,proyecciones,piezas:seeds},null,0)+'\n')
+  for(const [key,x,y] of seeds)if(key!=='puente'&&!talleres.includes(key))cast(all[key],key,x,y)
+  const comun=Buffer.from(dirt)
   for(const suffix of ['2d','3d']){
+    comun.copy(dirt)
+    for(const [k,x,y] of seeds){
+      if(!talleres.includes(k))continue
+      if(suffix==='2d')cast(all[k],k,x,y)
+      else apoyoEdificio(k,x,y)
+    }
+    const soft=await sharp(dirt,{raw:{width:1600,height:1600,channels:1}}).blur(1.4).greyscale().raw().toBuffer()
+    const shadows=Buffer.alloc(1600*1600*4)
+    for(let i=0;i<soft.length;i++){
+      shadows[4*i]=28;shadows[4*i+1]=22;shadows[4*i+2]=7;shadows[4*i+3]=soft[i]
+    }
     const sheet=sharp(shadows,{raw:{width:1600,height:1600,channels:4}})
     await make(sheet.composite([{input:file('sombra-'+suffix+'.png'),left:704,top:720}]),'sombras-'+suffix)
   }

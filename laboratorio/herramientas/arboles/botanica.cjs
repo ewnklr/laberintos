@@ -62,27 +62,29 @@ function line(a,b,ra,rb,warp=.095){
  path.push(q)
  wood(path)
 }
-function leaves(C,S,warm){
+function leaves(C,S,warm,droop=false){
  const B=round(S[0]*S[1]*S[2]*.17)
- let count=0
  for(let i=0;i<B;i++){
    const av=vec(),u=rng()**.38
    const d=av.map((a,j)=>a*S[j]*u)
    const pos=sum(C,d)
    if(pos[2]<0)continue
-   const normal=unit(sum(av,per(vec(),.68)))
-   const tone=r(.53,1.04)*(1+av[2]*.12)
-   const s=r(.42,1.13)
+   // Una ramita comparte orientación, valor y color. Los brotes cortos
+   // describen su contorno sin convertir cada hoja en un reflejo.
+   const normal=unit(sum([av[0],av[1],av[2]*1.15+.23],per(vec(),.30)))
+   const tone=r(.84,1.07)*(1+av[2]*.046)
+   const s=r(.84,1.13)*(droop ? .76 : 1)
    for(let b=0;b<5;b++){
-      let offset=vec();offset[2]=offset[2]*.7+.32
-      let xy=sum(pos,per(offset,r(.2,1.81)))
-      const N=unit(sum(sum(normal,per(offset,.83)),[0,0,r(-.32,1.05)]))
-      let col=tone*r(.63,1.3)
-      const rad=s*r(.45,.86)
-      put(xy,rad,N,1,col,warm+.12*jitter())
-      put(sum(xy,per(offset,.75)),rad*.78,N,1,col*1.22,warm+.12*jitter())
+      const offset=vec()
+      offset[2]=droop ? offset[2]-.23 : offset[2]*.7+.32
+      const xy=sum(pos,per(offset,r(.19,droop ? 1.02 : 1.51)))
+      const N=unit(sum(sum(normal,per(offset,.21)),[0,0,r(-.16,.23)]))
+      const col=tone*r(.947,1.028)
+      const rad=s*r(.70,1.10)
+      put(xy,rad,N,1,col,warm+.047*jitter())
+      put(sum(xy,per(offset,.64)),rad*.77,N,1,col*1.04,warm+.047*jitter())
    }
-   if(u<.8)put(pos,s*1.46,normal,1,.52*tone,warm)
+   put(pos,s*1.85,normal,1,.86*tone,warm)
  }
 }
 function bough(bud,rx,ry,rz,warm){
@@ -172,17 +174,19 @@ function pino(){
       const drop=r(.49,1.35)*size
       const b=[forward*ex-dv*ey,forward*ey+dv*ex,-drop]
       const spread=unit([-b[1],b[0],0])
-      const sat0=tone*r(.79,1.07)
+      // Las acículas forman abanicos. Cada hilera se oscurece al caer.
+      const sat0=(.69+tone*.35)*r(.86,1.05)
+      const normal=unit([ex+spread[0]*side*.6,ey+spread[1]*side*.6,.80])
       const n=round(size*2.9)+5
       for(let j=0;j<=n;j++){
         let t0=j/n
         let tip=sum(junction,per(b,t0));tip[2]+=sin(t0*PI)*size*.17
         const side2=j%2===0?-1:1
         let shoot=sum(per(spread,side2*r(.56,1.71)),[ex*.78,ey*.78,r(-.69,1.27)+t*.53])
-        const leaf=unit([r(-.6,.6)+.31*ex,r(-.6,.6)+.31*ey,jitter()*.45+.56])
-        const g=(.85+.31*jitter())*sat0
-        put(tip,.57,leaf,1,g*.63,tone)
-        for(let f=1;f<=3;f++)put(sum(tip,per(shoot,f/3)),r(.33,.67),leaf,1,g*(.84+f*.081),tone)
+        const leaf=unit(sum(normal,[r(-.13,.13),r(-.13,.13),jitter()*.13]))
+        const g=(.995+.085*jitter()-.26*t0+.04*t)*sat0
+        put(tip,1.04,leaf,1,g*.80,tone)
+        for(let f=1;f<=3;f++)put(sum(tip,per(shoot,f/3)),r(.60,.86),leaf,1,g*(.90+f*.041),tone)
       }
     }
  }
@@ -235,7 +239,7 @@ function abedul(){
        line(z,endtip,.36,.115,.06)
        for(let j=0;j<7;j++){
          const pos=mix(dp,endtip,j/7)
-         leaves(pos,[2.84-j*.23,2.6-j*.19,2.96-j*.12],tint-.1)
+         leaves(pos,[2.84-j*.23,2.6-j*.19,2.96-j*.12],tint-.1,true)
        }
      }
    }
