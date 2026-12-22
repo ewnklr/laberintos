@@ -17,7 +17,7 @@ if (process.argv.includes('--puente')) {
     '--python', join(puente,'puente.py')
   ], {cwd:puente, stdio:'inherit'})
   for (const script of ['terminar','apoyar','comprobar']) ejecutar('puente/'+script)
-  for (const file of ['puente.glb','puente.png','puente-45.png','sombra-2d.png','sombra-3d.png']) {
+  for (const file of ['puente.glb','puente.png','puente-45.png','puente-45-22.png','sombra-2d.png','sombra-3d.png']) {
     fs.copyFileSync(join(puente,file),join(destino,file))
   }
 }

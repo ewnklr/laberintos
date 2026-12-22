@@ -354,14 +354,14 @@ def render():
     camera = bpy.data.objects.new("Cámara", cam)
     scene.collection.objects.link(camera)
     scene.camera = camera
-    theta = math.radians(30)
-    focus = Vector((0, 0, 16 / math.cos(theta)))
-    for angle in (0, 45):
+    for angle, elev, name in ((0, 30, "0"), (45, 30, "45"), (45, 22, "45-22")):
+        theta = math.radians(elev)
+        focus = Vector((0, 0, 16 / math.cos(theta)))
         yaw = math.radians(angle)
         camera.location = focus + Vector((math.sin(yaw) * math.cos(theta),
                                           -math.cos(yaw) * math.cos(theta), math.sin(theta))) * 350
         camera.rotation_euler = (math.pi / 2 - theta, 0, yaw)
-        scene.render.filepath = str(OUT / f"render-{angle}.png")
+        scene.render.filepath = str(OUT / f"render-{name}.png")
         bpy.ops.render.render(write_still=True)
 
 

@@ -1,5 +1,5 @@
 'use strict'
-// Control de cobertura por píxel con las dos máscaras de la malla de Blender.
+// Control de cobertura por píxel con las tres máscaras de la malla de Blender.
 const {join}=require('node:path')
 const assert=require('node:assert/strict')
 const sharp=require('../../series/node_modules/sharp')
@@ -8,10 +8,10 @@ const map=require('../godot/arte/valle.json')
 const images=join(__dirname,'../godot/arte')
 const important=new Set(['oro','ambar','mineral','provisiones','madera','aserradero','jinete','puente','desfiladero'])
 
-async function verificar(){
+async function verificar(modos=[0,1,2]){
   const {data,info}=await sharp(join(images,'piezas.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true})
   const issues=[]
-  for(let mode=0;mode<3;mode++){
+  for(const mode of modos){
     const pixels=new Int32Array(2400*1800).fill(-1)
     const layers=map.piezas.map(([key,x,y],i)=> {
       const [cx,cy]=project(x-800,y-800,mode)
@@ -22,7 +22,7 @@ async function verificar(){
     let count=0
     for(const o of layers){
       const {key,x,y,cx,cy,i}=o
-      const mask=key==='puente'&&mode===2?'puente-45':key
+      const mask=key==='puente' ? ['puente','puente','puente-45','puente-45-22'][mode] : key
       const [u,v,w,h,ax,ay]=map.sprites[mask]
       const src=data, stride=info.width
       let total=0,covered=0
@@ -45,4 +45,7 @@ async function verificar(){
   return issues
 }
 module.exports={verificar}
-if(require.main===module)verificar().then(issues=>{console.log(issues);assert.deepEqual(issues,[])})
+if(require.main===module)Promise.all([verificar(),verificar([3])]).then(([base,baja])=>{
+  console.log({base,diagonal22:baja})
+  assert.deepEqual(base,[])
+})

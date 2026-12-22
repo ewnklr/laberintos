@@ -1,6 +1,8 @@
 extends "res://interfaz.gd"
 
-# Laboratorio de tres vistas del mismo valle, con enlace ?variant=A, B o C.
+# Una letra estable por cámara, también para los enlaces web.
+const VARIANTES := "ABCD"
+enum Accion {GRILLA = 4, SOMBRAS, REFLEJOS, CENTRAR, COMPARAR}
 const Escena = preload("res://escena.gd")
 const NOMBRES := {
 	"puente":"Puente de piedra", "jinete":"Jinete", "aserradero":"Aserradero",
@@ -42,12 +44,12 @@ func _ready() -> void:
 		get_window().size_changed.connect(ajustar_densidad)
 	add_child(juego)
 	pixeles = Escena.PIEZAS.get_image()
-	for i in 8:
+	for i in ATAJO.size():
 		var boton := Button.new()
 		boton.flat = true
 		boton.focus_mode = Control.FOCUS_ALL
 		boton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		boton.accessibility_name = (RECTO[i] if i<3 else CONTROL[i-3]) if i<7 else "Comparar"
+		boton.accessibility_name = (RECTO[i] if i<RECTO.size() else CONTROL[i-RECTO.size()]) if i<Accion.COMPARAR else "Comparar"
 		boton.accessibility_description = AYUDA[i]
 		boton.tooltip_text = AYUDA[i] + "  [" + ATAJO[i] + "]"
 		for estilo in ["normal","hover","pressed","focus","hover_pressed","disabled"]:
@@ -61,9 +63,16 @@ func _ready() -> void:
 		botones.append(boton)
 	resized.connect(ajustar)
 	ajustar()
+	var inicial: int = P.Vista.BAJA
 	if OS.has_feature("web"):
-		var ruta := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('variant') || 'A'"))
-		accion(maxi(0,["A","B","C"].find(ruta.to_upper())))
+		var ruta := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('variant') || 'D'")).to_upper()
+		if ruta.length()==1 and VARIANTES.contains(ruta):
+			inicial = VARIANTES.find(ruta)
+	accion(inicial)
+	if inicial == P.Vista.BAJA:
+		previa = P.Vista.DIAGONAL
+	elif inicial == P.Vista.DIAGONAL:
+		previa = P.Vista.BAJA
 	print("Escenas listas ",juego.datos.piezas.size())
 
 func ajustar_densidad() -> void:
@@ -83,8 +92,8 @@ func ajustar() -> void:
 	juego.size = Vector2i(pantalla.size)
 	juego.encuadrar()
 	sincronizar()
-	for i in 8:
-		var r := (fichas[i] if i<3 else acciones[i-3]) if i<7 else comparar
+	for i in ATAJO.size():
+		var r := (fichas[i] if i<RECTO.size() else acciones[i-RECTO.size()]) if i<Accion.COMPARAR else comparar
 		botones[i].position = r.position
 		botones[i].size = r.size
 	limpiar()
@@ -124,26 +133,32 @@ func limpiar() -> void:
 func posicionar_separador() -> void:
 	# Conservar completo el cruce del río incluso al girar el dispositivo.
 	divisor_manual = false
-	divisor = minf(.5 + 135.0 / pantalla.size.x,.89)
+	var margen := 135.0
+	if P.giro(previa) == 45 and P.giro(juego.vista) == 45:
+		# Las dos diagonales ocupan menos ancho al este del cruce.
+		margen = clampf(.18 * pantalla.size.x, 56.0, 135.0)
+	divisor = minf(.5 + margen / pantalla.size.x,.89)
 
 func accion(i: int) -> void:
 	limpiar()
-	if i in [0,1,2]:
+	if i >= 0 and i < RECTO.size():
 		if i != juego.vista and (not otra or i==otra.vista):
 			previa = juego.vista
 		juego.mostrar(i)
+		if otra and not divisor_manual:
+			posicionar_separador()
 		if OS.has_feature("web"):
-			var clave := "ABC".substr(i,1)
+			var clave := VARIANTES.substr(i,1)
 			JavaScriptBridge.eval("(()=>{const u=new URL(location.href);u.searchParams.set('variant','"+clave+"');history.replaceState(null,'',u)})()")
-	elif i == 3:
+	elif i == Accion.GRILLA:
 		juego.grilla = not juego.grilla
-	elif i == 4:
+	elif i == Accion.SOMBRAS:
 		juego.sombra = not juego.sombra
-	elif i == 5:
+	elif i == Accion.REFLEJOS:
 		juego.animar = not juego.animar
-	elif i == 6:
+	elif i == Accion.CENTRAR:
 		juego.enfocar(P.INICIO)
-	elif i == 7:
+	elif i == Accion.COMPARAR:
 		separando = false
 		if otra:
 			otra.queue_free()
@@ -190,7 +205,7 @@ func inspeccionar(p: Vector2) -> void:
 		var delta := P.proyectar(apoyo-lado.centro,lado.vista)
 		if delta.y<mayor:
 			continue
-		var mascara := "puente-45" if id=="puente" and lado.vista==2 else id
+		var mascara := P.mascara(id,lado.vista)
 		var s: Array = juego.datos.sprites[mascara]
 		var local := (rel-delta.round()+Vector2(s[4],s[5])).floor()
 		if not Rect2(0,0,s[2],s[3]).has_point(local):
@@ -218,19 +233,19 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed:
 		if e.ctrl_pressed or e.meta_pressed or e.alt_pressed:
 			return
-		var orden := [KEY_1,KEY_2,KEY_3,KEY_G,KEY_S,KEY_A,KEY_C,KEY_V].find(e.keycode)
+		var orden := [KEY_1,KEY_2,KEY_3,KEY_4,KEY_G,KEY_S,KEY_A,KEY_C,KEY_V].find(e.keycode)
 		if e.keycode==KEY_LEFT or e.keycode==KEY_RIGHT:
-			orden = posmod(juego.vista+(1 if e.keycode==KEY_RIGHT else -1),3)
+			orden = posmod(juego.vista+(1 if e.keycode==KEY_RIGHT else -1),RECTO.size())
 		if orden >= 0:
 			if not e.echo:
 				accion(orden)
 			get_viewport().set_input_as_handled()
 		elif e.keycode==KEY_ESCAPE:
 			if otra:
-				accion(7)
+				accion(Accion.COMPARAR)
 			limpiar()
 		elif e.keycode==KEY_HOME:
-			accion(6)
+			accion(Accion.CENTRAR)
 	if e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT:
 		if e.pressed:
 			arrastre = pantalla.has_point(e.position)

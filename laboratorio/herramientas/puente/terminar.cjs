@@ -33,7 +33,7 @@ const triangles = info.accessors[surface.indices].count / 3
 assert(triangles > 0 && triangles < 7000)
 console.log('Geometría verificada', {triangles, box: [position.min, position.max]})
 async function publish(angle) {
-  const name = angle === 0 ? 'puente.png' : 'puente-45.png'
+  const name = angle === 0 ? 'puente.png' : 'puente-' + angle + '.png'
   const src = file('render-' + angle + '.png')
   // Descartar las marcas variables de fecha y tiempo de render de Blender.
   const {data, info} = await sharp(src).ensureAlpha().raw().toBuffer({resolveWithObject: true})
@@ -67,7 +67,7 @@ async function publish(angle) {
   fs.writeFileSync(file(name), target)
   console.log(name, {density, bounds})
 }
-Promise.all([publish(0), publish(45)]).catch(error => {
+Promise.all([publish(0), publish(45), publish('45-22')]).catch(error => {
   console.error(error)
   process.exitCode = 1
 })

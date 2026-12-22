@@ -30,7 +30,8 @@ const WOODS = [
 function project(x,y,m){
   if (m === 0) return [x,y]
   if (m === 1) return [x,y*.5]
-  return [(x-y)*Math.SQRT1_2,(x+y)*Math.SQRT1_2*.5]
+  const foreshortening=m===3 ? Math.sin(22*Math.PI/180) : .5
+  return [(x-y)*Math.SQRT1_2,(x+y)*Math.SQRT1_2*foreshortening]
 }
 function nearPath(x,y,r=25) {
   if (y < 0 || y >= 1600 || x < 0 || x >= 1600) return true

@@ -13,16 +13,17 @@ const MARFIL := Color("fff2cc")
 const MATIZ := Color("bcb8a0")
 const NEGRO := Color("090d0c")
 const LINEA := Color("755635")
-const RECTO := ["Plano 2D","Norte 3D","Diagonal 3D"]
-const BREVE := ["2D","3D norte","3D 45°"]
-const DATOS := ["Casilla de 32 × 32 px","30° de elevación, giro 0°","30° de elevación, giro 45°"]
+const RECTO := ["Plano 2D","Norte 3D","Diagonal 30°","Diagonal 22°"]
+const BREVE := ["2D","Norte","Diag. 30°","Diag. 22°"]
+const DATOS := ["Casilla de 32 × 32 px","30° de elevación, giro 0°","30° de elevación, giro 45°","22° de elevación, giro 45°"]
 const CONTROL := ["Cuadrícula","Sombras","Reflejos","Centrar"]
 const CORTO := ["Grilla","Sombra","Reflejos","Centrar"]
-const ATAJO := ["1","2","3","G","S","A","C","V"]
+const ATAJO := ["1","2","3","4","G","S","A","C","V"]
 const AYUDA := [
 	"Mapa plano con sprites y casillas cuadradas.",
 	"Vista ortográfica desde el sur, a 30° de elevación.",
 	"Vista ortográfica a 30°, con 45° de giro.",
+	"Vista ortográfica a 22°, con 45° de giro.",
 	"Mostrar u ocultar los límites de las casillas.",
 	"Alternar las sombras proyectadas en el suelo.",
 	"Animar o detener los reflejos del río.",
@@ -94,12 +95,12 @@ func distribuir() -> void:
 			acciones.append(Rect2(pantalla.position.x+i*paso,pantalla.end.y+9,paso-4,43))
 	var ini_y := pantalla.end.y+instrumentacion+(5 if bajo else 12)
 	var hbtn := 38 if bajo else 48
-	var paso_x := (ancho_mapa+6)/(3.0 if lateral else 4.0)
-	var ultimo := floorf(pantalla.position.x + 3*paso_x)
+	var paso_x := (ancho_mapa+6.0)/(RECTO.size() if lateral else RECTO.size()+1)
+	var ultimo := floorf(pantalla.position.x + RECTO.size()*paso_x)
 	comparar = Rect2(ultimo,ini_y,pantalla.end.x-ultimo,hbtn)
 	if lateral:
 		comparar = Rect2(panel.position.x,ini_y,panel.size.x,hbtn)
-	for i in 3:
+	for i in RECTO.size():
 		fichas.append(Rect2(floor(pantalla.position.x+i*paso_x),ini_y,floor(paso_x-6),hbtn))
 
 func texto(t: String, x: float, y: float, longitud: float, tam: int, color: Color, alinear:=HORIZONTAL_ALIGNMENT_LEFT, negrita:=false) -> void:
@@ -137,26 +138,26 @@ func marco(r: Rect2) -> void:
 		diamante(p,3,CLARO)
 
 func icono(id: int, p: Vector2, c: Color) -> void:
-	if id <= 3:
+	if id <= 4:
 		for i in 3:
 			var k := (i-1)*9
 			for axis in 2:
 				var puntos := PackedVector2Array()
 				for j in [-9,9]:
 					var u := Vector2(j,k) if axis==0 else Vector2(k,j)
-					if id==2:
+					if id in [2,3]:
 						u = u.rotated(PI*.25)
-					if id==1 or id==2:
-						u.y *= .58
+					if id in [1,2,3]:
+						u.y *= .44 if id==3 else .58
 					puntos.append(p+u)
 				draw_polyline(puntos,c,1.5,true)
-	elif id==4:
+	elif id==5:
 		draw_circle(p,8,c,false,1.5,true)
 		draw_colored_polygon(PackedVector2Array([p+Vector2(0,-8),p+Vector2(6,-6),p+Vector2(8,0),p+Vector2(6,6),p+Vector2(0,8)]),c)
 		for i in 8:
 			var v := Vector2.UP.rotated(i*PI/4)
 			draw_line(p+v*10,p+v*12,c,1.5,true)
-	elif id==5:
+	elif id==6:
 		for j in [-5,1,7]:
 			var pt := PackedVector2Array()
 			for i in 21:
@@ -215,7 +216,7 @@ func cartografia(centro: Vector2, vista: int) -> void:
 	texto("Escala 1:1",panel.position.x,y+22,panel.size.x,15,MATIZ,HORIZONTAL_ALIGNMENT_CENTER)
 
 func selector(vista: int, estados: Array, foco: int, seleccion: String) -> void:
-	for i in 3:
+	for i in RECTO.size():
 		var r := fichas[i]
 		var elegido := vista==i
 		var tono := MARFIL if elegido or foco==i else MATIZ
@@ -223,33 +224,36 @@ func selector(vista: int, estados: Array, foco: int, seleccion: String) -> void:
 		if elegido and lateral:
 			draw_style_box(tabla,r)
 			draw_rect(r.grow(-5),Color(0.25,0.12,0.03,0.27))
-		var sz := (15 if ancho < 420 else 17) if estrecho else 20
+		var sz := (15 if ancho < 420 else 17) if estrecho else 18
 		var dy := r.get_center().y
 		var leyenda: String = BREVE[i] if not lateral else RECTO[i]
+		if ancho < 345 and i>=2:
+			leyenda = "30°" if i==2 else "22°"
 		if lateral and not elegido:
-			icono(i,Vector2(r.position.x+36,dy),tono)
-			texto(str(i+1),r.end.x-41,dy+5,18,15,DORADO,HORIZONTAL_ALIGNMENT_CENTER)
+			icono(i,Vector2(r.position.x+22,dy),tono)
+			texto(str(i+1),r.end.x-29,dy+5,18,15,DORADO,HORIZONTAL_ALIGNMENT_CENTER)
 		texto(leyenda,r.position.x,dy+sz*.31,r.size.x,sz,tono,HORIZONTAL_ALIGNMENT_CENTER,true)
-	var color_boton := CLARO if estados[4] or foco==7 else MARFIL
-	placa(comparar,Color("48341b") if estados[4] else Color("1d3426"),DORADO if estados[4] or foco==7 else LINEA)
+	var color_boton := CLARO if estados[4] or foco==ATAJO.size()-1 else MARFIL
+	placa(comparar,Color("48341b") if estados[4] else Color("1d3426"),DORADO if estados[4] or foco==ATAJO.size()-1 else LINEA)
 	if lateral:
 		var a := comparar.position + Vector2(32, comparar.size.y*.5)
 		draw_line(a-Vector2(0,12),a+Vector2(0,12),color_boton,1.5)
 		diamante(a+Vector2(7,0),3,color_boton)
 		diamante(a-Vector2(7,0),3,color_boton)
 		texto("V",comparar.end.x-38,a.y+5,18,15,DORADO,HORIZONTAL_ALIGNMENT_CENTER)
-	texto("Cerrar" if estados[4] else "Comparar",comparar.position.x,comparar.get_center().y+(5 if estrecho else 6),comparar.size.x,15 if estrecho else 19,color_boton,HORIZONTAL_ALIGNMENT_CENTER,true)
+	var comparar_txt := "Cerrar" if estados[4] else ("Ver par" if ancho<345 else "Comparar")
+	texto(comparar_txt,comparar.position.x,comparar.get_center().y+(5 if estrecho else 6),comparar.size.x,14 if estrecho else 19,color_boton,HORIZONTAL_ALIGNMENT_CENTER,true)
 	for i in 4:
 		var r := acciones[i]
 		var activo: bool = estados[i]
-		var tono := CLARO if activo or foco==3+i else MATIZ
+		var tono := CLARO if activo or foco==RECTO.size()+i else MATIZ
 		var dy := r.get_center().y
-		placa(r,Color("1d3426") if activo else Color("101c18"),DORADO if foco==3+i else Color("745a36"))
+		placa(r,Color("1d3426") if activo else Color("101c18"),DORADO if foco==RECTO.size()+i else Color("745a36"))
 		if not estrecho:
-			icono(i+3,Vector2(r.position.x+22,dy),tono)
+			icono(i+RECTO.size(),Vector2(r.position.x+22,dy),tono)
 		if lateral:
 			texto(CONTROL[i],r.position.x+45,dy+5,111,18,tono)
-			texto(ATAJO[i+3],r.end.x-31,dy+5,18,14,DORADO,HORIZONTAL_ALIGNMENT_CENTER)
+			texto(ATAJO[i+RECTO.size()],r.end.x-31,dy+5,18,14,DORADO,HORIZONTAL_ALIGNMENT_CENTER)
 		else:
 			texto(CORTO[i],r.position.x+(0 if estrecho else 13),dy+5,r.size.x,15 if ancho<340 else 16,tono,HORIZONTAL_ALIGNMENT_CENTER)
 		if activo:
@@ -258,7 +262,7 @@ func selector(vista: int, estados: Array, foco: int, seleccion: String) -> void:
 		var y := fichas[0].end.y+20
 		var t := seleccion
 		if t.is_empty():
-			t = "Arrastrá para explorar o tocá una pieza" if estrecho else "Arrastrá para explorar     /     Tocá una pieza para identificarla     /     1, 2, 3 para cambiar de vista"
+			t = "Arrastrá para explorar o tocá una pieza" if estrecho else "Arrastrá para explorar     /     Tocá una pieza para identificarla     /     1 a 4 para cambiar de vista"
 		texto(t,pantalla.position.x,y,ancho,15,MATIZ,HORIZONTAL_ALIGNMENT_CENTER)
 
 func division(corte: float, fija: int, activa: int) -> void:
@@ -276,7 +280,7 @@ func division(corte: float, fija: int, activa: int) -> void:
 		var ancho_label := normal.get_string_size(titulo,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+22
 		var disponible := corte if i < 0 else pantalla.size.x-corte
 		if ancho_label + 12 > disponible:
-			titulo = ["2D", "0°", "45°"][vista]
+			titulo = ["2D", "N", "30°", "22°"][vista]
 			ancho_label = 33
 		if ancho_label + 12 > disponible:
 			continue

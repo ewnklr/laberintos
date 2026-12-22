@@ -33,7 +33,7 @@ async function resource([left,top,width,height,target]){
 async function sprite(k){
   if (trees[k])return [path.join(__dirname,'arboles/sprites/'+k+'-30.png'),96,164]
   if (goods[k]) return resource(goods[k])
-  if (k==='puente-45')return [file('puente-45.png'),96,80]
+  if (k==='puente-45'||k==='puente-45-22')return [file(k+'.png'),96,80]
   if (k==='puente')return [file('puente.png'),96,80]
   if (k==='jinete')return [atlas('f01-castano'),64,112]
   if (catalog[k])return [atlas(k),...catalog[k].apoyo]
@@ -67,7 +67,7 @@ async function materialize(){
   const all={},sheets=[]
   const width=1024
   let left=3,top=3,line=0
-  for(const key of [...new Set([...seeds.map(a=>a[0]),'puente-45'])].sort()){
+  for(const key of [...new Set([...seeds.map(a=>a[0]),'puente-45','puente-45-22'])].sort()){
     const [input,px,py]=await sprite(key)
     const {data:pixels,info}=await sharp(input).ensureAlpha().trim({threshold:1}).raw().toBuffer({resolveWithObject:true})
     const w=info.width,h=info.height,ax=px+info.trimOffsetLeft,ay=py+info.trimOffsetTop

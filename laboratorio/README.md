@@ -1,21 +1,22 @@
 # El paso del río
 
-Laboratorio de cámaras para Laberintos, hecho con Godot 4.8 y el renderizador Compatibility. Las tres vistas usan una única lista de posiciones del valle. Sirve para evaluar cuánto terreno se ve, cómo se superponen los árboles y si el puente, las entradas y los recursos se reconocen a tamaño de juego. La animación se limita a los reflejos del río. El jinete permanece en el camino. Los turnos, la recolección y el combate quedan fuera de esta prueba.
+Laboratorio de cámaras para Laberintos, hecho con Godot 4.8 y el renderizador Compatibility. Las cuatro vistas usan una única lista de posiciones del valle. Sirve para evaluar cuánto terreno se ve, cómo se superponen los árboles y si el puente, las entradas y los recursos se reconocen a tamaño de juego. La animación se limita a los reflejos del río. El jinete permanece en el camino. Los turnos, la recolección y el combate quedan fuera de esta prueba.
 
 ## Primera comparación
 
 1. Abrir `godot/project.godot` en Godot 4.8 y ejecutar con F5. Las texturas, la fuente y el modelo se obtienen con Git LFS.
-2. Pasar de **1** a **2** y pulsar **V**. Arrastrar el separador sobre el puente. El lado izquierdo conserva la vista anterior. El derecho muestra la vista seleccionada.
-3. Cerrar la comparación con **V**, pasar a **3** y abrirla otra vez. La elevación ahora coincide en ambos lados. Sólo cambia el giro.
+2. La demo abre la diagonal a 22°. Pulsar **V** para comparar con la diagonal a 30° a la izquierda. Arrastrar el separador sobre el puente y el jinete. Se mantiene el giro de 45°.
+3. Cerrar la comparación y alternar **3** y **4**. Para aislar el giro con una misma elevación, pasar de **2** a **3** y volver a pulsar **V**.
 4. Activar la cuadrícula con **G** y detener el agua con **A**. Verificar la posición de los cascos, los accesos al puente y la puerta de la mina. Señalar una pieza o tocarla para ver su nombre y casilla.
 
 | Vista | Tecla | Cámara | Huella de una casilla |
 | --- | --- | --- | --- |
 | Plano 2D | 1 | Norte arriba, posiciones sobre el plano | Cuadrado de 32 × 32 px |
 | Norte 3D | 2 | Ortográfica, elevación 30°, giro 0° | Rectángulo de 32 × 16 px |
-| Diagonal 3D | 3 | Ortográfica, elevación 30°, giro 45° | Rombo de 45,25 × 22,63 px entre puntas |
+| Diagonal 30° | 3 | Ortográfica, elevación 30°, giro 45° | Rombo de 45,25 × 22,63 px entre puntas |
+| Diagonal 22° | 4 | Ortográfica, elevación 22°, giro 45° | Rombo de 45,25 × 16,95 px entre puntas |
 
-En la tercera vista el rombo tiene proporción 2:1. La proyección es dimétrica. La elevación se mide desde la horizontal. Estas alternativas sirven para discutir la [especificación del mapa](../capitulos/arte.md), que sigue vigente.
+En la tercera vista el rombo tiene proporción 2:1. La proyección es dimétrica. La elevación se mide desde la horizontal. Con la ventana completa, 22° es el menor ángulo entero que conserva el centro inicial sin mostrar el exterior del terreno. En esta vista las casillas ocupan menos altura y el desplazamiento se limita antes al acercarse a los bordes. Estas alternativas sirven para discutir la [especificación del mapa](../capitulos/arte.md), que sigue vigente.
 
 Arrastrar el terreno desplaza la cámara. En ventanas anchas también se puede pulsar o arrastrar dentro del minimapa. **C** o **Inicio** vuelve al puente. **S** alterna las sombras. Las flechas izquierda y derecha recorren las cámaras. **Esc** cierra el comparador y la selección. La inspección tiene en cuenta la transparencia de cada pieza. Se puede fijar una etiqueta con un clic o con un toque y soltarla tocando suelo libre.
 
@@ -26,7 +27,7 @@ El área de observación mide 736 × 480 píxeles lógicos. Si falta espacio se 
 - El suelo mide 1600 × 1600 unidades, una muestra de 50 × 50 casillas para comparar cámaras. Los tamaños de escenario definidos en el atlas se mantienen.
 - El norte corresponde a la dirección negativa del segundo eje. Para la vista 3D se rota el desplazamiento del suelo según el giro y se multiplica su segunda componente por el seno de la elevación. El desplazamiento por arrastre invierte esa transformación. En los bordes, el centro se limita al área que pueden mostrar ambas cámaras.
 - El jinete usa la pieza del atlas a 64 px hasta la coronilla y 96 px hasta el asta. Árboles, edificios y jinete son sprites orientados a cámara con un apoyo individual. Conservan el frente pintado cuando gira el mapa. El suelo 3D usa filtrado lineal para el escorzo y las figuras usan muestreo puntual sin mipmaps.
-- El puente es un modelo de 5770 triángulos con color por vértice. Su proyección frontal también sirve como sprite en la vista plana. Las máscaras de ambas proyecciones permiten señalarlo entre los arcos. Las sombras son capas precalculadas. Cambiar el ángulo no recalcula la luz.
+- El puente es un modelo de 5770 triángulos con color por vértice. Su proyección frontal también sirve como sprite en la vista plana. Cada cámara 3D tiene su propia máscara para señalar el puente. Los huecos de los arcos dejan ver el río. Las sombras son capas precalculadas. Cambiar el ángulo no recalcula la luz.
 - [valle.json](godot/arte/valle.json) almacena la semilla, el lado del terreno, las regiones `[x, y, ancho, alto, apoyoX, apoyoY]` y las instancias `[tipo, x, y]`. El motor compone cada fotograma con esas piezas. El minimapa se genera por separado.
 
 ## Ejecutar y exportar
@@ -41,7 +42,7 @@ godot --headless --path laboratorio/godot --export-release Web ../salida/web/ind
 python3 -m http.server 5093 --bind 127.0.0.1 --directory laboratorio/salida/web
 ```
 
-Abrir [Plano 2D](http://127.0.0.1:5093/?variant=A), [Norte 3D](http://127.0.0.1:5093/?variant=B) o [Diagonal 3D](http://127.0.0.1:5093/?variant=C). La web utiliza la plantilla estándar del motor, WebAssembly y WebGL 2 en un solo hilo. La interfaz está dibujada en Godot. El visor funciona sin servidor de juego y sin conexión al Storyboard.
+Abrir [Plano 2D](http://127.0.0.1:5093/?variant=A), [Norte 3D](http://127.0.0.1:5093/?variant=B), [Diagonal 30°](http://127.0.0.1:5093/?variant=C) o [Diagonal 22°](http://127.0.0.1:5093/?variant=D). La web utiliza la plantilla estándar del motor, WebAssembly y WebGL 2 en un solo hilo. La interfaz está dibujada en Godot. El visor funciona sin servidor de juego y sin conexión al Storyboard.
 
 En macOS con Apple Silicon se puede exportar una aplicación local con firma ad hoc, sin notarización.
 
@@ -53,7 +54,7 @@ codesign --verify --deep --strict laboratorio/salida/Laberintos.app
 
 ## Reproducir el arte y evaluar
 
-La semilla 45271 produce 422 instancias y 35 regiones. [Sembrar](herramientas/sembrar.cjs) distribuye variantes de robles, abedules, pinos y renuevos en agrupaciones. Comprueba la separación del agua, los caminos y las siluetas prioritarias en las tres cámaras. Los puntos de referencia son fijos. La generación se hace antes de exportar. Se puede estudiar otra distribución cambiando la semilla del sembrado y volviendo a generar las texturas y las sombras.
+La semilla 45271 produce 422 instancias y 36 regiones. [Sembrar](herramientas/sembrar.cjs) distribuye variantes de robles, abedules, pinos y renuevos en agrupaciones. Comprueba la separación del agua, los caminos y las siluetas prioritarias en las tres cámaras de referencia. La diagonal de 22° reutiliza todas las posiciones del sembrado original para observar la superposición al variar únicamente la elevación. Parte de la madera junto al puente y un depósito de ámbar en el norte quedan detrás de las copas. La prueba de visibilidad mide estos solapes por separado. Los puntos de referencia son fijos. La generación se hace antes de exportar. Se puede estudiar otra distribución cambiando la semilla del sembrado y volviendo a generar las texturas y las sombras.
 
 Las herramientas usan Node.js 24 y la dependencia Sharp del atlas. El paso opcional `--puente` requiere Blender 5.0.1, a través de `blender` en el PATH o de la variable `BLENDER`. Sin esa opción se conservan el GLB y las máscaras existentes.
 
@@ -65,7 +66,7 @@ godot --headless --path laboratorio/godot --import
 godot --headless --path laboratorio/godot --script ../pruebas/motor.gd
 ```
 
-Las pruebas validan la continuidad de los caminos, el área visible de las piezas principales, las dimensiones del atlas, el modelo, las tres proyecciones, su inversa, los bordes, las capas y los objetos identificables. En caso de cambiar el arte hay que volver a exportar antes del recorrido web.
+Las pruebas validan la continuidad de los caminos, el área visible de las piezas principales, las dimensiones del atlas, el modelo, las cuatro proyecciones, su inversa, los bordes, las capas y los objetos identificables. En caso de cambiar el arte hay que volver a exportar antes del recorrido web.
 
 Con Playwright disponible en Node.js y Chrome instalado, el siguiente recorrido sirve la exportación temporalmente en la interfaz local, ejercita los controles y deja las capturas fuera del repositorio.
 
