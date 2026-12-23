@@ -47,20 +47,25 @@ test('Atlas y apoyos en píxeles enteros, sin sangrado',async () => {
   }
   for(const name of ['puente','jinete','aserradero'])assert.equal(scene.piezas.filter(a=>a[0]===name).length,1)
 })
-test('El jinete coincide con la pieza original hasta el último píxel opaco', async () => {
+test('La nueva luz conserva el contorno y la capa azul del jinete a escala nativa', async () => {
   const [left,top,width,height,ax,ay]=scene.sprites.jinete
   assert.equal(ay,96)
   assert.equal(height,96)
   const bytes = async im=>im.ensureAlpha().raw().toBuffer()
   const ref=await bytes(sharp(path.resolve(arte,'../../../web/estudios/f01-castano.png')).extract({left:64-ax,top:112-ay,width,height}))
   const actual=await bytes(sharp(path.resolve(arte,'piezas.png')).extract({left,top,width,height}))
+  const azul=(p,i)=>p[i+2]>p[i]+30 && p[i+2]>p[i+1]+20
+  let total=0,comunes=0
   for(let i=0;i<actual.length;i+=4){
     assert.equal(actual[i+3],ref[i+3])
-    if (ref[i+3]===255)assert.equal(actual.readUInt32BE(i),ref.readUInt32BE(i))
+    if(ref[i+3]<220)continue
+    if(azul(actual,i)||azul(ref,i))total++
+    if(azul(actual,i)&&azul(ref,i))comunes++
   }
+  assert(comunes/total>.90)
 })
 test('Capas continuas, nativas y sin mipmaps en las texturas principales',async()=>{
-  for (const key of ['suelo','sombras-2d','sombras-3d','puente','puente-45','puente-45-22','piezas','minimapa']){
+  for (const key of ['suelo','sombras-2d','sombras-3d','sombras-45','puente','puente-45','puente-45-22','piezas','minimapa']){
     const m=await sharp(path.join(arte,key+'.png')).metadata()
     assert.equal(m.density,96)
     if(key==='suelo'||key.startsWith('sombras-'))assert.deepEqual([m.width,m.height],[1600,1600])
@@ -82,5 +87,6 @@ test('GLB del puente con colores por vértice, 136 unidades de luz total',()=>{
   assert.equal(model.meshes.length,1)
   assert.equal(xyz.max[0]-xyz.min[0],136)
   assert.equal(xyz.count,model.accessors[mesh.attributes.COLOR_0].count)
+  assert.equal(xyz.count,model.accessors[mesh.attributes.NORMAL]?.count)
   assert(model.accessors[mesh.indices].count/3<7000)
 })

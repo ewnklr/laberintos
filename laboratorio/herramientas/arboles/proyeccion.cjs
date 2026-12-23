@@ -1,11 +1,14 @@
 'use strict'
 const {create,unit,sum,per,sub,mix,cross,dot,sat}=require('./botanica.cjs')
 const dir=__dirname+'/sprites'
-const key=process.argv[2],args=require('./tipos.json')[key],type=args[0],sh=require('../../../series/node_modules/sharp')
+const key=process.argv[2],args=require('./tipos.json')[key],type=args[0],sh=require('sharp')
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {round,min,max,sqrt,sin,cos,floor,pow,PI}=Math
 const P=create(...args)
-const L=unit([-.84,-.46,1])
+// Cámara mirando hacia +Y. El sol entra por la derecha y por delante
+// del tronco en ambas vistas. La oclusión se calcula desde ese mismo sol.
+const {sol}=require('../sol.cjs')
+const L=unit([sol.derecha,-sol.frente,sol.altura])
 const fr=(v)=>{let x=unit(cross([0,0,1],v)),y=cross(v,x);return {x,y,v}}
 function calcMap(v,dx,dy,w,h,S,t){
  const depth=new Float32Array(w*h).fill(-5000),index=new Int32Array(w*h).fill(-1)
@@ -29,7 +32,7 @@ function calcMap(v,dx,dy,w,h,S,t){
  }
  return {w,h,x,y,v,S,dx,dy,index,depth}
 }
-const sources=[L,unit([.09,.11,1]),unit([.68,-.83,.55]),unit([-.94,.04,.52])]
+const sources=[L,unit([.09,.11,1]),unit([.94,-.16,.55]),unit([-.65,-.84,.64])]
 const maps=sources.map((v,i)=>calcMap(v,180,265,360,368,1.52,1))
 function lit(map,pt,id){
  const {w,h,x,y,v,S,dx,dy,index,depth}=map
@@ -45,7 +48,7 @@ function lit(map,pt,id){
 }
 let palette={
   leaves:[[11,17,16],[24,34,20],[42,59,19],[73,88,19],[116,122,23],[155,145,27],[191,169,36],[232,199,60],[252,224,93],[255,239,154]],
-  wood:[[19,14,12],[41,28,17],[62,40,21],[83,55,29],[105,74,39],[123,90,56],[153,117,80],[185,148,97],[221,188,131],[251,218,151]]
+  wood:[[19,14,12],[41,28,17],[62,40,21],[83,55,29],[105,74,39],[123,90,56],[153,117,80],[171,130,79],[193,152,97],[218,177,118]]
 }
 if(type==='pino')palette.leaves=[[11,19,19],[21,35,30],[31,52,36],[44,71,39],[67,95,43],[96,122,53],[131,149,64],[181,184,83],[218,210,102],[249,237,149]]
 if(type==='abedul')palette.leaves=[[19,24,12],[39,48,12],[69,74,17],[93,110,16],[143,137,30],[173,164,37],[215,182,31],[236,215,59],[255,231,101],[255,241,151]]
@@ -57,19 +60,19 @@ function illuminate(){
  for(let k=0;k<P.length;k++){
    const a=P[k],p=a.p
    const [sun,sky,right,left]=maps.map(m=>lit(m,p,k))
-   const ambient=sky*.47+right*.28+left*.25
+   const ambient=sky*.53+right*.26+left*.21
    const N=dot(a.n,L)
    if(a.k){
       const shine=pow(sat(.28+N*.72),1.16)
-      const base=.104+.175*ambient+.043*sky+.051*(a.clr-.4)
-      const radiance=base*.84+(.087+shine*.419)*sun**1.48
+      const base=.115+.185*ambient+.044*sky+.046*(a.clr-.4)
+      const radiance=base*.84+(.082+shine*.393)*sun**1.48
       const gain=sat(a.d,.21,1.4)*(type==="pino" ? .93 : 1)
       const rgb=color(radiance*gain,palette.leaves)
       let stain=31*(a.clr-.55);if(key==="r2"||key==="j1"||key==="a2"){rgb[0]*=.81;rgb[1]*=.95;rgb[2]+=4}if(key==="r3"||key==="a1"){rgb[0]*=1.025;rgb[1]*=.91;rgb[2]*=.92}
       a.color=[sat(rgb[0]+stain*.9,4,255),sat(rgb[1]-stain*.15,7,255),sat(rgb[2]-stain*.18,0,255)]
    }else{
       const highlight=sat(.24+N*.76)
-      const radiance=(.087+.125*ambient+.119*left+.058*sky+highlight*(.331+.21*sun)+sun*.103)*(.37+.63*sat(p[2]/10))
+      const radiance=(.087+.125*ambient+.105*right+.064*sky+highlight*(.315+.19*sun)+sun*.097)*(.37+.63*sat(p[2]/10))
       a.color=color(radiance*a.d*(.71+.29*sat(p[2]/16)),palette.wood); if(type==="abedul"){const [x,y,z]=p;const bark=(z+.13*y+sin(x*.57)*.46),scars=sin(bark*.91)+.65*cos(bark*2.67+x*.5)+.38*cos(bark*5.6+y*.82);const v=sat(.33+.39*highlight+.14*sun+.21*ambient+.26*(a.d-1)+.15*a.n[1])*(.32+.68*sat(z/12));if(scars<1.05 && z>0)a.color=mix(a.color,[v*269,v*246,v*211],sat(1-(scars-.68)*3.16)*sat(a.rad*5-1.))} if(p[2]<6 && (p[0]*p[0]+p[1]*p[1])>136) a.color=mix(a.color,[55,65,12],.38*sat(1-p[2]/6))
    }
  }
@@ -113,11 +116,11 @@ function finishLeaves(rgba,foliage,width){
  return output
 }
 // Realzar las crestas iluminadas y el envés de cada masa según su relieve.
-function edgeGain(point,above,below){
- if(!point.k)return above>2 ? .76 : 1
- if(below<-4.5)return .76
- if(above<-6 && point.color[1]>76)return 1.18
- return above>3.8 ? .87 : 1
+function edgeGain(point,sol,sombra){
+ if(!point.k)return sol>2 ? .76 : 1
+ if(sombra<-4.5)return .76
+ if(sol<-6 && point.color[1]>76)return 1.18
+ return sol>3.8 ? .87 : 1
 }
 function view(deg){
  const angle=deg/180*PI
@@ -131,8 +134,8 @@ function view(deg){
       const q=(j*S+v)*w+i*S+u,id=index[q]
       if(id<0)continue
       const a=P[id]
-      const offset=S*(w+1)
-      const outline=edgeGain(a,depth[q-offset]-depth[q],depth[q+offset]-depth[q])
+      const offset=S*(1-w)
+      const outline=edgeGain(a,depth[q+offset]-depth[q],depth[q-offset]-depth[q])
       for(let k=0;k<3;k++)sample[k]+=a.color[k]*outline
       n++
       if(a.k)leavesN++

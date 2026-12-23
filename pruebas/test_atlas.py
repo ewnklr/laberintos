@@ -254,6 +254,8 @@ class AtlasTests(TestCase):
         self.assertIn("arte--la-escala-del-mapa", self.refs.ids)
         self.assertIn("Escala fija 1:1, sin zoom", article)
         self.assertIn("96 PPI", article)
+        self.assertIn("desde abajo a la derecha de la pantalla", article)
+        self.assertIn("hacia arriba a la izquierda", article)
         self.assertIn(f"{round(96 / 0.0254)} píxeles por metro", article)
         for width, height in [(1536, 1024), (960, 640)]:
             self.assertIn(f"{width} × {height} px", article)

@@ -1,6 +1,7 @@
 'use strict'
 
-const sharp = require('../../series/node_modules/sharp')
+const {direccion} = require('./sol.cjs')
+const sharp = require('sharp')
 const { sin, cos, PI, hypot, max, min, round } = Math
 const mezclar = (a,b,t) => a.map((x,i) => x+(b[i]-x)*t)
 const sumar = (a,b) => a.map((x,i) => x+b[i])
@@ -19,9 +20,15 @@ const dimensiones={aserradero:[40,77,46,74,7],cobertizo:[23,54,28,42,6]}
 async function edificio(tipo, grados, giro=45) {
   if (!Object.hasOwn(dimensiones,tipo) || ![22,30].includes(grados) || ![0,45].includes(giro))
     throw new RangeError('Edificio o elevación sin proyección')
+  if (sharp.versions.resvg !== '0.48.1')
+    throw new Error('Se requiere resvg 0.48.1 para conservar los contornos. Ejecutar npm ci --prefix laboratorio y generar.cjs.')
   const molino = tipo === 'aserradero'
   const [ancho,alto,ax,ay] = molino ? [192,160,80,132] : [128,110,54,88]
   const ang = grados*PI/180, yaw = giro*PI/180
+  // Rotar el sol del mapa al sistema del edificio. La fachada mira a -Y
+  // y la rueda a +X. La escala incluye luz difusa bajo los aleros.
+  const [solX,solFrente]=direccion(giro)
+  const lateral=.82+.29*solX, frontal=.80+.22*solFrente
   const proyectar = ([x,y,z]) => [ax+x*cos(yaw)+y*sin(yaw), ay+(x*sin(yaw)-y*cos(yaw))*sin(ang)-z*cos(ang)]
   const [a,f,h,pico,vuelo] = dimensiones[tipo]
   let semilla = 7319
@@ -50,6 +57,8 @@ async function edificio(tipo, grados, giro=45) {
   // Las primeras dos esquinas indican la dirección de la fibra. Las
   // pinceladas son pequeñas cuñas para afinar los extremos de cada veta.
   function tabla(p,q,r,s,c,vetas=6,brillo=1.45) {
+    if(p[0]===q[0] && p[0]===s[0]) c=tono(c,lateral)
+    if(p[1]===q[1] && p[1]===s[1]) c=tono(c,frontal)
     const centro = (u,v) => mezclar(mezclar(p,q,u),mezclar(s,r,u),v)
     pintar([p,q,r,s],degradado(centro(.5,0),centro(.5,1),tono(c,1.22),tono(c,.68)),.48)
     for (let i=0; i<vetas; i++) {
@@ -67,10 +76,10 @@ async function edificio(tipo, grados, giro=45) {
   }
   function poste(x,y,b,t,w,c) {
     const i = x-w*.5, d = x+w*.5, u = y-w*.5, v = y+w*.5
-    tabla([d,u,b],[d,u,t],[d,v,t],[d,v,b],tono(c,.63),10)
+    tabla([d,u,b],[d,u,t],[d,v,t],[d,v,b],tono(c,.89),10)
     tabla([i,u,b],[i,u,t],[d,u,t],[d,u,b],c,12)
     pintar([[i,u,t],[d,u,t],[d,v,t],[i,v,t]],tono(c,1.1),.42)
-    raya([i,u,b+.8],[i,u,t-.6],tono(c,1.6),.66)
+    raya([i,u,b+.8],[i,u,t-.6],tono(c,1.16),.66)
     for (const z of [b+2,t-2]) clavo([x,u,z],.65)
   }
   function madero([x,y,z],[xx,yy,zz],w,c) {
@@ -97,7 +106,7 @@ async function edificio(tipo, grados, giro=45) {
       const d = w*.5 + (j===3 ? .64 : azar()*.43)
       const i = x-d, u = y-d, r = x+d, v = y+d
       const q = j%2===0 ? .37:.63
-      for (const [p,k,s] of [[[r,u,0],[r,v,0],.61],[[i,u,0],[r,u,0],1]]) {
+      for (const [p,k,s] of [[[r,u,0],[r,v,0],.89*lateral],[[i,u,0],[r,u,0],frontal]]) {
         for (const [l,m] of [[0,q],[q,1]]) {
           const pt = (f,a) => sumar(mezclar(p,k,f),[0,0,a])
           const c = tono(base,s*(.74+azar()*.44))
@@ -135,7 +144,7 @@ async function edificio(tipo, grados, giro=45) {
     pintar([...vuelta(t=>pos(y+l,t)),...vuelta(t=>pos(y,t))],0x604128)
     for(let j=-3;j<10;j++) {
       const t = j*PI/10, s=t+PI/10
-      const c = tono(0x97602f,(.52+.62*max(0,sin(t)))*(.87+.28*azar()))
+      const c = tono(0x97602f,(.52+.52*max(0,sin(t)+solX*cos(t)))*(.87+.28*azar()))
       tabla(pos(y,s),pos(y+l,s),pos(y+l,t),pos(y,t),c,3,1.23)
     }
     for(const [k,c] of [[1,0x54331b],[.86,0xf3bc65],[.68,0xca8938],[.55,0xe9ac54],[.28,0xb87b34],[.2,0xffca68]])
@@ -219,7 +228,7 @@ async function edificio(tipo, grados, giro=45) {
     poste(0,0,h,pico,3.8,0xac733b)
     tabla([a,.1,h],[a,f,h],[a,f,h-3.6],[a,.1,h-3.6],0x795332,8)
   }
-  function tejado(plano,filas,columnas) {
+  function tejado(plano,filas,columnas,incidencia) {
     const barro = [0x983f22,0xb2502c,0x99452b,0xc66a3d,0xb95d2e,0xcb6f3e,0xb36734,0x954a2a,0x9c512b]
     pintar([plano(0,0),plano(1,0),plano(1,1),plano(0,1)],0x5f301a,.7)
     for(let j=filas-1;j>=0;j--) {
@@ -227,7 +236,7 @@ async function edificio(tipo, grados, giro=45) {
         const u=max(0,(i+(j%2)*.5)/columnas), v=min(1,(i+1+(j%2)*.5)/columnas)
         const b=j/filas, t=min(1.013,(j+1+azar()*.075)/filas)
         const p=(s,r)=>plano(u+(v-u)*s,b+(t-b)*r)
-        const c=tono(elegir(barro),filas===2?1.15:1)
+        const c=tono(elegir(barro),incidencia)
         pintar([p(0,0),p(1,0),p(1,.9),p(.9,1),p(.06,.99),p(0,.9)],
           degradado(p(.5,0),p(.5,1),tono(c,.66),tono(c,1.31)),.33)
         raya(p(.1,.12),p(.1,.82),tono(c,1.37),.47)
@@ -255,7 +264,7 @@ async function edificio(tipo, grados, giro=45) {
     if (molino) {
       const toldo=(u,v)=>[(u-.5)*64,-4-v*11,h-3-v*5.7]
       madero(toldo(0,1),toldo(1,1),2.5,0x764220)
-      tejado(toldo,2,8)
+      tejado(toldo,2,8,.94+.19*solFrente)
     }
     for (const lado of [-1,1]) {
       const p=alero(lado,0),q=alero(lado,1),delta=[0,0,-3.2]
@@ -267,10 +276,13 @@ async function edificio(tipo, grados, giro=45) {
       }
       if (lado===-1 && Math.tan(ang)<sin(yaw)*(pico-borde)/ala) continue
       semilla = lado===1 ? 6173 : 5164
-      if (molino) tejado((u,v)=>plano(lado,u,v),8,12)
+      const pendiente=(pico-borde)/ala
+      const solTejado=max(0,1+lado*solX*pendiente)/hypot(1,pendiente)
+      const incidencia=.75+.20*solTejado
+      if (molino) tejado((u,v)=>plano(lado,u,v),8,12,incidencia)
       else for(let i=10;i>=0;i--) {
         const p=(u,v)=>plano(lado,(i+u)/11,v)
-        tabla(p(0,0),p(0,1),p(1,1),p(1,0),elegir([0xcd9861,0xc39660,0xcb9b6a,0xce9c69,0xd8ad7d]),8,1.74)
+        tabla(p(0,0),p(0,1),p(1,1),p(1,0),tono(elegir([0xcd9861,0xc39660,0xcb9b6a,0xce9c69,0xd8ad7d]),incidencia),8,1.74)
         if(i%2===0) clavo(p(.48,.89),.59)
       }
     }
@@ -389,7 +401,7 @@ async function edificio(tipo, grados, giro=45) {
   const vecinos = [4,-4,ancho*4,-ancho*4]
   for(let i=0;i<rgba.length;i+=4) {
     const l=rgba[i]*.25+rgba[i+1]*.65+rgba[i+2]*.1
-    const grano = (azar()+azar()-1)*min(14,l*.17)
+    const grano = (azar()+azar()-1)*min(10,l*.12)
     rgba[i+3]=limitar((base[i+3]-36)*1.29)
     if (!rgba[i+3]) continue
     let detalle = 0
@@ -397,7 +409,7 @@ async function edificio(tipo, grados, giro=45) {
       const luz = base[i+d]*.25+base[i+d+1]*.65+base[i+d+2]*.1
       detalle += (l-luz)*base[i+d+3]/255
     }
-    const brillo=max(-19,min(24,detalle*.093))
+    const brillo=max(-19,min(24,detalle*.060))
     for(let k=0;k<3;k++) rgba[i+k]=limitar((base[i+k]-75)*1.075+75+grano+brillo)
   }
   const png=await sharp(rgba,{raw:{width:ancho,height:alto,channels:4}})

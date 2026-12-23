@@ -6,7 +6,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
-const sharp = require('../../../series/node_modules/sharp')
+const sharp = require('sharp')
 const folder = process.argv[2] ? path.resolve(process.argv[2]) : __dirname
 const file = name => path.join(folder, name)
 const glb = fs.readFileSync(file('puente.glb'))

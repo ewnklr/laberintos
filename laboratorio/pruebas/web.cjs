@@ -1,6 +1,8 @@
 'use strict'
 // Validación por interacción y lectura de píxeles de una exportación real.
 const {chromium} = require('playwright')
+const valle = require('../godot/arte/valle.json')
+const {project} = require('../herramientas/sembrar.cjs')
 const sharp = require('../../series/node_modules/sharp')
 const assert = require('node:assert/strict')
 const {readFileSync, mkdirSync, mkdtempSync} = require('node:fs')
@@ -78,6 +80,27 @@ async function densidad(page,d,[left,top,w,h]) {
   console.log('Densidad',d,'píxeles alterados',diferentes,'de',w*h*d*d)
   assert.equal(diferentes,0)
 }
+// Medir sobre el fotograma real del navegador. En 3D el puente dibujado
+// es la malla, y la región del atlas sirve únicamente de máscara de prueba.
+async function exposicionPuente(png,modo){
+  const [left,top,width,height,ax,ay]=valle.sprites[valle.proyecciones.puente[modo]]
+  const [,x,y]=valle.piezas.find(([k])=>k==='puente')
+  const [u,v]=project(x-748,y-716,modo)
+  const region=[plano[0]+368+Math.round(u)-ax,plano[1]+240+Math.round(v)-ay,width,height]
+  const rgb=await recorte(png,region)
+  const alfa=await sharp(join(__dirname,'../godot/arte/piezas.png'))
+    .extract({left,top,width,height}).extractChannel('alpha').raw().toBuffer()
+  let total=0,quemados=0,suma=0
+  for(let i=0;i<alfa.length;i++){
+    if(alfa[i]<240)continue
+    const luma=.2126*rgb[3*i]+.7152*rgb[3*i+1]+.0722*rgb[3*i+2]
+    if(luma>232)quemados++
+    suma+=luma
+    total++
+  }
+  console.log('Puente en vista',modo,'media',Math.round(suma/total),'luces altas',quemados,'de',total)
+  assert(suma/total>95 && suma/total<150 && quemados/total<.035,'Exposición del puente')
+}
 async function escritorio(browser) {
   const page=await abrir(browser,1280,800,1)
   const tecla=k=>page.keyboard.press(k)
@@ -103,6 +126,7 @@ async function escritorio(browser) {
   await tecla('ArrowRight')
   await vista('C')
   const c=await tomar(page,'diagonal')
+  for(const [modo,png] of [a,b,c].entries())await exposicionPuente(png,modo)
   const diffs=await Promise.all([cambios(a,b),cambios(b,c),cambios(c,a)])
   assert(diffs.every(n=>n>300000))
   console.log('Píxeles distintos entre cámaras',diffs)
@@ -155,6 +179,7 @@ async function diagonales(browser) {
   const vista=v=>page.waitForURL('**/?variant='+v,{timeout:4000})
   await tecla('a')
   const d=await tomar(page,'baja')
+  await exposicionPuente(d,3)
   await tecla('v')
   const doble=await tomar(page,'inclinacion')
   await iguales(d,doble,[682,205,204,400])

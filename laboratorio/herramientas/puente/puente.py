@@ -1,8 +1,9 @@
-"""Genera un puente medieval con una sola malla y luz pintada en los vértices.
+"""Genera un puente medieval con color de piedra y normales por cara.
 
 Ejecutar con Blender en modo de fondo y ajustes de fábrica. Las coordenadas
 internas están en píxeles, Blender Z arriba, Godot Y arriba tras la exportación.
 """
+import json
 import math
 import random
 from pathlib import Path
@@ -15,15 +16,16 @@ rng = random.Random(421)
 span = 68
 height = 22.5
 arches = [(-32, 12, 10.6), (0, 14, 13.6), (32, 12, 10.6)]
-sun = Vector((-0.75, -0.48, 1)).normalized()
+sun = json.loads((OUT.parent / "sol.json").read_text())
+normals = []
 vertices, faces, colors = [], [], []
 base = ("e5c38c", "d5b180", "cda278", "dcba8d", "b39274", "d6b487", "dfb785")
 light = ("ffe1ad", "f1d095", "ffe0af", "e4c99e", "ecca9c")
 paving = ("dfb784", "fbdaa1", "e9c291", "d9ae74", "ebc48b", "d6ae7e")
 corner = ("b18f68", "906547", "a5886c", "cfb689", "b08c68")
 green = ("707238", "515c18", "8b9639", "8b8238", "355228", "4d6729")
-mortar = "25150f"
-dark = "291d16"
+mortar = "493122"
+dark = "38261c"
 
 
 def deck(x):
@@ -43,8 +45,7 @@ def face(p, color, gain=1.0, reverse=False, tinted=False):
     if n.length < 0.00001:
         return
     n.normalize()
-    strength = max(0.0, n.dot(sun))
-    v = gain * (0.35 + 0.91 * strength)
+    v = gain
     if n.z < -0.5:
         v *= 0.63
     center = sum(a[2] for a in p) / len(p)
@@ -53,15 +54,16 @@ def face(p, color, gain=1.0, reverse=False, tinted=False):
     r, g, b = bytes.fromhex(color)
     r, g, b = r - wet * 63, g - wet * 19, b + wet * 8
     values = []
-    noise = rng.uniform(0.91, 1.10)
+    noise = rng.uniform(0.94, 1.06)
     for x, y, z in p:
-        k = v * noise * rng.uniform(0.88, 1.14)
-        k *= min(1.10, max(0.85, 1 + (z - center) * 0.043))
+        k = v * noise * rng.uniform(0.93, 1.08)
+        k *= min(1.07, max(0.89, 1 + (z - center) * 0.032))
         values.append((linear(r * k), linear(g * k), linear(b * k), 1.0))
     start = len(vertices)
     vertices.extend(p)
     faces.append(tuple(range(start, start + len(p))))
     colors.extend(values)
+    normals.extend([n] * len(p))
 
 
 def prism(x0, y0, x1, y1, z0, z1, color, gain=1.0, bevel=0, lean=0, tinted=False):
@@ -328,11 +330,24 @@ def export(obj):
     obj.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(OUT / "puente.glb"),
                               export_format='GLB', use_selection=True, export_animations=False,
-                              export_vertex_color='ACTIVE', export_normals=False,
+                              export_vertex_color='ACTIVE', export_normals=True,
                               export_yup=True, export_materials='EXPORT')
 
 
-def render():
+def illuminate(obj, yaw):
+    """Reproducir en las láminas la iluminación del shader de mampostería."""
+    x, f = sun["derecha"], sun["frente"]
+    c, s = math.cos(yaw), math.sin(yaw)
+    direction = Vector((x*c+f*s, x*s-f*c, sun["altura"])).normalized()
+    rgba = []
+    for n, color in zip(normals, colors):
+        value = .465 + .545 * max(0, n.dot(direction)) + .042 * max(0, n.z)
+        rgba.extend([v*value**2.2 for v in color[:3]] + [1.0])
+    obj.data.color_attributes["Piedra"].data.foreach_set("color", rgba)
+    obj.data.update()
+
+
+def render(obj):
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
     scene.cycles.samples = 32
@@ -358,6 +373,7 @@ def render():
         theta = math.radians(elev)
         focus = Vector((0, 0, 16 / math.cos(theta)))
         yaw = math.radians(angle)
+        illuminate(obj, yaw)
         camera.location = focus + Vector((math.sin(yaw) * math.cos(theta),
                                           -math.cos(yaw) * math.cos(theta), math.sin(theta))) * 350
         camera.rotation_euler = (math.pi / 2 - theta, 0, yaw)
@@ -366,5 +382,6 @@ def render():
 
 
 if __name__ == "__main__":
-    export(build())
-    render()
+    bridge = build()
+    export(bridge)
+    render(bridge)

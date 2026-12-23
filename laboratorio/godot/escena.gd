@@ -6,7 +6,8 @@ const PUENTE = preload("res://arte/puente.glb")
 const PLANO = preload("res://plano.gdshader")
 const RELIEVE = preload("res://suelo.gdshader")
 const SOMBRA_PLANO = preload("res://arte/sombras-2d.png")
-const SOMBRA_RELIEVE = preload("res://arte/sombras-3d.png")
+const SOMBRA_NORTE = preload("res://arte/sombras-3d.png")
+const SOMBRA_DIAGONAL = preload("res://arte/sombras-45.png")
 
 var mundo := Node2D.new()
 var espacio := Node3D.new()
@@ -60,7 +61,6 @@ func _crear_suelos() -> void:
 	piso.position = Vector3(800, 0, 800)
 	tinte_3d.shader = RELIEVE
 	tinte_3d.set_shader_parameter("suelo", SUELO)
-	tinte_3d.set_shader_parameter("sombra", SOMBRA_RELIEVE)
 	piso.material_override = tinte_3d
 	espacio.add_child(piso)
 
@@ -92,6 +92,8 @@ func _crear_objetos() -> void:
 			puente.position = Vector3(p.x, 0, p.y)
 			var material := ShaderMaterial.new()
 			material.shader = preload("res://mamposteria.gdshader")
+			var sol: Dictionary = datos.sol
+			material.set_shader_parameter("sol", Vector3(sol.derecha, sol.frente, sol.altura))
 			for malla: MeshInstance3D in puente.find_children("*","MeshInstance3D",true,false):
 				malla.material_override = material
 			espacio.add_child(puente)
@@ -115,6 +117,7 @@ func mostrar(modo: int) -> void:
 	espacio.visible = modo != 0
 	disable_3d = modo == 0
 	if modo > 0:
+		tinte_3d.set_shader_parameter("sombra", SOMBRA_NORTE if P.giro(modo) == 0 else SOMBRA_DIAGONAL)
 		camara_3d.rotation_degrees = Vector3(-P.elevacion(modo), P.giro(modo), 0)
 		camara_3d.current = true
 		msaa_3d = Viewport.MSAA_4X

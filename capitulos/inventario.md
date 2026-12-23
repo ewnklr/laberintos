@@ -1,6 +1,6 @@
 # Inventario visual
 
-Catálogo de 144 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La referencia de luz y pincelada es la lámina de pradera. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
+Catálogo de 144 tipos destinados a la producción de piezas independientes. Las variantes de un mismo tipo conservan las reglas de juego. La lámina de pradera fija la pincelada. La [dirección de luz del mapa](arte.md) se aplica a todas las piezas, incluidas las variantes de una misma especie. Los objetos y construcciones opcionales no habilitan por sí mismos una acción en el escenario inicial.
 
 ## Relaciones de la ontología
 

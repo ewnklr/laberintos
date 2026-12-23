@@ -6,7 +6,9 @@ El mapa de exploración tiene **escala fija, sin zoom**. La lámina acotada de e
 
 La estrategia de aventuras por turnos de fines de los noventa inspira la lectura de destinos a distancia y la decisión de desviarse antes de cerrar el día. Las miniaturas pintadas guían la proporción entre edificios, árboles y personajes. La ilustración botánica orienta la comparación de especies.
 
-Cámara ortográfica elevada 45°, norte arriba, sin horizonte. Luz cálida desde arriba a la izquierda, sombra corta hacia la derecha y abajo. Cada casilla mide 32 × 32 px. El área útil de referencia de 1536 × 1024 px, descontados los paneles, abarca 48 × 32 casillas.
+La luz cálida llega desde abajo a la derecha de la pantalla. El sol está por encima del terreno y del lado del observador. Las sombras se proyectan hacia arriba a la izquierda y se oscurecen en el apoyo. Esta referencia se mantiene al girar la cámara. En los estudios anteriores puede variar la dirección de luz.
+
+La lámina de escala usa una cámara ortográfica elevada 45°, norte arriba, sin horizonte. El laboratorio compara esta referencia plana con vistas ortográficas elevadas 30° y 22°. Cada casilla del plano mide 32 × 32 px. El área útil de referencia de 1536 × 1024 px, descontados los paneles, abarca 48 × 32 casillas.
 
 ## La escala del mapa
 
