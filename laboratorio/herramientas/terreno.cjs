@@ -2,8 +2,12 @@
 /* Pradera y río. Todas las coordenadas se expresan en píxeles del mundo. */
 const path = require('node:path')
 const assert = require('node:assert/strict')
-const sharp = require("../../series/node_modules/sharp")
+const sharp = require('sharp')
 
+// Las motas de suelo ocupan uno a cinco píxeles. En el tapiz común se
+// hornea la dirección intermedia entre norte y diagonal, visible a la
+// derecha y al frente en ambas orientaciones.
+const [solX,solY] = require('./sol.cjs').direccion(22.5)
 const size = 1600
 const buffer = Buffer.alloc(size * size * 3)
 const { floor, round, sqrt, abs, sin, min, max, PI } = Math
@@ -175,16 +179,16 @@ function world(pasto,w,h){
         -26*bell((v-10.3-wear)/.8)+16*bell((v-9.1-wear*.78)/1.05)
         -21*bell((v-2.86+wear)/.76) -7*bell((v-.2)/1.3)
       const value=tracks*ridge+mid*7+low*4+high*10+pebble*21+soil*11-15*ramp(6,12,v)
-      r=lerp(r,213+value*1.09,ink)
-      g=lerp(g,155+value,ink)
-      b=lerp(b,80+value*.83,ink)
+      r=lerp(r,207+value*1.04,ink)
+      g=lerp(g,154+value,ink)
+      b=lerp(b,83+value*.83,ink)
     }
     write(idx,r,g,b)
   }
 }
 
 // Rasgos de primer plano. Las pequeñas caras de piedra conservan contraste a 1:1.
-const dark=[21,27,7],rockDark=[37,30,23],deep=[2,24,29],foam=[152,224,230]
+const dark=[29,35,20],rockDark=[49,40,32],deep=[2,24,29],foam=[152,224,230]
 function stone(x,y,r,wet=false,moss=false){
   x=round(x);y=round(y)
   const h=r*(wet ? .50+rand()*.4 : .75+rand()*.49)
@@ -193,8 +197,8 @@ function stone(x,y,r,wet=false,moss=false){
   const cut=rand()*.85-.42,ash=rand()*34,ochre=rand()*21
   const palette=[107+ochre,91+ochre*.61,68+ash]
   const contact=wet?deep:dark
-  oval(x+w*.14,y+1.4,w*1.45+1,h*.68+1,contact,.7,.14)
-  oval(x+w*.34,y+.3,w*1.3+.9,h*.44+.5,contact,.61,.35)
+  oval(x-.56*h*solX,y-.56*h*solY,w*1.45+1,h*.76+1,contact,.61,.14)
+  oval(x-w*.12,y+.3,w*1.3+.9,h*.44+.5,contact,.65,.35)
   if(wet){
     for(let i=0;i<r*4;i++){
       const offs=jitter()*.52*r
@@ -215,19 +219,19 @@ function stone(x,y,r,wet=false,moss=false){
       const top=v+.16*u+noise(i,j,3)*.18
       const crack=k-cut-.28*v
       let intensity
-      if(top<-.51) intensity=76-45*top-26*u
-      else if(top<-.39) intensity=45+rand()*34
-      else if(crack<-.53) intensity=21-24*v-8*u
-      else if(crack<-.23) intensity=-16-39*v
-      else if(crack<-.035) intensity=48-41*v
-      else if(crack<.09) intensity=-24-22*v
-      else if(crack<.41) intensity=13-12*u-29*v
-      else intensity=-22-24*u-14*v
-      intensity+=jitter()*22+noise(i,j,1.23)*12-35*ramp(.08,.6,v)
+      if(top<-.51) intensity=46-18*top+32*u
+      else if(top<-.39) intensity=34+rand()*26+24*u
+      else if(crack<-.53) intensity=-43-11*v+14*u
+      else if(crack<-.23) intensity=-15-18*v
+      else if(crack<-.035) intensity=22-19*v
+      else if(crack<.09) intensity=-29-12*v
+      else if(crack<.41) intensity=31+14*u-7*v
+      else intensity=17+23*u-6*v
+      intensity+=jitter()*15+noise(i,j,1.23)*9-26*ramp(.25,.68,v)
       let color=add(palette,intensity,intensity*.95,intensity*.87)
       if(moss && v>-.25 && noise(i+20,j,2)+v*.63>.65) color=mix(color,[106,113,21],.65)
       if(wet && v>.24)color=mix(color,[33,45,42],ramp(.24,.65,v)*.51)
-      if(dist>.87) color=mix(color,rockDark,clamp(.47+.24*u+.22*v))
+      if(dist>.87) color=mix(color,rockDark,clamp(.43-.26*u+.16*v))
       if(dist>.97 && v>-.65) color=contact
       pixel(i,j,color)
     }
@@ -250,7 +254,7 @@ function grass(x,y,r,reeds=false){
   const d=rand()*32-16
   const reedBase=[52+d,57+d*.67,6], low=[77+d,99+d*.88,7]
   const straw=[230,193,67],lime=[191+d,186+d,27]
-  oval(x+width*.27,y+1,width*1.23,r*.46+1,dark,.57,.12)
+  oval(x-r*.37*solX,y-r*.37*solY,width*1.25,r*.53+1,dark,.5,.12)
   for(let i=0;i<r*.8+4;i++){
     const l=rand()*2-1
     const x0=x+.33*l*width,y0=y+jitter()*1.8
@@ -259,17 +263,17 @@ function grass(x,y,r,reeds=false){
     const tuft=rand()>.83
     const c1=reeds?reedBase:low
     const c2=tuft?straw:lime
-    const luma=.58+rand()*.41
+    const luma=.57+rand()*.38+.12*l
     for(let j=0;j<up;j++){
       const f=j/up
       const xx=round(x0+side*(.36*f+.64*f*f)),yy=round(y0-j)
-      pixel(xx+1,yy+1,dark,reeds ? .71 : .53)
+      pixel(xx-1,yy+1,dark,reeds ? .63 : .48)
       pixel(xx,yy,mix(c1,c2,f*luma))
-      if(j<up*.67 && rand()>.38)pixel(xx-1,yy,mix(c1,c2,(.18+f)*luma),.64)
+      if(j<up*.67 && rand()>.38)pixel(xx+1,yy,mix(c1,c2,(.18+f)*luma),.64)
     }
     if(reeds && tuft){
       const k=round(x0+side),v=round(y0-up)
-      stroke(k+1,v+1,k+1,v-2,[47,31,8],.85)
+      stroke(k-1,v+1,k-1,v-2,[47,31,8],.85)
       stroke(k,v,k,v-2,[163,91,33],1)
       pixel(k,v-2,[249,178,63])
     }
@@ -285,27 +289,27 @@ function flowers(x,y,r,type){
     if(!inside(xx,yy) || distBank(xx,yy)<0 || distRoad(xx,yy)<10) continue
     const h=1+rand()*3
     const tint=add(color,jitter()*26)
-    if(rand()>.48)stroke(xx+1,yy+1,xx+1,yy+h,dark,.48)
-    if(rand()>.38)pixel(xx-1,yy+1,[133,134,19])
-    pixel(xx+1,yy,shade,.72);pixel(xx,yy+1,shade,.83)
+    if(rand()>.48)stroke(xx-1,yy+1,xx-1,yy+h,dark,.48)
+    if(rand()>.38)pixel(xx+1,yy+1,[133,134,19])
+    pixel(xx-1,yy,shade,.72);pixel(xx,yy+1,shade,.83)
     pixel(xx,yy,tint)
     if(rand()>.54){
-      pixel(xx-1,yy,mix(tint,[247,230,135],.17))
+      pixel(xx+1,yy,mix(tint,[247,230,135],.17))
       pixel(xx,yy-1,add(tint,13))
-      pixel(xx-1,yy+1,mix(tint,[191,89,11],.45))
+      pixel(xx+1,yy+1,mix(tint,[191,89,11],.45))
     }
   }
 }
 function chip(x,y,q){
   const mid=q?[196,142,76]:[134,102,74]
   const shadow=q?[83,41,4]:[35,30,3]
-  pixel(x+1,y+1,shadow,.77);pixel(x,y+1,shadow,.92)
-  pixel(x+1,y,mid)
-  pixel(x,y,add(mid,jitter()*43+53))
+  pixel(x-1,y-1,shadow,.66);pixel(x,y-1,shadow,.71)
+  pixel(x-1,y,mid)
+  pixel(x,y,add(mid,jitter()*32+41))
   if(rand()>.51){
-    pixel(x-1,y,mid)
-    pixel(x-1,y+1,shadow,.61)
-    pixel(x,y-1,add(mid,69))
+    pixel(x,y+1,mid)
+    pixel(x+1,y-1,shadow,.58)
+    pixel(x+1,y,add(mid,57))
   }
 }
 
@@ -352,14 +356,14 @@ function decorate(){
       const yellow=rand()>.75
       const c=yellow?[209,176,65]:[125,146,30]
       const dd=rand()
-      pixel(x+1,y+1,dark,.19+dd*.21)
+      pixel(x-1,y-1,dark,.19+dd*.21)
       pixel(x,y,c,.26+dd*.35)
-      if(rand()>.61)pixel(x-1,y+1,c,.57)
+      if(rand()>.61)pixel(x+1,y+1,c,.57)
       if(yellow && rand()>.83){
         for(let k=0;k<3;k++){
           const u=round(x+jitter()*5),v=round(y+jitter()*3)
           pixel(u,v+1,[68,46,1],.49);pixel(u,v,[225,181,65],.59)
-          if(rand()>.58)pixel(u-1,v,[245,201,79],.57)
+          if(rand()>.58)pixel(u+1,v,[245,201,79],.57)
         }
       }
     }
@@ -425,7 +429,7 @@ function decorate(){
     } else if(noise(x,y,75,52)+noise(x+120,y,36,22)*.7>.38){
       for(let j=0;j<4;j++){
         const u=x+jitter()*10,v=y+jitter()*6
-        pixel(u+1,v+1,[59,52,13],.8)
+        pixel(u-1,v-1,[59,52,13],.69)
         pixel(u,v,pick([[232,162,45],[246,209,184],[245,223,100]]),.72)
       }
     }

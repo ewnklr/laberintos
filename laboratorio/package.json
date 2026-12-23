@@ -1,0 +1,8 @@
+{
+  "name": "laboratorio-laberintos",
+  "private": true,
+  "dependencies": {
+    "@img/sharp-wasm32": "0.35.5",
+    "sharp": "0.35.5"
+  }
+}

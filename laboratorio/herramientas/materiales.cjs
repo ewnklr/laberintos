@@ -1,7 +1,7 @@
 'use strict'
 // Atlas de texturas con un margen transparente. El ancla queda en la misma
 // posición relativa al recortar cada PNG. Un solo lote para todos los sprites 2D.
-const sharp=require('../../series/node_modules/sharp')
+const sharp=require('sharp')
 const fs=require('node:fs')
 const path=require('node:path')
 const assert=require('node:assert/strict')
@@ -10,6 +10,9 @@ const dir=path.join(__dirname,'../godot/arte')
 const file=name=>path.join(dir,name)
 const atlas=name=>path.join(__dirname,'../../web/estudios',name+'.png')
 const trees=require('./arboles/tipos.json')
+const {sol}=require('./sol.cjs')
+const {iluminar}=require('./iluminar.cjs')
+const sombras=require('./sombras.cjs')
 const {edificio,dimensiones}=require('./edificios.cjs')
 // Los cuatro índices siguen el orden de Vista en Godot. Render, inspección y
 // prueba de oclusiones comparten el mismo nombre de región en cada vista.
@@ -48,45 +51,6 @@ async function sprite(k){
   if (catalog[k])return [atlas(k),...catalog[k].apoyo]
   return [atlas(k),112,157]
 }
-const dirt=Buffer.alloc(1600*1600)
-const deposit=(x,y,a)=>{
-  if(x<0||y<0||x>=1600||y>=1600)return
-  const i=x+y*1600
-  dirt[i]=Math.max(dirt[i],Math.round(a))
-}
-function cast(d,k,x,y) {
-  const {pixels,w,h,ax,ay}=d
-  const plant=!!trees[k]
-  const radius=k==='jinete'?14:plant?(k.startsWith('j')?6:10):Math.round(w*.33)
-  for(let j=-9;j<=9;j++)for(let i=-radius*2;i<=radius*2;i++){
-    const v=Math.exp(-((i/radius)**2+(j/4)**2))
-    deposit(x+i,y+j,201*v)
-  }
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-    const a=pixels[4*(i+w*j)+3]/255
-    if(!a)continue
-    const dx=i-ax,dy=ay-j
-    if(dy<0||dy>135)continue
-    const strength=plant?.45:.37
-    const drift=plant?.37:.29
-    deposit(x+Math.round(dx*(plant?.79:.94)+dy*drift),y+Math.round(dy*.21+dx*.075),strength*255*a)
-  }
-}
-// La entrada está en (0,0). La sombra de contacto recorre la planta
-// completa, también al mirar la fachada desde el norte.
-function apoyoEdificio(k,x,y){
-  const [a,f,h]=dimensiones[k]
-  const molino=k==='aserradero'
-  for(let j=-f-6;j<=h*.3+8;j++)for(let i=-a-6;i<=a+h*.4+7;i++){
-    const planta=Math.abs(i)<=a+3&&j>=-f-3&&j<=3
-    const lateral=molino&&i>=a&&i<=a+24&&j>=-61&&j<=-17
-    const rampa=molino&&i>=-24&&i<=8&&j>=0&&j<=26
-    const sombra=i>=-a+8&&i<=a+h*.36&&j>=-f+10&&j<=h*.21
-    const poste=Math.abs(Math.abs(i)-a)<6 && Math.min(Math.abs(j),Math.abs(j+f))<6
-    const rueda=molino&&i>=a&&i<=a+24&&Math.abs(j+39)<7
-    deposit(x+i,y+j,poste||rueda?211:planta||rampa?156:lateral?112:sombra?77:0)
-  }
-}
 
 async function materialize(){
   const all={},sheets=[]
@@ -96,6 +60,7 @@ async function materialize(){
     const [input,px,py]=await sprite(key)
     const {data:pixels,info}=await sharp(input).ensureAlpha().trim({threshold:1}).raw().toBuffer({resolveWithObject:true})
     const w=info.width,h=info.height,ax=px+info.trimOffsetLeft,ay=py+info.trimOffsetTop
+    iluminar(key,pixels,w,h)
     assert(Number.isInteger(ax)&&Number.isInteger(ay))
     if(left+w+3>width){left=3;top+=line+6;line=0}
     all[key]={pixels,w,h,ax,ay,rect:[left,top,w,h,ax,ay]}
@@ -106,24 +71,8 @@ async function materialize(){
   await make(sharp({create:{width,height:top+line+3,channels:4,background:'#0000'}}).composite(sheets),'piezas')
   const recipes={}
   for(const [name,{rect}] of Object.entries(all))recipes[name]=rect
-  fs.writeFileSync(file('valle.json'),JSON.stringify({semilla:SEED,ancho:1600,sprites:recipes,proyecciones,piezas:seeds},null,0)+'\n')
-  for(const [key,x,y] of seeds)if(key!=='puente'&&!talleres.includes(key))cast(all[key],key,x,y)
-  const comun=Buffer.from(dirt)
-  for(const suffix of ['2d','3d']){
-    comun.copy(dirt)
-    for(const [k,x,y] of seeds){
-      if(!talleres.includes(k))continue
-      if(suffix==='2d')cast(all[k],k,x,y)
-      else apoyoEdificio(k,x,y)
-    }
-    const soft=await sharp(dirt,{raw:{width:1600,height:1600,channels:1}}).blur(1.4).greyscale().raw().toBuffer()
-    const shadows=Buffer.alloc(1600*1600*4)
-    for(let i=0;i<soft.length;i++){
-      shadows[4*i]=28;shadows[4*i+1]=22;shadows[4*i+2]=7;shadows[4*i+3]=soft[i]
-    }
-    const sheet=sharp(shadows,{raw:{width:1600,height:1600,channels:4}})
-    await make(sheet.composite([{input:file('sombra-'+suffix+'.png'),left:704,top:720}]),'sombras-'+suffix)
-  }
+  fs.writeFileSync(file('valle.json'),JSON.stringify({semilla:SEED,ancho:1600,sol,sprites:recipes,proyecciones,piezas:seeds},null,0)+'\n')
+  await sombras.generar(all,seeds,file,make)
   const land=path.join(__dirname,'terreno.png')
   await make(sharp(land),'suelo')
   const objects=[]

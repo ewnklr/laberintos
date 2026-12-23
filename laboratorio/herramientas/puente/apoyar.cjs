@@ -1,10 +1,11 @@
 'use strict'
-/** Sombra de la misma malla sobre un plano de agua. Las dos salidas usan
+/** Sombra de la misma malla sobre un plano de agua. Las tres salidas usan
  * ancla (96,80), con profundidad 1:1 sobre el suelo y 1:2 sobre el sprite. */
+const {direccion} = require('../sol.cjs')
 const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
-const sharp = require('../../../series/node_modules/sharp')
+const sharp = require('sharp')
 const folder = process.argv[2] ? path.resolve(process.argv[2]) : __dirname
 const file = name => path.join(folder, name)
 const bytes = fs.readFileSync(file('puente.glb'))
@@ -51,10 +52,11 @@ function silhouette(dx, dz, ratio) {
   }
   return mask
 }
-async function draw(name, ratio) {
+async function draw(name, ratio, giro) {
+  const [dx,dz]=direccion(giro)
   const blur = async (mask, radius) =>
     sharp(mask, {raw: {width, height, channels: 1}}).blur(radius).greyscale().raw().toBuffer()
-  const shade = await blur(silhouette(.365, .271, ratio), 1.35)
+  const shade = await blur(silhouette(-dx, -dz, ratio), 1.35)
   const contact = await blur(silhouette(0, 0, ratio), 1.75)
   const data = Buffer.alloc(width * height * 4)
   for (let y = 0; y < height; y++) {
@@ -68,9 +70,9 @@ async function draw(name, ratio) {
       const base = near(54, 18, 7.6, 4.4)
       const water = Math.min(1, Math.max(0, (47 - u) / 7))
       const attenuation = .95 + .04 * Math.sin(.83 * x + 2.61 * y)
-      data[4*i] = 32 - 29 * water
-      data[4*i + 1] = 20 + 4 * water
-      data[4*i + 2] = 13 + 23 * water
+      data[4*i] = 20 - 17 * water
+      data[4*i + 1] = 27 - 3 * water
+      data[4*i + 2] = 34 + 2 * water
       data[4*i + 3] = Math.min(209, Math.round(attenuation * (
         (.21 + .10 * water) * shade[i] + (.16 + .11 * water) * contact[i] + .40 * 255 * (pier + base)
       )))
@@ -79,7 +81,7 @@ async function draw(name, ratio) {
   await sharp(data, {raw: {width, height, channels: 4}})
     .withMetadata({density: 96, orientation: 1}).png().toFile(file(name))
 }
-Promise.all([draw('sombra-2d.png', .5), draw('sombra-3d.png', 1)]).catch(error => {
+Promise.all([draw('sombra-2d.png', .5, 0), draw('sombra-3d.png', 1, 0), draw('sombra-45.png', 1, 45)]).catch(error => {
   console.error(error)
   process.exitCode = 1
 })

@@ -133,3 +133,23 @@ test('La llanta y las paletas cierran el tambor visto de canto desde el norte',a
     assert(alfa>=128,'Se ve suelo a través de la llanta en '+[x,dy])
   }
 })
+
+test('Las seis vistas de los talleres se reproducen con el mismo recorte, apoyo y pintura',async()=>{
+  const {edificio}=require('../herramientas/edificios.cjs')
+  const {iluminar}=require('../herramientas/iluminar.cjs')
+  for(const tipo of ['aserradero','cobertizo']){
+    for(const [vista,elevacion,giro] of [[1,30,0],[2,30,45],[3,22,45]]){
+      const id=proyecciones[tipo][vista]
+      const [png,x,y]=await edificio(tipo,elevacion,giro)
+      const {data,info}=await sharp(png).ensureAlpha().trim({threshold:1}).raw().toBuffer({resolveWithObject:true})
+      const {width:w,height:h}=info
+      assert.deepEqual([w,h,x+info.trimOffsetLeft,y+info.trimOffsetTop],sprites[id].slice(2),id)
+      iluminar(id,data,w,h)
+      const publicada=await pieza(id)
+      for(let i=0;i<data.length;i+=4){
+        assert.equal(data[i+3],publicada.data[i+3],id+' cobertura')
+        if(data[i+3]===255)assert.equal(data.readUInt32BE(i),publicada.data.readUInt32BE(i),id+' color')
+      }
+    }
+  }
+})

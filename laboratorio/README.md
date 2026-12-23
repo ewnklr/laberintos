@@ -26,9 +26,17 @@ El área de observación mide 736 × 480 píxeles lógicos. Si falta espacio se 
 
 - El suelo mide 1600 × 1600 unidades, una muestra de 50 × 50 casillas para comparar cámaras. Los tamaños de escenario definidos en el atlas se mantienen.
 - El norte corresponde a la dirección negativa del segundo eje. Para la vista 3D se rota el desplazamiento del suelo según el giro y se multiplica su segunda componente por el seno de la elevación. El desplazamiento por arrastre invierte esa transformación. En los bordes, el centro se limita al área que pueden mostrar ambas cámaras.
-- El jinete usa la pieza del atlas a 64 px hasta la coronilla y 96 px hasta el asta. Cada sprite se orienta a cámara y tiene su propio punto de apoyo. El jinete conserva el frente pintado. Los talleres y los árboles cambian de región según la proyección. El suelo 3D usa filtrado lineal para el escorzo y las figuras usan muestreo puntual sin mipmaps.
-- El puente es un modelo de 5770 triángulos con color por vértice. Su proyección frontal también sirve como sprite en la vista plana. Cada cámara 3D tiene su propia máscara para señalar el puente. Los huecos de los arcos dejan ver el río. Las sombras son capas precalculadas. Cambiar el ángulo no recalcula la luz.
-- [valle.json](godot/arte/valle.json) almacena la semilla, el lado del terreno, las regiones `[x, y, ancho, alto, apoyoX, apoyoY]` y las instancias `[tipo, x, y]`. Para cada tipo con varias vistas, `proyecciones` identifica la región del plano, norte, diagonal a 30° y diagonal a 22°, en ese orden. El dibujo y la inspección consultan la misma región. El motor compone cada fotograma con esas piezas. El minimapa se genera por separado.
+- El jinete usa la pieza del atlas a 64 px hasta la coronilla y 96 px hasta el asta. Cada sprite se orienta a cámara y tiene su propio punto de apoyo. El jinete conserva el frente pintado. Los talleres y los árboles cambian de región según la proyección. Las figuras usan muestreo puntual sin mipmaps. A 22° cada fila de pantalla abarca 2,67 texeles del suelo. El shader de terreno integra tres muestras lineales sólo en el eje comprimido, con pesos 0,23, 0,54 y 0,23.
+- El puente es un modelo de 5770 triángulos con color por vértice y normales por cara. Su proyección frontal también sirve como sprite en la vista plana. Cada cámara 3D tiene su propia máscara para señalar el puente. Los huecos de los arcos dejan ver el río. La iluminación de la malla se calcula en el espacio de la cámara.
+- [valle.json](godot/arte/valle.json) almacena la semilla, el vector de luz, el lado del terreno, las regiones `[x, y, ancho, alto, apoyoX, apoyoY]` y las instancias `[tipo, x, y]`. Para cada tipo con varias vistas, `proyecciones` identifica la región del plano, norte, diagonal a 30° y diagonal a 22°, en ese orden. El dibujo y la inspección consultan la misma región. El motor compone cada fotograma con esas piezas. El minimapa se genera por separado.
+
+## Luz y definición a escala de juego
+
+El sol se mantiene abajo a la derecha de la pantalla en las cuatro vistas. [sol.json](herramientas/sol.json) expresa la dirección hacia la fuente en unidades de mapa, con 0,66 a la derecha, 0,95 hacia el observador sobre el suelo y 1 de altura. Para un punto a una unidad del suelo, la sombra se desplaza 0,66 hacia la izquierda y 0,95 hacia el fondo antes de aplicar el escorzo. Con **S** se puede aislar la contribución de las sombras sobre el suelo.
+
+- [Sombras](herramientas/sombras.cjs) proyecta los puntos de cada árbol, la planta y el tejado de los talleres, la silueta de las figuras planas y la malla del puente. La capa plana comprime la profundidad a la mitad. Las vistas 3D usan una capa por giro. A 22° y 30° la cámara proyecta la misma sombra diagonal. Los bordes de la grava y la hierba pequeña quedan pintados en el terreno común con la orientación intermedia entre los dos giros.
+- [Iluminación](herramientas/iluminar.cjs) trata la textura de cada material en su tamaño de salida. En las piezas pintadas aproxima el relieve a partir de la cobertura y la luminancia de píxeles vecinos. Conserva la transparencia original, el apoyo y la orientación. La luz de las copas se calcula con la geometría de ramas y hojas. En las vistas 3D del aserradero y los cobertizos se calcula la incidencia sobre los faldones y paredes antes del acabado.
+- El puente almacena la piedra sin luz directa. Blender y [el shader de mampostería](godot/mamposteria.gdshader) usan los mismos coeficientes de luz ambiente, incidencia directa y cielo. Si cambia el sol hay que volver a generar también el puente con `node laboratorio/herramientas/generar.cjs --puente`, importar y exportar de nuevo. La orientación es fija durante la partida.
 
 ## Ejecutar y exportar
 
@@ -60,17 +68,22 @@ La semilla 45271 produce 422 instancias y 54 regiones. Las cuatro vistas compart
 - [Botánica](herramientas/arboles/botanica.cjs) agrupa las hojas con una orientación e iluminación común por rama. [Proyección](herramientas/arboles/proyeccion.cjs) resuelve la cobertura del mismo ejemplar a 22° y 30°, elimina píxeles opacos aislados y cierra huecos de uno o dos píxeles dentro del follaje. El plano y el norte comparten la copa de 30°. Las doce variantes conservan el pie del tronco.
 - [Sembrado](herramientas/sembrar.cjs) excluye el agua, los caminos y los accesos. En el último paso comprueba la altura y anchura estimadas de cada copa en la diagonal baja. Si invade el centro de un recurso, un taller o un tajo, sustituye el árbol por un ejemplar joven de la misma especie en el mismo lugar. El cambio se aplica al mundo entero. Para evaluar otra distribución hay que cambiar la semilla y regenerar las texturas y las sombras.
 
-Las herramientas usan Node.js 24 y la dependencia Sharp del atlas. El paso opcional `--puente` requiere Blender 5.0.1, a través de `blender` en el PATH o de la variable `BLENDER`. Sin esa opción se conservan el GLB y las máscaras existentes.
+Las herramientas usan Node.js 24. Instalar las dependencias de ambos directorios. El atlas usa Sharp nativo para los marcos. Para las piezas de mapa, `laboratorio/.npmrc` excluye los módulos nativos opcionales y el archivo de bloqueo fija Sharp 0.35.5 con resvg 0.48.1 en WebAssembly. El mismo dibujo SVG puede variar un píxel al recortarse con otro rasterizador. El generador aísla los procesos de mapa de las rutas globales de Node para que el entorno del equipo no cambie el resultado. La prueba de las seis proyecciones de los talleres compara la cobertura, el apoyo y el color opaco con cada región publicada.
+
+El paso opcional `--puente` requiere Blender 5.0.1, a través de `blender` en el PATH o de la variable `BLENDER`. Sin esa opción se conservan el GLB y las máscaras existentes.
 
 ```sh
 npm ci --prefix series
+npm ci --prefix laboratorio
 node laboratorio/herramientas/generar.cjs
-node --test laboratorio/pruebas/*.test.cjs
+node --no-global-search-paths --test laboratorio/pruebas/*.test.cjs
 godot --headless --path laboratorio/godot --import
 godot --headless --path laboratorio/godot --script ../pruebas/motor.gd
 ```
 
 Las pruebas validan la continuidad de los caminos, el área visible de las piezas principales, las dimensiones del atlas, el modelo, las cuatro proyecciones, su inversa, los bordes, las capas y los objetos identificables. [Lectura](pruebas/lectura.test.cjs) mide el ángulo de las cumbreras sobre los píxeles finales. En diagonal, la pendiente esperada es el seno de la elevación y se toleran 2° de diferencia angular. Para las copas se cuenta la fracción de píxeles interiores cuya luminancia difiere más de 36 niveles de la mediana de sus ocho vecinos. El límite conjunto es 11 % en cada elevación. También se comprueban contraste, perforaciones y bordes. [Visibilidad](pruebas/visibilidad.cjs) calcula oclusiones a partir de las máscaras y del centro inicial. Cada taller y recurso de esta escena debe conservar al menos el 98 % visible en las cuatro cámaras. En caso de cambiar el arte hay que volver a exportar antes del recorrido web.
+
+[Luz](pruebas/luz.test.cjs) compara la luminancia de ambos lados de las piezas y la opacidad de la sombra en zonas simétricas respecto del apoyo. Para estimar el detalle interior se mide cuánto difiere cada píxel opaco de la media de sus cuatro vecinos opacos. Las medias de los seis grupos deben estar entre 9 y 22 niveles sobre 255 y la mayor debe ser inferior a 1,65 veces la menor. El recorrido de navegador comprueba que menos del 3,5 % de los píxeles interiores del puente supera 232 niveles de luminancia en cada vista.
 
 Con Playwright disponible en Node.js y Chrome instalado, el siguiente recorrido sirve la exportación temporalmente en la interfaz local, ejercita los controles y deja las capturas fuera del repositorio.
 

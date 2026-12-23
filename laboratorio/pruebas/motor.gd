@@ -39,6 +39,10 @@ func pruebas() -> void:
 	for m in 4:
 		lab.accion(m)
 		await process_frame
+		var suelo: ShaderMaterial = j.tinte_2d if m == 0 else j.tinte_3d
+		var capa: Texture2D = suelo.get_shader_parameter("sombra")
+		var nombre_capa: String = ["2d", "3d", "45", "45"][m]
+		comprobar(capa.resource_path == "res://arte/sombras-" + nombre_capa + ".png", "Sombras de la vista %s" % m)
 		if m > 0:
 			comprobar(j.camara_3d.rotation_degrees.is_equal_approx(Vector3(-22 if m==3 else -30,45 if m>=2 else 0,0)), "Ángulos de la cámara")
 			for clave: String in ["aserradero","cobertizo","r1","a2","p3","j1"]:
@@ -47,6 +51,7 @@ func pruebas() -> void:
 				comprobar(id==clave+sufijo,"Proyección de %s en modo %s" % [clave,m])
 				var ficha: Array = j.datos.sprites[id]
 				var tarjeta: Sprite3D = j.elementos[j.nombres.find(clave)]
+				comprobar(tarjeta.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST and tarjeta.pixel_size == 1.0, "Píxel nativo de "+id)
 				comprobar(tarjeta.region_rect==Rect2(ficha[0],ficha[1],ficha[2],ficha[3]),"Máscara y dibujo de "+id)
 				comprobar(tarjeta.offset==(tarjeta.region_rect.size*.5-Vector2(ficha[4],ficha[5]))*Vector2(1,-1),"Apoyo de "+id)
 		comprobar(j.centro==P.INICIO, "Cambiar de vista conserva el centro")

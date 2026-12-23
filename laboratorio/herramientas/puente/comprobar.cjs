@@ -1,6 +1,6 @@
 'use strict'
 // Prueba las posiciones de los puntos del glTF y la cobertura sobre la referencia ortográfica.
-const fs=require('node:fs'), assert=require('node:assert/strict'), sharp=require('../../../series/node_modules/sharp')
+const fs=require('node:fs'), assert=require('node:assert/strict'), sharp=require('sharp')
 const glb=fs.readFileSync('puente.glb'), end=20+glb.readUInt32LE(12)
 const info=JSON.parse(glb.subarray(20,end))
 const prim=info.meshes[0].primitives[0]
