@@ -1,5 +1,5 @@
 'use strict'
-const {create,unit,sum,per,sub,mix,cross,dot,sat}=require('./botanica.cjs')
+const {create,unit,mix,cross,dot,sat}=require('./botanica.cjs')
 const dir=__dirname+'/sprites'
 const key=process.argv[2],args=require('./tipos.json')[key],type=args[0],sh=require('sharp')
 const fs=require('node:fs'),assert=require('node:assert/strict')
@@ -46,15 +46,28 @@ function lit(map,pt,id){
  }
  return f/5
 }
-let palette={
-  leaves:[[11,17,16],[24,34,20],[42,59,19],[73,88,19],[116,122,23],[155,145,27],[191,169,36],[232,199,60],[252,224,93],[255,239,154]],
+const palette={
+  leaves:[[16,20,16],[30,37,22],[49,59,26],[69,82,26],[94,105,26],[127,124,22],[166,151,27],[206,176,32],[235,203,45],[255,232,87]],
   wood:[[19,14,12],[41,28,17],[62,40,21],[83,55,29],[105,74,39],[123,90,56],[153,117,80],[171,130,79],[193,152,97],[218,177,118]]
 }
-if(type==='pino')palette.leaves=[[11,19,19],[21,35,30],[31,52,36],[44,71,39],[67,95,43],[96,122,53],[131,149,64],[181,184,83],[218,210,102],[249,237,149]]
-if(type==='abedul')palette.leaves=[[19,24,12],[39,48,12],[69,74,17],[93,110,16],[143,137,30],[173,164,37],[215,182,31],[236,215,59],[255,231,101],[255,241,151]]
+if(type==='pino')palette.leaves=[[12,19,23],[15,28,30],[17,39,40],[20,51,48],[23,63,54],[29,74,56],[45,90,53],[99,123,45],[177,164,39],[247,214,61]]
+if(type==='abedul')palette.leaves=[[17,23,15],[29,38,17],[46,53,15],[74,76,17],[103,101,19],[142,125,26],[185,155,23],[220,179,31],[254,217,69],[255,241,145]]
 function color(t,arr){
  const d=sat(t,.0,.9999)*(arr.length-1),a=floor(d)
  return mix(arr[a],arr[a+1],d-a)
+}
+function barkColor(point,radiance,highlight,sun,ambient){
+ const [x,y,z]=point.p
+ let rgb=color(radiance*point.d*(.71+.29*sat(z/16)),palette.wood)
+ if(type==='abedul'&&z>0){
+   const bark=z+.13*y+sin(x*.57)*.46
+   const scars=sin(bark*.91)+.65*cos(bark*2.67+x*.5)+.38*cos(bark*5.6+y*.82)
+   const v=sat(.29+.46*highlight+.12*sun+.17*ambient+.19*(point.d-1)+.09*point.n[1])*(.36+.64*sat(z/9))
+   const white=sat(1-(scars-.59)*2.81)*sat(point.rad*6.3-.41)*(.68+.31*highlight)
+   rgb=mix(rgb,[v*253,v*236,v*213],white)
+ }
+ if(z<6&&x*x+y*y>136)rgb=mix(rgb,[55,65,12],.38*sat(1-z/6))
+ return rgb
 }
 function illuminate(){
  for(let k=0;k<P.length;k++){
@@ -65,21 +78,37 @@ function illuminate(){
    if(a.k){
       const shine=pow(sat(.28+N*.72),1.16)
       const base=.115+.185*ambient+.044*sky+.046*(a.clr-.4)
-      const radiance=base*.84+(.082+shine*.393)*sun**1.48
-      const gain=sat(a.d,.21,1.4)*(type==="pino" ? .93 : 1)
+      const exposure=type==='pino'?1:.9+.16*sat((p[0]+p[2]*.42)/32)
+      const radiance=(base*.84+(.082+shine*.393)*sun**1.48)*exposure
+      const gain=sat(a.d,.21,1.4)*(type==='pino' ? .93 : 1)
       const rgb=color(radiance*gain,palette.leaves)
-      let stain=31*(a.clr-.55);if(key==="r2"||key==="j1"||key==="a2"){rgb[0]*=.81;rgb[1]*=.95;rgb[2]+=4}if(key==="r3"||key==="a1"){rgb[0]*=1.025;rgb[1]*=.91;rgb[2]*=.92}
+      const stain=(type==='pino'?6:31)*(a.clr-.55)
+      if(['r4','p4','a4','j5'].includes(key)){
+        rgb[0]*=.75
+        rgb[1]*=.98
+        rgb[2]+=3
+      }
+      if(['r2','j1','a2','r5'].includes(key)){
+        rgb[0]*=.81
+        rgb[1]*=.95
+        rgb[2]+=4
+      }
+      if(key==='r3'||key==='a1'){
+        rgb[0]*=1.025
+        rgb[1]*=.91
+        rgb[2]*=.92
+      }
       a.color=[sat(rgb[0]+stain*.9,4,255),sat(rgb[1]-stain*.15,7,255),sat(rgb[2]-stain*.18,0,255)]
    }else{
       const highlight=sat(.24+N*.76)
       const radiance=(.087+.125*ambient+.105*right+.064*sky+highlight*(.315+.19*sun)+sun*.097)*(.37+.63*sat(p[2]/10))
-      a.color=color(radiance*a.d*(.71+.29*sat(p[2]/16)),palette.wood); if(type==="abedul"){const [x,y,z]=p;const bark=(z+.13*y+sin(x*.57)*.46),scars=sin(bark*.91)+.65*cos(bark*2.67+x*.5)+.38*cos(bark*5.6+y*.82);const v=sat(.33+.39*highlight+.14*sun+.21*ambient+.26*(a.d-1)+.15*a.n[1])*(.32+.68*sat(z/12));if(scars<1.05 && z>0)a.color=mix(a.color,[v*269,v*246,v*211],sat(1-(scars-.68)*3.16)*sat(a.rad*5-1.))} if(p[2]<6 && (p[0]*p[0]+p[1]*p[1])>136) a.color=mix(a.color,[55,65,12],.38*sat(1-p[2]/6))
+      a.color=barkColor(a,radiance,highlight,sun,ambient)
    }
  }
 }
 // Tras resolver la cobertura a 4x, descartar píxeles opacos desconectados.
-// En la copa, cerrar poros de una o dos celdas y limitar brillos aislados.
-// El contorno continuo, los huecos de rama y la corteza quedan intactos.
+// En la copa, reducir los picos de contraste sin suavizar los bordes.
+// Conservar los huecos entre ramas y atenuar las perforaciones puntuales.
 function finishLeaves(rgba,foliage,width){
  const steps=[-width,-1,1,width]
  const ring=[...steps,-width-1,-width+1,width-1,width+1]
@@ -94,24 +123,22 @@ function finishLeaves(rgba,foliage,width){
    }
    if(inside(i)){
      if(!ring.every(d=>inside(i+d)))continue
-     const limit=14+max(...ring.map(d=>value(i+d)))
+     const values=ring.map(d=>value(i+d)).sort((a,b)=>a-b)
+     const median=.5*(values[3]+values[4])
      const here=value(i)
-     if(here>limit){
-       for(let c=0;c<3;c++)output[4*i+c]=round(rgba[4*i+c]*limit/here)
+     const delta=here-median
+     if(Math.abs(delta)>16){
+       const target=here-(type==='pino' ? .2 : .41)*(delta-16*Math.sign(delta))
+       for(let c=0;c<3;c++)output[4*i+c]=min(255,round(rgba[4*i+c]*target/max(1,here)))
      }
      continue
    }
-   if(solid(i))continue
-   if(!steps.some(d=>inside(i+d)))continue
-   const gaps=steps.filter(d=>!inside(i+d))
-   if(gaps.length>1)continue
-   if(gaps.length===1){
-     const j=i+gaps[0]
-     if(solid(j) || !steps.every(d=>j+d===i||inside(j+d)))continue
-   }
-   const rim=steps.map(d=>i+d).filter(inside).sort((a,b)=>value(a)-value(b))
+   if(solid(i)||!steps.some(d=>solid(i+d)))continue
+   const rim=ring.map(d=>i+d).filter(solid)
+   if(rim.length<6)continue
+   rim.sort((a,b)=>value(a)-value(b))
    rgba.copy(output,i*4,rim[1]*4,rim[1]*4+3)
-   output[i*4+3]=255
+   output[i*4+3]=rim.length>6?255:166
  }
  return output
 }

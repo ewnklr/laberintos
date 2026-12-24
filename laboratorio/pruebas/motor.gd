@@ -27,10 +27,17 @@ func pruebas() -> void:
 	comprobar(j.datos.sprites.jinete[3]==96,"Asta del jinete")
 	comprobar(j.datos.sprites.jinete[5]==96,"Apoyo del caballo")
 	comprobar(j.camara_3d.projection==Camera3D.PROJECTION_ORTHOGONAL,"Proyección real")
+	comprobar(P.pixel(Vector2(-.5,.5))==Vector2(0,1), "Mismo desempate a ambos lados de la cámara")
 	comprobar(P.proyectar(Vector2(0,32),0)==Vector2(0,32),"Cuadrícula cuadrada")
 	comprobar(P.proyectar(Vector2(0,32),1).is_equal_approx(Vector2(0,16)),"Escorzo")
 	comprobar(P.proyectar(Vector2(32,0),2).is_equal_approx(Vector2(22.627417,11.313708)),"Rombo")
-	comprobar(j.vista==P.Vista.BAJA and lab.previa==P.Vista.DIAGONAL, "Arranque con las dos diagonales")
+	comprobar(j.vista==P.Vista.PLANO and lab.previa==P.Vista.NORTE, "Arranque con el plano de la ciudad y la vista norte")
+	comprobar(j.centro==Vector2(535,664), "El plano abre sobre la puerta de la ciudad")
+	lab.accion(lab.Accion.COMPARAR)
+	comprobar(lab.otra.vista==1 and j.vista==0 and lab.otra.centro==j.centro,"Cámaras de inicio sincronizadas")
+	lab.accion(lab.Accion.COMPARAR)
+	lab.accion(P.Vista.DIAGONAL)
+	lab.accion(P.Vista.BAJA)
 	comprobar(P.proyectar(Vector2(32,0),3).is_equal_approx(Vector2(22.627417,8.47638)), "Rombo a 22 grados")
 	comprobar(j.mascara("puente")=="puente-45-22", "Silueta de la malla a 22 grados")
 	lab.accion(lab.Accion.COMPARAR)
@@ -54,7 +61,34 @@ func pruebas() -> void:
 				comprobar(tarjeta.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST and tarjeta.pixel_size == 1.0, "Píxel nativo de "+id)
 				comprobar(tarjeta.region_rect==Rect2(ficha[0],ficha[1],ficha[2],ficha[3]),"Máscara y dibujo de "+id)
 				comprobar(tarjeta.offset==(tarjeta.region_rect.size*.5-Vector2(ficha[4],ficha[5]))*Vector2(1,-1),"Apoyo de "+id)
-		comprobar(j.centro==P.INICIO, "Cambiar de vista conserva el centro")
+		if m>0:
+			# Verificar la tarjeta real, además de la proyección matemática
+			# del suelo. Los apoyos de fila impar caen entre dos píxeles en norte.
+			for foco: Vector2 in [j.centro, Vector2(526.5,706.25), Vector2(711.25,847.0)]:
+				j.enfocar(foco)
+				var error_max := 0.0
+				for i in j.elementos.size():
+					var delta := P.proyectar(j.apoyos[i]-j.centro,m)
+					var esperado := (delta+Vector2(.5,.5)).floor()+Vector2(j.size)*.5
+					var real: Vector2 = j.camara_3d.unproject_position(j.elementos[i].position)
+					error_max = maxf(error_max,real.distance_to(esperado))
+				comprobar(error_max<.002,"Registro de todas las tarjetas %s / %s, error %s" % [m,foco,error_max])
+			lab.accion(lab.Accion.CENTRAR)
+		if m==P.Vista.NORTE:
+			for xy: Vector2 in [Vector2(-12,49),Vector2(-12,50)]:
+				lab.inspeccionar(lab.pantalla.get_center()+xy)
+				comprobar((lab.destacado=="Ámbar")==(xy.y==50), "Contorno del ámbar en norte %s" % xy)
+		var inicio := P.interior(P.INICIO,Vector2(j.size),m)
+		var centros := [Vector2(535,664),Vector2(535,664),Vector2(600,664),Vector2(714,714)]
+		comprobar(j.centro==centros[m],"Centro de la cámara %s en la ventana completa" % m)
+		comprobar(j.objetivo==P.INICIO and j.centro==inicio, "Conservar el foco al limitar el encuadre")
+		for ventana: Vector2 in [Vector2(736,480),Vector2(366,480),Vector2(300,420),Vector2(736,250)]:
+			var foco := P.interior(P.inicio(ventana),ventana,m)
+			var ventana_visible := Rect2(-ventana*.5,ventana)
+			var heroe := P.proyectar(Vector2(688,816)-foco,m)
+			comprobar(ventana_visible.encloses(Rect2(heroe-Vector2(33,96),Vector2(66,96))),"Jinete completo en %s, vista %s" % [ventana,m])
+			var puerta := P.proyectar(Vector2(496,688)-foco,m)
+			comprobar(ventana_visible.has_point(puerta), "Acceso de la ciudad visible en %s, vista %s" % [ventana,m])
 		comprobar(j.mundo.visible==(m==0) and j.espacio.visible==(m!=0),"Árbol visible")
 		for pos: Vector2 in [Vector2(688,816),Vector2(800,800),Vector2(1200,110),Vector2(980,455)]:
 			var delta := P.proyectar(pos-j.centro,m)
@@ -65,11 +99,17 @@ func pruebas() -> void:
 				real = j.camara_3d.unproject_position(Vector3(pos.x,0,pos.y))
 			comprobar(real.distance_to(delta+Vector2(j.size)*.5)<.002, "Proyección sobre el motor %s / %s" % [m,pos])
 			comprobar((P.invertir(delta,m)+j.centro).distance_to(pos)<.001, "Inversión de píxeles")
-		for vista: Vector2 in [Vector2(736,480),Vector2(342,460),Vector2(320,210)]:
+		for vista: Vector2 in [Vector2(736,480),Vector2(342,460),Vector2(320,210),Vector2(736,198)]:
 			for destino: Vector2 in [Vector2(-10,-10),Vector2(9999,9999),Vector2(0,1600),Vector2(1600,0)]:
-				for punto in P.esquinas(P.limitar(destino,vista,m),vista,m):
+				var centro_borde := P.limitar(destino,vista,m)
+				var esquina := destino.clamp(Vector2.ZERO,Vector2.ONE*P.LADO)
+				var distancia := P.proyectar(esquina-centro_borde,m).abs()
+				comprobar(distancia.x<=vista.x*.5+.01 and distancia.y<=vista.y*.5+.01,"Esquina alcanzable en %s, vista %s" % [vista,m])
+				for punto in P.esquinas(P.interior(destino,vista,m),vista,m):
 					comprobar(punto.x>=-.001 and punto.y>=-.001 and punto.x<=1600.001 and punto.y<=1600.001,"Contención del mapa")
-		for clave: String in ["jinete","aserradero","ambar","mineral","oro","madera","provisiones","desfiladero","puente"]:
+		for clave: String in ["castillo","molino","pozo","ladera","colina","columnas","dintel",
+				"granito","laja","canto","agujas","estratos","tronco","tocon","rosal","flores","retama",
+				"jinete","aserradero","ambar","mineral","oro","madera","provisiones","desfiladero","puente"]:
 			var id: String = j.mascara(clave)
 			var ficha: Array = j.datos.sprites[id]
 			var hallado := false
@@ -77,14 +117,21 @@ func pruebas() -> void:
 				if item[0]!=clave:
 					continue
 				var apoyo := Vector2(item[1],item[2])
-				var ancla: Vector2 = lab.pantalla.get_center()+P.proyectar(apoyo-j.centro,m).round()
+				j.enfocar(apoyo)
+				var ancla: Vector2 = lab.pantalla.get_center()+P.pixel(P.proyectar(apoyo-j.centro,m))
 				for row in range(3,int(ficha[3]),5):
-					var pixel := ancla+Vector2(floor(ficha[2]/2.0)-ficha[4],row-ficha[5])
-					lab.inspeccionar(pixel)
-					if lab.destacado==lab.NOMBRES[clave] and lab.coordenada==apoyo:
-						hallado = true
+					for col in range(3,int(ficha[2]),5):
+						var pixel := ancla+Vector2(col-ficha[4],row-ficha[5])
+						if lab.pixeles.get_pixel(int(ficha[0]+col),int(ficha[1]+row)).a<.7:
+							continue
+						lab.inspeccionar(pixel)
+						if lab.destacado==lab.NOMBRES[clave] and lab.coordenada==apoyo:
+							hallado = true
+							break
+					if hallado:
 						break
-				break
+				if hallado:
+					break
 			comprobar(hallado,"Objeto inspeccionable %s en vista %s" % [clave,m])
 		# Los dos cobertizos requieren desplazar la cámara para ver la pieza completa.
 		# Inspeccionar también partes del techo que antes quedaban fuera de la máscara.
@@ -94,7 +141,7 @@ func pruebas() -> void:
 				continue
 			var pie := Vector2(item[1],item[2])
 			j.enfocar(pie)
-			var centro: Vector2 = lab.pantalla.get_center()+P.proyectar(pie-j.centro,m).round()
+			var centro: Vector2 = lab.pantalla.get_center()+P.pixel(P.proyectar(pie-j.centro,m))
 			var dibujo: Array = j.datos.sprites[j.mascara(tipo)]
 			var plano: Array = j.datos.sprites[tipo]
 			var cubierto := false
@@ -115,8 +162,9 @@ func pruebas() -> void:
 					break
 			comprobar(cubierto,"Silueta seleccionable de %s en %s, vista %s" % [tipo,pie,m])
 		lab.accion(lab.Accion.CENTRAR)
+		j.enfocar(Vector2(800,800))
 		j.desplazar(Vector2(-6,12))
-		comprobar(P.proyectar(j.centro-P.INICIO,m).distance_to(Vector2(-6,12))<.001,"Arrastre")
+		comprobar(P.proyectar(j.centro-Vector2(800,800),m).distance_to(Vector2(-6,12))<.001,"Arrastre")
 		lab.accion(lab.Accion.CENTRAR)
 	lab.accion(lab.Accion.COMPARAR)
 	comprobar(lab.otra!=null and lab.otra.vista!=j.vista,"Comparador")
@@ -137,7 +185,7 @@ func pruebas() -> void:
 	lab.accion(lab.Accion.COMPARAR)
 	comprobar(lab.otra==null,"Cierre del comparador")
 	lab.accion(lab.Accion.CENTRAR)
-	comprobar(j.centro==P.INICIO,"Volver al paso del río")
+	comprobar(j.centro==P.INICIO,"Volver a la ciudad y el cruce")
 	lab.queue_free()
 	await process_frame
 	print("Comprobaciones de Godot ", cantidad, ", fallos ",errores.size())

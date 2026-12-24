@@ -12,7 +12,7 @@ const media = lista => lista.reduce((a,b)=>a+b,0)/lista.length
 // En árboles se evalúa la copa, para que la postura del tronco no sesgue la luz.
 function lectura({data,info},clave) {
   const [x0,y0,w,h] = valle.sprites[clave]
-  const y1 = /^[rap][123]/.test(clave) ? .7*h : h-1
+  const y1 = /^[rap]\d+/.test(clave) ? .7*h : h-1
   const luma = i => .2126*data[i]+.7152*data[i+1]+.0722*data[i+2]
   const izq=[],der=[],detalle=[]
   const paso = info.width*4
@@ -29,8 +29,10 @@ function lectura({data,info},clave) {
 }
 
 const grupos = {
-  copas:Object.keys(valle.sprites).filter(k=>/^[rap][123]-22$/.test(k)),
+  copas:Object.keys(valle.sprites).filter(k=>/^[rap]\d+-22$/.test(k)),
   talleres:['aserradero-45-22','cobertizo-45-22'],
+  poblado:['castillo','molino'], ruinas:['columnas','dintel'], rocas:['granito','laja','agujas','estratos','canto'],
+  matas:['flores','retama','rosal','tronco','tocon'],
   caballeria:['jinete'], madera:['carro','tablas'], piedra:['desfiladero','colina'],
   bienes:['ambar','oro','mineral','madera','provisiones'],
 }
@@ -54,7 +56,14 @@ test('El detalle interior a escala nativa se mantiene en una banda común',async
 for(const [modo,capa] of ['2d','3d','45','45'].entries()){
   test('Sombra arriba a la izquierda del caballo, el carro y el roble en vista '+modo,async()=>{
     const alpha=await imagen('sombras-'+capa).extractChannel('alpha').raw().toBuffer()
-    const muestras=[['jinete',688,816],['carro',1154,795],['r1',1200,1047]]
+    // Cuatro apoyos de casco medidos en el sprite. En los tres mapas
+    // de sombra la profundidad se expresa antes del escorzo de la vista.
+    for(const [u,v] of [[-22,-1],[-14,-2],[6,0],[14,-1]]){
+      const [dx,dy]=modo<2 ? [u,2*v] : [(u+2*v)*Math.SQRT1_2,(2*v-u)*Math.SQRT1_2]
+      const a=alpha[(816+Math.round(dy))*valle.ancho+688+Math.round(dx)]
+      assert(a>=155,'Casco sin contacto en '+[modo,u,v,a])
+    }
+    const muestras=[['jinete',688,816],['carro',914,733],['r1',1200,1047]]
     for(const [clave,x,y] of muestras){
       assert(valle.piezas.some(([k,i,j])=>k===clave && x===i && y===j),clave)
       assert(alpha[y*valle.ancho+x]>140,'Contacto de '+clave)
@@ -82,6 +91,7 @@ test('Los tres mapas de sombra del puente dan la espalda al sol de la cámara',a
     const [u,v]=project(x,z,modo)
     assert(u>0 && v>0)
     const alpha=await imagen('sombra-'+capa).extractChannel('alpha').raw().toBuffer()
+    assert(alpha[80*192+96]>155,'Falta sombra bajo el arco en '+capa)
     let sx=0,sy=0,peso=0
     for(let y=0;y<128;y++)for(let x=0;x<192;x++){
       const a=alpha[x+192*y]

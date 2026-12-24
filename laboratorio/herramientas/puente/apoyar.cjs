@@ -66,15 +66,15 @@ async function draw(name, ratio, giro) {
       const i = x + y * width
       const near = (a, b, radiusX, radiusY) =>
         Math.exp(-(((u - a) / radiusX)**2 + ((Math.abs(v) - b) / radiusY)**2))
-      const pier = near(17, 21, 6.2, 3.5)
-      const base = near(54, 18, 7.6, 4.4)
+      const pier = near(17, 21, 7.1, 4.5)
+      const base = near(54, 18, 9.1, 5.8)
       const water = Math.min(1, Math.max(0, (47 - u) / 7))
       const attenuation = .95 + .04 * Math.sin(.83 * x + 2.61 * y)
       data[4*i] = 20 - 17 * water
       data[4*i + 1] = 27 - 3 * water
       data[4*i + 2] = 34 + 2 * water
       data[4*i + 3] = Math.min(209, Math.round(attenuation * (
-        (.21 + .10 * water) * shade[i] + (.16 + .11 * water) * contact[i] + .40 * 255 * (pier + base)
+        (.21 + .15 * water) * shade[i] + (.16 + .19 * water) * contact[i] + .65 * 255 * (pier + base)
       )))
     }
   }

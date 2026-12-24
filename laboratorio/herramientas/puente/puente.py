@@ -19,9 +19,9 @@ arches = [(-32, 12, 10.6), (0, 14, 13.6), (32, 12, 10.6)]
 sun = json.loads((OUT.parent / "sol.json").read_text())
 normals = []
 vertices, faces, colors = [], [], []
-base = ("e5c38c", "d5b180", "cda278", "dcba8d", "b39274", "d6b487", "dfb785")
-light = ("ffe1ad", "f1d095", "ffe0af", "e4c99e", "ecca9c")
-paving = ("dfb784", "fbdaa1", "e9c291", "d9ae74", "ebc48b", "d6ae7e")
+base = ("e6be81", "c69258", "af8158", "deb885", "967058", "bc9168", "e4b071")
+light = ("ffe4ae", "dfad72", "ffe0a5", "d0a06d", "e6bf8b")
+paving = ("dda865", "f6cc8d", "ecbf86", "c89555", "e6af66", "ad7d53")
 corner = ("b18f68", "906547", "a5886c", "cfb689", "b08c68")
 green = ("707238", "515c18", "8b9639", "8b8238", "355228", "4d6729")
 mortar = "493122"
@@ -52,9 +52,9 @@ def face(p, color, gain=1.0, reverse=False, tinted=False):
     # El reflejo frío sólo afecta la piedra en contacto con el río.
     wet = max(0, 1 - center / 6) if tinted else 0
     r, g, b = bytes.fromhex(color)
-    r, g, b = r - wet * 63, g - wet * 19, b + wet * 8
+    r, g, b = r - wet * 69, g - wet * 31, b + wet * 5
     values = []
-    noise = rng.uniform(0.94, 1.06)
+    noise = rng.uniform(0.89, 1.09)
     for x, y, z in p:
         k = v * noise * rng.uniform(0.93, 1.08)
         k *= min(1.07, max(0.89, 1 + (z - center) * 0.032))

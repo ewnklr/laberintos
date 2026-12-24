@@ -33,7 +33,7 @@ test('Escala y continuidad de las calzadas hasta las dos orillas',async()=>{
     const points=Array.from({length:7},(_,i)=>color(x,y-3+i))
     assert(points.filter(surface).length>=4,'Corte en x='+x)
   }
-  for(const [x,y] of [[515,640],[1008,688]]) assert(surface(color(x,y)))
+  for(const [x,y] of [[496,688],[1008,688],[1118,406]]) assert(surface(color(x,y)))
   for(let x=760;x<=840;x++){
     const [r,g,b]=color(x,800)
     assert(r<g&&r<b)

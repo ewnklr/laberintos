@@ -33,13 +33,18 @@ function copa(tipo) {
   return Array.from(puntos,([id,a])=>[id-1024*round(id/1024),round(id/1024),a])
 }
 
-function figura(d,depositar,carro) {
+function figura(d,depositar,tipo) {
   const {pixels,w,h,ax,ay}=d
+  const poblado=tipo==='castillo'||tipo==='molino'
   for(let j=0;j<min(ay,h);j++)for(let i=0;i<w;i++){
     const a=pixels[4*(i+w*j)+3]/255
     if(!a)continue
-    const z=ay-j
-    depositar(i-ax-lateral*z,-frente*z,a*((carro?141:119)-29*min(1,z/64)))
+    // La muralla y el cercado tienen profundidad propia detrás de su entrada.
+    // Separar el retroceso del volumen vertical mantiene la base bajo la sombra.
+    const altura=ay-j
+    const z=poblado?altura*.65:altura
+    const fondo=poblado?(altura-z)*1.65:0
+    depositar(i-ax-lateral*z,-frente*z-fondo,a*((tipo==='carro'||tipo==='jinete'?141:119)-29*min(1,z/64)))
   }
 }
 
@@ -104,9 +109,33 @@ async function generar(all,piezas,archivo,guardar){
       }
       if(copas[k]){
         for(const [i,j,a] of copas[k])local(i,j,a)
-      }else figura(all[k],local,k==='carro')
+      }else figura(all[k],local,k)
       // Oclusión de contacto, independiente de la altura y del disco solar.
-      const r=k==='jinete'?16:copas[k]?(k.startsWith('j')?7:13):all[k].w*.34
+      if(k==='jinete'){
+        // Núcleo de 24 x 9 px al pie del caballo. Los apoyos exteriores
+        // se calculan con los cascos del sprite, en la misma proyección.
+        const {pixels,w,h,ax,ay}=all[k]
+        const huellas=[]
+        for(let x=0;x<w;x++){
+          for(let y=h-1;y>=ay-4;y--){
+            if(pixels[4*(y*w+x)+3]<153)continue
+            huellas.push([x-ax,y-ay])
+            break
+          }
+        }
+        for(let j=-30;j<=10;j++)for(let i=-60;i<=29;i++){
+          // Bajo el vientre se superponen la penumbra y el núcleo de contacto.
+          const penumbra=170*exp(-(((i+22)/19)**2+((j+10)/9.5)**2))
+          let peso=max(penumbra,205*exp(-((i/12)**2+(j/9)**2)))
+          for(const [u,v] of huellas){
+            peso=max(peso,234*exp(-(((i-u+1)/6)**2+((j*.5-v)/2.3)**2)))
+          }
+          local(i,j,peso)
+        }
+        continue
+      }
+      const r=copas[k]?(k.startsWith('j')?7:13):
+        k==='castillo'?32:k==='molino'?29:all[k].w*.34
       for(let j=-12;j<=12;j++)for(let i=-2*round(r);i<=2*round(r);i++){
         local(i,j,213*exp(-((i/r)**2+(j/6)**2)))
       }
