@@ -78,7 +78,10 @@ for (const elevacion of [30,22]) {
       const id=elevacion===22?clave+'-22':clave
       const hoja=await pieza(id)
       const m=copa(hoja)
-      assert(m.amplitud>40&&m.muestras>380,'Contraste y superficie de '+id)
+      // El renoval ocupa menos superficie. Se exige el mismo contraste y
+      // la misma fracción máxima de destellos por píxel de copa.
+      const minimo=clave.startsWith('j')?160:380
+      assert(m.amplitud>40&&m.muestras>minimo,'Contraste y superficie de '+id)
       assert(m.picos/m.muestras<.145,'Destellos aislados en '+id)
       picos+=m.picos;muestras+=m.muestras;poros+=m.poros;pixeles+=m.pixeles
     }

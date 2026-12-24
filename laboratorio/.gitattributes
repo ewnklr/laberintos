@@ -1,3 +1,4 @@
 godot/arte/*.png filter=lfs diff=lfs merge=lfs -text
 godot/arte/*.glb filter=lfs diff=lfs merge=lfs -text
 godot/arte/*.ttf filter=lfs diff=lfs merge=lfs -text
+herramientas/originales/*.png filter=lfs diff=lfs merge=lfs -text

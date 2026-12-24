@@ -9,6 +9,7 @@ const {scatter,SEED}=require('./sembrar.cjs')
 const dir=path.join(__dirname,'../godot/arte')
 const file=name=>path.join(dir,name)
 const atlas=name=>path.join(__dirname,'../../web/estudios',name+'.png')
+const {fichas,recortar}=require('./comarca.cjs')
 const trees=require('./arboles/tipos.json')
 const {sol}=require('./sol.cjs')
 const {iluminar}=require('./iluminar.cjs')
@@ -41,6 +42,7 @@ async function resource([left,top,width,height,target]){
   return [await sharp(p,{raw:info}).png().toBuffer(),Math.round(target/2),info.height-3]
 }
 async function sprite(k){
+  if(Object.hasOwn(fichas,k))return recortar(k)
   const [nombre,sufijo]=k.split('-')
   if(trees[nombre])return [path.join(__dirname,'arboles/sprites/'+nombre+'-'+(sufijo||30)+'.png'),96,164]
   if(talleres.includes(nombre)&&sufijo)return edificio(nombre,k.endsWith('-22')?22:30,sufijo==='norte'?0:45)
@@ -56,7 +58,7 @@ async function materialize(){
   const all={},sheets=[]
   const width=1024
   let left=3,top=3,line=0
-  for(const key of [...new Set([...seeds.map(a=>a[0]),...Object.values(proyecciones).flat()])].sort()){
+  for(const key of [...new Set([...seeds.map(a=>a[0]),...Object.keys(fichas),...Object.values(proyecciones).flat()])].sort()){
     const [input,px,py]=await sprite(key)
     const {data:pixels,info}=await sharp(input).ensureAlpha().trim({threshold:1}).raw().toBuffer({resolveWithObject:true})
     const w=info.width,h=info.height,ax=px+info.trimOffsetLeft,ay=py+info.trimOffsetTop
@@ -82,7 +84,9 @@ async function materialize(){
   }
   const full=await sharp(land).composite([{input:file('sombras-2d.png'),top:0,left:0},...objects]).png().toBuffer()
   await make(sharp(full).resize(256,256).modulate({saturation:.83,brightness:1.09}).sharpen(.65),'minimapa')
-  if(process.argv[2])await sharp(full).extract({left:380,top:476,width:736,height:480}).png().toFile(process.argv[2])
+  // Muestra opcional sin interfaz, con el mismo centro que la cámara plana.
+  if(process.argv[2])await sharp(full).extract({left:535-368,top:664-240,width:736,height:480})
+    .withMetadata({density:96,orientation:1}).png().toFile(process.argv[2])
   console.log(seeds.length,'instancias,',sheets.length,'texturas')
 }
 materialize().catch(e=>{console.error(e);process.exitCode=1})

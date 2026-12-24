@@ -18,6 +18,7 @@ var tinte_3d := ShaderMaterial.new()
 var vista := -1
 var centro := P.INICIO
 var objetivo := P.INICIO
+var en_inicio := true
 var datos: Dictionary
 var elementos: Array[Sprite3D] = []
 var nombres: Array[String] = []
@@ -33,6 +34,8 @@ func _ready() -> void:
 	canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	snap_2d_transforms_to_pixel = true
 	own_world_3d = true
+	# La mesa del visor se ve detrás del tablero en los extremos de la diagonal.
+	transparent_bg = true
 	add_child(mundo)
 	add_child(espacio)
 	datos = JSON.parse_string(FileAccess.get_file_as_string("res://arte/valle.json"))
@@ -121,31 +124,39 @@ func mostrar(modo: int) -> void:
 		camara_3d.rotation_degrees = Vector3(-P.elevacion(modo), P.giro(modo), 0)
 		camara_3d.current = true
 		msaa_3d = Viewport.MSAA_4X
-		# Una traslación común sobre el rayo de vista evita cortar la franja
-		# transparente del pie con el piso sin alterar el ancla proyectada.
-		var base := camara_3d.basis
 		for i in elementos.size():
 			var s: Array = datos.sprites[mascara(nombres[i])]
 			var rect := Rect2(s[0], s[1], s[2], s[3])
+			# Desempatar apoyos a la misma profundidad por orden de siembra.
+			# El sesgo máximo es inferior al salto de una fila en diagonal.
+			elementos[i].sorting_offset = .4 * i / elementos.size()
 			elementos[i].region_rect = rect
 			elementos[i].offset = (rect.size * .5 - Vector2(s[4], s[5])) * Vector2(1,-1)
-			var punto := apoyos[i]
-			var pos := Vector3(punto.x, 0, punto.y)
-			elementos[i].transform = Transform3D(base, pos + base.z * 74.0)
 	encuadrar()
 
 func encuadrar(ancla: Vector2 = objetivo) -> void:
 	var ventana := Vector2(size)
-	centro = P.limitar(ancla, ventana, vista)
+	centro = P.interior(ancla, ventana, vista) if en_inicio else P.limitar(ancla, ventana, vista)
 	if vista == 0:
 		camara_2d.position = centro.round()
 		camara_2d.force_update_scroll()
 	else:
 		camara_3d.size = ventana.y
-		camara_3d.position = Vector3(centro.x, 0, centro.y) + camara_3d.basis.z * 2000.0
+		var base := camara_3d.basis
+		camara_3d.position = Vector3(centro.x, 0, centro.y) + base.z * 2000.0
+		# Las tarjetas deben caer en el mismo píxel que la inspección.
+		# Ajustar sobre el plano de imagen conserva la profundidad y el
+		# apoyo del mundo. El avance común evita recortes al pie de la figura.
+		for i in elementos.size():
+			var punto := apoyos[i]
+			var delta := P.proyectar(punto-centro,vista)
+			var ajuste := P.pixel(delta)-delta
+			var pos := Vector3(punto.x,0,punto.y) + base.z * 74.0
+			elementos[i].transform = Transform3D(base, pos + base.x*ajuste.x - base.y*ajuste.y)
 	refrescar()
 
 func enfocar(destino: Vector2) -> void:
+	en_inicio = false
 	objetivo = P.limitar(destino, Vector2(size), vista)
 	encuadrar()
 

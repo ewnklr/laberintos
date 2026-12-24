@@ -26,7 +26,7 @@ const AYUDA := [
 	"Vista ortográfica a 22°, con 45° de giro.",
 	"Mostrar u ocultar los límites de las casillas.",
 	"Alternar las sombras proyectadas en el suelo.",
-	"Animar o detener los reflejos del río.",
+	"Animar o detener los reflejos del agua.",
 	"Volver al encuadre inicial.",
 	"Comparar con la vista anterior arrastrando el separador."
 ]
@@ -125,6 +125,7 @@ func placa(rect: Rect2, c: Color, l: Color, bisel:=4.0) -> void:
 func marco(r: Rect2) -> void:
 	draw_rect(r.grow(8),Color(0,0,0,.4))
 	draw_rect(r.grow(6),Color("2e1f14"))
+	draw_texture_rect(MESA,r,true)
 	draw_rect(r.grow(5),Color("94633b"),false,1.0)
 	draw_rect(r.grow(3),Color("e2bd72"),false,1.5)
 	draw_rect(r.grow(1),NEGRO,false,2.0)
@@ -184,14 +185,14 @@ func cabecera() -> void:
 	if estrecho and ancho<320:
 		return
 	if estrecho:
-		texto("El paso del río",x+ancho-120,mitad+6,120,17,MATIZ,HORIZONTAL_ALIGNMENT_RIGHT)
+		texto("La comarca",x+ancho-120,mitad+6,120,17,MATIZ,HORIZONTAL_ALIGNMENT_RIGHT)
 	else:
 		var linea := x + (262 if tam>32 else 206)
 		var fin := x+ancho-166
 		draw_line(Vector2(linea,mitad),Vector2(fin,mitad),LINEA,1)
 		diamante(Vector2(linea,mitad),3,DORADO)
 		diamante(Vector2(fin,mitad),3,DORADO)
-		texto("El paso del río",fin+10,mitad+8,156,26,MARFIL,HORIZONTAL_ALIGNMENT_RIGHT)
+		texto("La comarca",fin+10,mitad+8,156,26,MARFIL,HORIZONTAL_ALIGNMENT_RIGHT)
 
 func cartografia(centro: Vector2, vista: int) -> void:
 	if not lateral:
@@ -204,6 +205,10 @@ func cartografia(centro: Vector2, vista: int) -> void:
 	var puntos := PackedVector2Array()
 	for p in P.esquinas(centro,pantalla.size,vista):
 		puntos.append(mapa.position + mapa.size*p/P.LADO)
+	# Representar sólo la parte de la ventana que cae dentro del atlas.
+	var limites := PackedVector2Array([mapa.position,Vector2(mapa.end.x,mapa.position.y),
+		mapa.end,Vector2(mapa.position.x,mapa.end.y)])
+	puntos = Geometry2D.intersect_polygons(puntos,limites)[0]
 	draw_colored_polygon(puntos,Color(1,.96,.7,.12))
 	puntos.append(puntos[0])
 	draw_polyline(puntos,NEGRO,3,true)

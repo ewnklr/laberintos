@@ -7,3 +7,4 @@ herramientas/puente/*.glb
 !godot/arte/*.png
 herramientas/terreno.png
 herramientas/puente/*.png
+!herramientas/originales/*.png

@@ -5,9 +5,17 @@ enum Vista {PLANO, NORTE, DIAGONAL, BAJA}
 const LADO := 1600.0
 const CELDA := 32.0
 const LAMINA := Vector2i(736, 480)
-const INICIO := Vector2(748, 716)
+const INICIO := Vector2(535, 664)
 const ELEVACION := 30.0
 const ELEVACION_BAJA := 22.0
+
+# En las pantallas angostas conservar al jinete y el umbral en el mismo
+# encuadre. La distancia por píxel del mapa permanece constante.
+static func inicio(ventana: Vector2) -> Vector2:
+	var foco := INICIO
+	foco.x = maxf(foco.x, minf(610, 688 + 100 - ventana.x * .5))
+	foco.y = maxf(foco.y, 816 + 36 - ventana.y * .5)
+	return foco
 
 static func elevacion(vista: int) -> float:
 	return ELEVACION_BAJA if vista == Vista.BAJA else ELEVACION
@@ -21,6 +29,11 @@ static func proyectar(delta: Vector2, vista: int) -> Vector2:
 	var v := delta.rotated(deg_to_rad(giro(vista)))
 	return Vector2(v.x, v.y * sin(deg_to_rad(elevacion(vista))))
 
+# En los empates elegir siempre el píxel de la derecha o de abajo.
+# Así desplazar una fila no altera la separación al cruzar el centro.
+static func pixel(delta: Vector2) -> Vector2:
+	return (delta + Vector2(.5,.5)).floor()
+
 static func invertir(delta: Vector2, vista: int) -> Vector2:
 	if vista == Vista.PLANO:
 		return delta
@@ -33,8 +46,18 @@ static func esquinas(centro: Vector2, ventana: Vector2, vista: int) -> PackedVec
 		puntos.append(centro + invertir(signo * ventana / 2, vista))
 	return puntos
 
-static func limitar(foco: Vector2, ventana: Vector2, vista: int) -> Vector2:
+# Al abrir una vista, evitar que aparezcan los márgenes de la lámina.
+static func interior(foco: Vector2, ventana: Vector2, vista: int) -> Vector2:
 	var borde := Vector2.ZERO
 	for v in esquinas(Vector2.ZERO, ventana, vista):
 		borde = borde.max(v.abs().ceil())
+	return foco.clamp(borde, Vector2.ONE * LADO - borde)
+
+# En diagonal la huella de la ventana es un rombo. Restringir siempre las
+# cuatro puntas al tablero haría inaccesibles las esquinas. Al explorar se
+# permite ver el marco, conservando el foco sobre la superficie del mapa.
+static func limitar(foco: Vector2, ventana: Vector2, vista: int) -> Vector2:
+	if giro(vista) == 0:
+		return interior(foco,ventana,vista)
+	var borde := Vector2.ONE * minf(192.0, minf(ventana.x * .3, ventana.y * .64))
 	return foco.clamp(borde, Vector2.ONE * LADO - borde)

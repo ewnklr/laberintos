@@ -5,6 +5,8 @@
 const {sol} = require('./sol.cjs')
 const arboles = require('./arboles/tipos.json')
 const acabados = {
+  pueblo:  [10, .66, 4],
+  relieve: [13, .66, 6],
   pino:   [ 0, 1.17, 0],
   taller: [16,  .81, 7],
   roca:   [21, 1.05, 12],
@@ -15,9 +17,12 @@ const acabados = {
 }
 // Los bienes pintados llevan luces propias. El corte de los troncos, por
 // ejemplo, es mucho más claro que la corteza que mira hacia la derecha.
-const exposicion = {ambar:15, madera:65, oro:51, mineral:27, provisiones:43,
+const exposicion = {molino:21, ambar:15, madera:65, oro:51, mineral:27, provisiones:43,
   carro:32, tablas:18, tajo:12, cobertizo:14}
 function material(nombre){
+  if (['castillo','molino'].includes(nombre)) return 'pueblo'
+  if (['granito','laja','canto','estratos','agujas','columnas','dintel',
+       'flores','retama','tocon','rosal','tronco'].includes(nombre)) return 'relieve'
   if (arboles[nombre]) return arboles[nombre][0]
   if (['aserradero','cobertizo'].includes(nombre)) return 'taller'
   if (['colina','desfiladero','ladera','pozo'].includes(nombre)) return 'roca'

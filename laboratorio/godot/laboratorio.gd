@@ -5,6 +5,11 @@ const VARIANTES := "ABCD"
 enum Accion {GRILLA = 4, SOMBRAS, REFLEJOS, CENTRAR, COMPARAR}
 const Escena = preload("res://escena.gd")
 const NOMBRES := {
+	"castillo":"Ciudad amurallada", "molino":"Molino de viento",
+	"canto":"Bloque de granito", "estratos":"Estratos", "agujas":"Agujas de roca",
+	"tocon":"Tocón", "tronco":"Tronco caído", "rosal":"Rosal",
+	"granito":"Afloramiento de granito", "laja":"Lajas", "columnas":"Columnas en ruinas",
+	"dintel":"Portal en ruinas", "flores":"Flores silvestres", "retama":"Retama",
 	"puente":"Puente de piedra", "jinete":"Jinete", "aserradero":"Aserradero",
 	"desfiladero":"Mina", "colina":"Galería", "ladera":"Mina de montaña",
 	"pozo":"Pozo minero", "cobertizo":"Cobertizo", "carro":"Carro de troncos",
@@ -63,9 +68,9 @@ func _ready() -> void:
 		botones.append(boton)
 	resized.connect(ajustar)
 	ajustar()
-	var inicial: int = P.Vista.BAJA
+	var inicial: int = P.Vista.PLANO
 	if OS.has_feature("web"):
-		var ruta := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('variant') || 'D'")).to_upper()
+		var ruta := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('variant') || 'A'")).to_upper()
 		if ruta.length()==1 and VARIANTES.contains(ruta):
 			inicial = VARIANTES.find(ruta)
 	accion(inicial)
@@ -90,6 +95,8 @@ func ajustar() -> void:
 	if otra and not divisor_manual:
 		posicionar_separador()
 	juego.size = Vector2i(pantalla.size)
+	if juego.en_inicio:
+		juego.objetivo = P.inicio(pantalla.size)
 	juego.encuadrar()
 	sincronizar()
 	for i in ATAJO.size():
@@ -109,6 +116,8 @@ func _draw() -> void:
 	if otra:
 		var corte := roundf(divisor*pantalla.size.x)
 		var seccion := Vector2(corte,pantalla.size.y)
+		# El borde de una diagonal puede dejar la mesa a la vista.
+		draw_texture_rect(MESA,Rect2(pantalla.position,seccion),true)
 		draw_texture_rect_region(otra.get_texture(),Rect2(pantalla.position,seccion),Rect2(Vector2.ZERO,seccion))
 		division(corte,otra.vista,juego.vista)
 		detalle = "Arrastrá el separador o cambiá de vista"
@@ -134,7 +143,10 @@ func posicionar_separador() -> void:
 	# Conservar completo el cruce del río incluso al girar el dispositivo.
 	divisor_manual = false
 	var margen := 135.0
-	if P.giro(previa) == 45 and P.giro(juego.vista) == 45:
+	if P.giro(previa) == 0 and P.giro(juego.vista) == 0:
+		# Alinear el corte con el claro entre la muralla y el jinete.
+		margen = clampf((pantalla.size.x - 420.0) * .22, 0.0, 68.0)
+	elif P.giro(previa) == 45 and P.giro(juego.vista) == 45:
 		# Las dos diagonales ocupan menos ancho al este del cruce.
 		margen = clampf(.18 * pantalla.size.x, 56.0, 135.0)
 	divisor = minf(.5 + margen / pantalla.size.x,.89)
@@ -157,7 +169,11 @@ func accion(i: int) -> void:
 	elif i == Accion.REFLEJOS:
 		juego.animar = not juego.animar
 	elif i == Accion.CENTRAR:
-		juego.enfocar(P.INICIO)
+		juego.en_inicio = true
+		# Conservar el objetivo original al alternar con una cámara cuyo
+		# campo visible obliga a desplazar el centro hacia el interior.
+		juego.objetivo = P.inicio(pantalla.size)
+		juego.encuadrar()
 	elif i == Accion.COMPARAR:
 		separando = false
 		if otra:
@@ -180,8 +196,13 @@ func sincronizar() -> void:
 	otra.animar = juego.animar
 	otra.tiempo = juego.tiempo
 	# El centro compartido se restringe al área válida de ambas proyecciones.
-	var comun := P.limitar(juego.objetivo, pantalla.size, juego.vista)
-	comun = P.limitar(comun, pantalla.size, previa)
+	otra.en_inicio = juego.en_inicio
+	var comun := juego.objetivo
+	for vista in [juego.vista,previa]:
+		if juego.en_inicio:
+			comun = P.interior(comun, pantalla.size, vista)
+		else:
+			comun = P.limitar(comun, pantalla.size, vista)
 	juego.encuadrar(comun)
 	otra.objetivo = comun
 	if otra.vista != previa:
@@ -197,23 +218,28 @@ func inspeccionar(p: Vector2) -> void:
 		return
 	var rel := p - pantalla.get_center()
 	var lado := otra if otra and p.x<pantalla.position.x+divisor*pantalla.size.x else juego
-	coordenada = lado.centro + P.invertir(rel,lado.vista)
+	var centro: Vector2 = lado.camara_2d.position if lado.vista == 0 else lado.centro
+	coordenada = centro + P.invertir(rel,lado.vista)
 	var mayor := -INF
+	var diagonal := P.giro(lado.vista) == 45
 	for pieza: Array in juego.datos.piezas:
 		var id: String = pieza[0]
 		var apoyo := Vector2(pieza[1],pieza[2])
-		var delta := P.proyectar(apoyo-lado.centro,lado.vista)
-		if delta.y<mayor:
+		# La profundidad de una fila se compara en coordenadas enteras para
+		# desempatar según el orden de siembra sin error de giro.
+		var fila := apoyo.x+apoyo.y if diagonal else apoyo.y
+		if fila<mayor:
 			continue
+		var delta := P.proyectar(apoyo-centro,lado.vista)
 		var mascara := lado.mascara(id)
 		var s: Array = juego.datos.sprites[mascara]
-		var local := (rel-delta.round()+Vector2(s[4],s[5])).floor()
+		var local := (rel-P.pixel(delta)+Vector2(s[4],s[5])).floor()
 		if not Rect2(0,0,s[2],s[3]).has_point(local):
 			continue
 		if pixeles.get_pixel(int(s[0]+local.x),int(s[1]+local.y)).a<.25:
 			continue
 		destacado = NOMBRES.get(id,NOMBRES.get(id.left(1),""))
-		mayor = delta.y
+		mayor = fila
 		coordenada = apoyo
 
 func mover_mini(pos: Vector2) -> void:

@@ -11,17 +11,18 @@ const arte = path.join(__dirname,'../godot/arte')
 test('Las tres vistas de referencia conservan la lectura de los bienes, el jinete y el puente', async () => {
   assert.deepEqual(await verificar(),[])
 })
-test('La prueba a 22° conserva las posiciones y limita la oclusión de las piezas principales',async()=>{
-  const solapes=await verificar([3])
-  // Sólo el borde inferior de la montaña admite el solape con el jinete.
-  for (const s of solapes) {
-    assert(s.key==='desfiladero' && s.visible>=95,JSON.stringify(s))
+test('Desplazarse hasta el puente o el molino conserva umbrales y siluetas',async()=>{
+  for(const centro of [[800,800],[1128,834]]){
+    assert.deepEqual(await verificar([0,1,2,3],Array(4).fill(centro)),[])
   }
-  assert.equal(scene.piezas.length,422)
+})
+test('La prueba a 22° conserva las posiciones y limita la oclusión de las piezas principales',async()=>{
+  assert.deepEqual(await verificar([3]),[])
   const {project}=require('../herramientas/sembrar.cjs')
+  assert(scene.piezas.length>=500 && scene.piezas.length<=800)
   for (const [,x,y] of scene.piezas) {
-    const [u,v]=project(x-748,y-716,2)
-    const [s,t]=project(x-748,y-716,3)
+    const [u,v]=project(x-800,y-800,2)
+    const [s,t]=project(x-800,y-800,3)
     assert.equal(u,s)
     assert(Math.abs(t-v*Math.sin(22*Math.PI/180)*2)<1e-6)
   }
