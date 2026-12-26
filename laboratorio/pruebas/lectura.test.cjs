@@ -9,10 +9,10 @@ const atlas=path.join(__dirname,'../godot/arte/piezas.png')
 
 const imagen=sharp(atlas).ensureAlpha().raw().toBuffer({resolveWithObject:true})
 
-async function pieza(id) {
-  assert(Object.hasOwn(sprites,id),'Falta la proyección '+id)
-  const [left,top,width,height,ax,ay]=sprites[id]
-  const {data:origen,info}=await imagen
+async function pieza(id,regiones=sprites,mapa=imagen) {
+  assert(Object.hasOwn(regiones,id),'Falta la proyección '+id)
+  const [left,top,width,height,ax,ay]=regiones[id]
+  const {data:origen,info}=await mapa
   const data=Buffer.alloc(4*width*height)
   for(let y=0;y<height;y++){
     const offset=4*(left+(top+y)*info.width)
@@ -32,18 +32,6 @@ test('Las cinco cámaras comparten una tabla de regiones con anclas propias',()=
     if(id!=='castillo')assert.notEqual(vistas[2],vistas[3])
     if(arboles.includes(id))assert.deepEqual(vistas,[id,id,id,id+'-22',id])
     if(['aserradero','cobertizo'].includes(id))assert.equal(new Set(vistas).size,5)
-  }
-})
-
-test('Sin píxeles opacos sueltos en el borde de las copas',async()=>{
-  const {data,info:{width:w}}=await imagen
-  const vecinos=[-w-1,-w,-w+1,-1,1,w-1,w,w+1]
-  for(const k of arboles)for(const id of new Set(proyecciones[k])){
-    const [left,top,width,height]=sprites[id]
-    for(let y=0;y<height*.72;y++)for(let x=0;x<width;x++){
-      const i=4*(left+x+(top+y)*w)+3
-      if(data[i]>=128&&!vecinos.some(d=>data[i+4*d]>=128))assert.fail(id+' en '+[x,y])
-    }
   }
 })
 
@@ -71,24 +59,41 @@ function copa({data,width,height}){
   return {picos,muestras,poros,pixeles,amplitud}
 }
 
-for (const elevacion of [30,22]) {
-  test('Copas sin ruido aislado, con volumen a '+elevacion+'°',async()=>{
+const aventura=require('../godot/arte/aventura/valle.json')
+const bosque=sharp(path.join(__dirname,'../godot/arte/aventura/piezas.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+
+for (const [nombre,elevacion,regiones,mapa] of [
+  ['Valle',30,sprites,imagen],['Valle',22,sprites,imagen],
+  ...aventura.angulos.map(g=>['Aventura',g,aventura.sprites,bosque])
+]) {
+  test(nombre+' con copas sin ruido aislado, con volumen a '+elevacion+'°',async()=>{
     let picos=0,muestras=0,poros=0,pixeles=0
     for(const clave of arboles) {
-      const id=elevacion===22?clave+'-22':clave
-      const hoja=await pieza(id)
+      const id=elevacion===30?clave:clave+'-'+elevacion
+      const hoja=await pieza(id,regiones,mapa)
       const m=copa(hoja)
-      // El renoval ocupa menos superficie. Se exige el mismo contraste y
-      // la misma fracción máxima de destellos por píxel de copa.
-      const minimo=clave.startsWith('j')?160:380
+      // Ajustar sólo la superficie mínima al tamaño del ejemplar.
+      // El ruido y el contraste tienen los mismos límites a ambas escalas.
+      const joven=clave.startsWith('j')
+      const minimo=mapa===bosque?(joven?80:190):(joven?160:380)
+      const {data,width,height}=hoja
+      const vecinos=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]]
+      for(let y=0;y<height*.72;y++)for(let x=0;x<width;x++){
+        const i=4*(x+y*width)+3
+        if(data[i]>=128&&!vecinos.some(([dx,dy])=>x+dx>=0 && x+dx<width && data[i+4*(dx+dy*width)]>=128))
+          assert.fail(id+' en '+[x,y])
+      }
       assert(m.amplitud>40&&m.muestras>minimo,'Contraste y superficie de '+id)
       assert(m.picos/m.muestras<.145,'Destellos aislados en '+id)
       picos+=m.picos;muestras+=m.muestras;poros+=m.poros;pixeles+=m.pixeles
     }
-    console.log(elevacion+'°', {picos,muestras,poros,pixeles})
+    console.log(nombre,elevacion+'°', {picos,muestras,poros,pixeles})
     assert(picos/muestras<.11,'Exceso de cambios de luz aislados en la copa')
     assert(poros/pixeles<.00285,'Perforaciones de uno o dos píxeles en la silueta')
   })
+}
+
+for (const elevacion of [30,22]) {
   for (const id of ['aserradero','cobertizo']) {
     test(id+' con cumbrera paralela al suelo a '+elevacion+'°',async()=>{
       const k=id+(elevacion===22?'-45-22':'-45')

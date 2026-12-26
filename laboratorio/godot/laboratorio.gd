@@ -1,10 +1,13 @@
 extends "res://interfaz.gd"
 
 # Una letra estable por cámara, también para los enlaces web.
-const VARIANTES := "ABCDE"
-enum Accion {GRILLA = P.Vista.MIXTA + 1, SOMBRAS, REFLEJOS, CENTRAR, COMPARAR}
+const VARIANTES := "ABCDEFG"
+enum Accion {GRILLA = P.Vista.AVENTURA_35 + 1, SOMBRAS, REFLEJOS, CENTRAR, COMPARAR, APOYOS}
 const Escena = preload("res://escena.gd")
 const NOMBRES := {
+	"carro-este":"Carro de troncos", "torre":"Torre en ruinas", "posta":"Posta", "brujula":"Brújula",
+	"herradura":"Herradura", "sello":"Sello", "loma":"Loma",
+	"cresta":"Cresta", "sierra":"Sierra", "pico":"Pico", "risco":"Risco",
 	"castillo":"Ciudad amurallada", "molino":"Molino de viento",
 	"canto":"Bloque de granito", "estratos":"Estratos", "agujas":"Agujas de roca",
 	"tocon":"Tocón", "tronco":"Tronco caído", "rosal":"Rosal",
@@ -37,7 +40,7 @@ var movido := false
 var destacado := ""
 var fijo := false
 var coordenada := Vector2.ZERO
-var pixeles: Image
+var ver_apoyos := false
 
 
 func _ready() -> void:
@@ -48,13 +51,12 @@ func _ready() -> void:
 		ajustar_densidad()
 		get_window().size_changed.connect(ajustar_densidad)
 	add_child(juego)
-	pixeles = Escena.PIEZAS.get_image()
 	for i in ATAJO.size():
 		var boton := Button.new()
 		boton.flat = true
 		boton.focus_mode = Control.FOCUS_ALL
 		boton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		boton.accessibility_name = (RECTO[i] if i<RECTO.size() else CONTROL[i-RECTO.size()]) if i<Accion.COMPARAR else "Comparar"
+		boton.accessibility_name = (RECTO + CONTROL + ["Comparar","Apoyos"])[i]
 		boton.accessibility_description = AYUDA[i]
 		boton.tooltip_text = AYUDA[i] + "  [" + ATAJO[i] + "]"
 		for estilo in ["normal","hover","pressed","focus","hover_pressed","disabled"]:
@@ -68,13 +70,15 @@ func _ready() -> void:
 		botones.append(boton)
 	resized.connect(ajustar)
 	ajustar()
-	var inicial: int = P.Vista.MIXTA
+	var inicial: int = P.Vista.AVENTURA_35
 	if OS.has_feature("web"):
-		var ruta := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('variant') || 'E'")).to_upper()
+		var ruta := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('variant') || 'G'")).to_upper()
 		if ruta.length()==1 and VARIANTES.contains(ruta):
 			inicial = VARIANTES.find(ruta)
 	accion(inicial)
-	if inicial == P.Vista.BAJA:
+	if P.aventura(inicial):
+		previa = P.Vista.AVENTURA_22 if inicial == P.Vista.AVENTURA_35 else P.Vista.AVENTURA_35
+	elif inicial == P.Vista.BAJA:
 		previa = P.Vista.DIAGONAL
 	elif inicial == P.Vista.DIAGONAL:
 		previa = P.Vista.BAJA
@@ -96,11 +100,12 @@ func ajustar() -> void:
 		posicionar_separador()
 	juego.size = Vector2i(pantalla.size)
 	if juego.en_inicio:
-		juego.objetivo = P.inicio(pantalla.size)
+		juego.objetivo = P.inicio(pantalla.size, juego.vista)
 	juego.encuadrar()
 	sincronizar()
+	var zonas := fichas + acciones + [comparar,guia]
 	for i in ATAJO.size():
-		var r := (fichas[i] if i<RECTO.size() else acciones[i-RECTO.size()]) if i<Accion.COMPARAR else comparar
+		var r: Rect2 = zonas[i]
 		botones[i].position = r.position
 		botones[i].size = r.size
 	limpiar()
@@ -119,14 +124,57 @@ func _draw() -> void:
 		# El borde de una diagonal puede dejar la mesa a la vista.
 		draw_texture_rect(MESA,Rect2(pantalla.position,seccion),true)
 		draw_texture_rect_region(otra.get_texture(),Rect2(pantalla.position,seccion),Rect2(Vector2.ZERO,seccion))
+		if ver_apoyos:
+			marcar_apoyos(otra,0,corte)
+			marcar_apoyos(juego,corte,pantalla.size.x)
 		division(corte,otra.vista,juego.vista)
 		detalle = "Arrastrá el separador o cambiá de vista"
+	elif ver_apoyos:
+		marcar_apoyos(juego,0,pantalla.size.x)
+	if ver_apoyos:
+		detalle = "Los círculos marcan apoyos en el suelo"
 	if not destacado.is_empty():
-		marca(puntero,destacado)
-		detalle = "%s   /   Casilla %d, %d" % [destacado,floori(coordenada.x/32)+1,floori(coordenada.y/32)+1]
-	elif not otra and not lateral and not estrecho:
+		detalle = descripcion_pieza()
+		marca(puntero,destacado if cabe_pie() else detalle)
+	elif not ver_apoyos and not otra and not lateral and not estrecho:
 		detalle = DATOS[juego.vista]+"     /     Arrastrá para explorar o tocá una pieza"
-	selector(juego.vista,[juego.grilla,juego.sombra,juego.animar,false,otra!=null],foco,detalle)
+	selector(juego.vista,[juego.grilla,juego.sombra,juego.animar,false,otra!=null,ver_apoyos],foco,detalle)
+
+func descripcion_pieza() -> String:
+	return "%s   /   Casilla %d, %d" % [destacado,floori(coordenada.x/P.CELDA)+1,floori(coordenada.y/P.CELDA)+1]
+
+# Usar la misma matriz y el mismo redondeo que al consultar la pieza.
+# Los contactos de cascos, ruedas, varas y estribos son píxeles del
+# atlas. La posición de la pieza se conserva como referencia de casilla.
+func centro_visible(lado: Escena) -> Vector2:
+	return lado.camara_2d.position if P.suelo_cuadrado(lado.vista) else lado.centro
+
+func marcar_apoyos(lado: Escena, desde: float, hasta: float) -> void:
+	var centro := centro_visible(lado)
+	var zona := Rect2(pantalla.position + Vector2(desde,0), Vector2(hasta-desde,pantalla.size.y))
+	var contactos: Dictionary = lado.datos.get("contactos",{})
+	var recorte := zona.grow(-7)
+	for pieza: Array in lado.datos.piezas:
+		var id: String = pieza[0]
+		var origen_pieza := Vector2(pieza[1],pieza[2])
+		var p := pantalla.get_center()+P.pixel(P.proyectar(origen_pieza-centro,lado.vista))
+		if contactos.has(id):
+			for par: Array in contactos[id]:
+				var punto := p + Vector2(par[0],par[1])
+				if recorte.has_point(punto):
+					if id == "puente":
+						diana(punto,5)
+					else:
+						draw_circle(punto,3,NEGRO)
+						draw_circle(punto,1.6,MARFIL)
+		elif recorte.has_point(p):
+			if lado.datos.proyecciones.has(id) and not NOMBRES.has(id):
+				draw_circle(p,2,NEGRO)
+				draw_circle(p,1,CLARO)
+			elif id in ["jinete","puente","castillo","aserradero","cobertizo","torre","posta","molino",
+					"desfiladero","ladera","pozo","colina","carro","madera","mineral","ambar","oro",
+					"provisiones","brujula","herradura","sello"]:
+				diana(p,5 if id in ["jinete","castillo","puente","aserradero"] else 4)
 
 func resaltar(i: int) -> void:
 	foco = i
@@ -150,8 +198,8 @@ func centro_ciudad() -> Vector2:
 			continue
 		var puerta := Vector2(pieza[1],pieza[2])
 		var zona := Rect2(puerta, Vector2.ZERO)
-		for id: String in juego.datos.proyecciones.castillo:
-			var s: Array = juego.datos.sprites[id]
+		for lado: Escena in [juego,otra]:
+			var s: Array = lado.datos.sprites[lado.mascara("castillo")]
 			zona = zona.merge(Rect2(puerta-Vector2(s[4],s[5]), Vector2(s[2],s[3])))
 		return (zona.get_center() + Vector2(0, pantalla.size.y * .08)).round()
 	return juego.objetivo
@@ -159,6 +207,12 @@ func centro_ciudad() -> Vector2:
 func posicionar_separador() -> void:
 	# Conservar completo el cruce del río incluso al girar el dispositivo.
 	divisor_manual = false
+	if P.aventura(previa) and P.aventura(juego.vista):
+		# El par comparte encuadre incluso al abrir o cerrar el comparador.
+		# Dejar al menos un cuarto de la pantalla a cada lado de la torre.
+		var eje := 441.0 - P.inicio(pantalla.size,juego.vista).x
+		divisor = maxf(.25,.5+eje/pantalla.size.x) if juego.en_inicio else .5
+		return
 	if comparar_planos():
 		divisor = (.40 if pantalla.size.x < 560 else .32) if juego.en_inicio else .5
 		return
@@ -176,6 +230,8 @@ func accion(i: int) -> void:
 	if i >= 0 and i < RECTO.size():
 		if i != juego.vista and (not otra or i==otra.vista):
 			previa = juego.vista
+		if juego.en_inicio:
+			juego.objetivo = P.inicio(pantalla.size, i)
 		juego.mostrar(i)
 		if otra and not divisor_manual:
 			posicionar_separador()
@@ -192,8 +248,10 @@ func accion(i: int) -> void:
 		juego.en_inicio = true
 		# Conservar el objetivo original al alternar con una cámara cuyo
 		# campo visible obliga a desplazar el centro hacia el interior.
-		juego.objetivo = P.inicio(pantalla.size)
+		juego.objetivo = P.inicio(pantalla.size, juego.vista)
 		juego.encuadrar()
+	elif i == Accion.APOYOS:
+		ver_apoyos = not ver_apoyos
 	elif i == Accion.COMPARAR:
 		separando = false
 		if otra:
@@ -219,8 +277,10 @@ func sincronizar() -> void:
 	if otra.en_inicio != juego.en_inicio and not divisor_manual:
 		posicionar_separador()
 	otra.en_inicio = juego.en_inicio
+	if otra.vista != previa:
+		otra.mostrar(previa)
 	var comun := juego.objetivo
-	if juego.en_inicio and comparar_planos() and pantalla.size.x < 560:
+	if juego.en_inicio and comparar_planos() and pantalla.size.x < 560 and not (P.aventura(previa) and P.aventura(juego.vista)):
 		comun = centro_ciudad()
 	for vista in [juego.vista,previa]:
 		if juego.en_inicio:
@@ -229,10 +289,17 @@ func sincronizar() -> void:
 			comun = P.limitar(comun, pantalla.size, vista)
 	juego.encuadrar(comun)
 	otra.objetivo = comun
-	if otra.vista != previa:
-		otra.mostrar(previa)
-	else:
-		otra.encuadrar()
+	otra.encuadrar()
+
+func vista_en(p: Vector2) -> Escena:
+	var limite := pantalla.position.x + roundf(divisor*pantalla.size.x)
+	return otra if otra and p.x<limite else juego
+
+func desplazar_desde(p: Vector2, distancia: Vector2) -> void:
+	var lado := vista_en(p)
+	juego.enfocar(juego.centro + P.invertir(distancia,lado.vista))
+	sincronizar()
+	limpiar()
 
 func inspeccionar(p: Vector2) -> void:
 	puntero = p
@@ -241,12 +308,12 @@ func inspeccionar(p: Vector2) -> void:
 	if not pantalla.has_point(p):
 		return
 	var rel := p - pantalla.get_center()
-	var lado := otra if otra and p.x<pantalla.position.x+divisor*pantalla.size.x else juego
-	var centro: Vector2 = lado.camara_2d.position if P.suelo_cuadrado(lado.vista) else lado.centro
+	var lado := vista_en(p)
+	var centro := centro_visible(lado)
 	coordenada = centro + P.invertir(rel,lado.vista)
 	var mayor := -INF
 	var diagonal := P.giro(lado.vista) == 45
-	for pieza: Array in juego.datos.piezas:
+	for pieza: Array in lado.datos.piezas:
 		var id: String = pieza[0]
 		var apoyo := Vector2(pieza[1],pieza[2])
 		# La profundidad de una fila se compara en coordenadas enteras para
@@ -256,11 +323,11 @@ func inspeccionar(p: Vector2) -> void:
 			continue
 		var delta := P.proyectar(apoyo-centro,lado.vista)
 		var mascara := lado.mascara(id)
-		var s: Array = juego.datos.sprites[mascara]
+		var s: Array = lado.datos.sprites[mascara]
 		var local := (rel-P.pixel(delta)+Vector2(s[4],s[5])).floor()
 		if not Rect2(0,0,s[2],s[3]).has_point(local):
 			continue
-		if pixeles.get_pixel(int(s[0]+local.x),int(s[1]+local.y)).a<.25:
+		if lado.pixeles.get_pixel(int(s[0]+local.x),int(s[1]+local.y)).a<.25:
 			continue
 		destacado = NOMBRES.get(id,NOMBRES.get(id.left(1),""))
 		mayor = fila
@@ -283,7 +350,7 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed:
 		if e.ctrl_pressed or e.meta_pressed or e.alt_pressed:
 			return
-		var orden := [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_G,KEY_S,KEY_A,KEY_C,KEY_V].find(e.keycode)
+		var orden := [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6,KEY_7,KEY_G,KEY_S,KEY_A,KEY_C,KEY_V,KEY_P].find(e.keycode)
 		if e.keycode==KEY_LEFT or e.keycode==KEY_RIGHT:
 			orden = posmod(juego.vista+(1 if e.keycode==KEY_RIGHT else -1),RECTO.size())
 		if orden >= 0:
@@ -327,17 +394,12 @@ func _input(e: InputEvent) -> void:
 		elif arrastre:
 			if movido or origen.distance_to(e.position)>3:
 				movido = true
-				var camara := otra if otra and origen.x<pantalla.position.x+divisor*pantalla.size.x else juego
-				juego.enfocar(juego.centro + P.invertir(anterior-e.position,camara.vista))
-				sincronizar()
+				desplazar_desde(origen,anterior-e.position)
 				anterior = e.position
-				limpiar()
 		elif not fijo:
 			inspeccionar(e.position)
 		mouse_default_cursor_shape = CURSOR_DRAG if arrastre else (CURSOR_POINTING_HAND if mapa.has_point(e.position) else CURSOR_ARROW)
 		if otra and pantalla.has_point(e.position) and absf(e.position.x-pantalla.position.x-divisor*pantalla.size.x)<18:
 			mouse_default_cursor_shape = CURSOR_HSIZE
 	if e is InputEventPanGesture and pantalla.has_point(e.position):
-		juego.desplazar(e.delta*20)
-		sincronizar()
-		limpiar()
+		desplazar_desde(e.position,e.delta*20)

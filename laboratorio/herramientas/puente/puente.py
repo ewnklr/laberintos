@@ -369,7 +369,7 @@ def render(obj):
     camera = bpy.data.objects.new("Cámara", cam)
     scene.collection.objects.link(camera)
     scene.camera = camera
-    for angle, elev, name in ((0, 30, "0"), (45, 30, "45"), (45, 22, "45-22")):
+    for angle, elev, name in ((0, 30, "0"), (45, 30, "45"), (45, 22, "45-22"), (0, 22, "22"), (0, 35, "35")):
         theta = math.radians(elev)
         focus = Vector((0, 0, 16 / math.cos(theta)))
         yaw = math.radians(angle)

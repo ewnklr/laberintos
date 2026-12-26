@@ -188,7 +188,7 @@ function view(deg){
   fs.mkdirSync(dir,{recursive:true})
   illuminate()
   const results=[]
-  for(const deg of [30,22]){
+  for(const deg of [30,22,35]){
    const {rgba,raw,ax,ay,stats}=view(deg)
    assert(stats.top>1&&stats.bottom<191&&stats.left>1&&stats.right<191,JSON.stringify(stats))
    results.push(stats)

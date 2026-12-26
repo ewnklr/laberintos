@@ -4,7 +4,7 @@ Atlas de diseño de un juego de estrategia por turnos. El contenido abarca regla
 
 ![Mapa de referencia con cuatro regiones](arte/comarca.png)
 
-El [laboratorio de cámaras en Godot](laboratorio/README.md) muestra un sector de pradera a escala de juego. Se puede recorrer el camino entre la ciudad, el puente y el molino, identificar piezas y comparar cinco vistas. La mixta conserva las casillas cuadradas y da a cada edificio una orientación propia. Las otras opciones son el plano 2D y tres cámaras ortográficas. El motor compone la escena con un terreno y objetos independientes a partir de una semilla fija.
+El [laboratorio de cámaras en Godot](laboratorio/README.md) muestra un sector de pradera a escala de juego. Abre en **Mapa 35°**. Con **V** se compara la misma escena a 22° y 35°, y con **P** se marcan las raíces, los umbrales, los estribos y los cascos. Las siete vistas permiten estudiar el plano, el relieve por pieza y la proyección del terreno completo. El motor compone cada escena con un suelo y objetos independientes a partir de una semilla fija.
 
 ## Leer y comentar
 

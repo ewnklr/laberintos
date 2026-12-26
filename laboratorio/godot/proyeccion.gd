@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Convención del suelo: x al este, y del mapa hacia el sur (z en Godot 3D).
-enum Vista {PLANO, NORTE, DIAGONAL, BAJA, MIXTA}
+enum Vista {PLANO, NORTE, DIAGONAL, BAJA, MIXTA, AVENTURA_22, AVENTURA_35}
 const LADO := 1600.0
 const CELDA := 32.0
 const LAMINA := Vector2i(736, 480)
@@ -11,21 +11,27 @@ const ELEVACION_BAJA := 22.0
 
 # En las pantallas angostas conservar al jinete y el umbral en el mismo
 # encuadre. La distancia por píxel del mapa permanece constante.
-static func inicio(ventana: Vector2) -> Vector2:
+static func inicio(ventana: Vector2, vista: int = Vista.PLANO) -> Vector2:
 	var foco := INICIO
-	foco.x = maxf(foco.x, minf(610, 688 + 100 - ventana.x * .5))
-	foco.y = maxf(foco.y, 816 + 36 - ventana.y * .5)
+	var margen := 43 if aventura(vista) else 100
+	foco.x = maxf(foco.x, minf(610, 688 + margen - ventana.x * .5))
+	foco.y = maxf(foco.y, 816 + (12 if aventura(vista) else 36) - ventana.y * .5)
 	return foco
 
+static func aventura(vista: int) -> bool:
+	return vista in [Vista.AVENTURA_22, Vista.AVENTURA_35]
+
 static func elevacion(vista: int) -> float:
-	return ELEVACION_BAJA if vista == Vista.BAJA else ELEVACION
+	if vista == Vista.AVENTURA_35:
+		return 35.0
+	return ELEVACION_BAJA if vista in [Vista.BAJA, Vista.AVENTURA_22] else ELEVACION
 
 static func giro(vista: int) -> float:
 	return 45.0 if vista in [Vista.DIAGONAL,Vista.BAJA] else 0.0
 
 # El relieve de las piezas se resuelve en el atlas, sin escorzar el mapa.
 static func suelo_cuadrado(vista: int) -> bool:
-	return vista in [Vista.PLANO, Vista.MIXTA]
+	return vista in [Vista.PLANO, Vista.MIXTA] or aventura(vista)
 
 static func proyectar(delta: Vector2, vista: int) -> Vector2:
 	if suelo_cuadrado(vista):

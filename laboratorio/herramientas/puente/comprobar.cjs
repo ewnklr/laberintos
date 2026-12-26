@@ -42,4 +42,4 @@ async function verify(deg, png, elevation=30) {
  console.log(png,{overlap,union,iou:r,alphaError:total/union})
  assert(r>.98)
 }
-void Promise.all([verify(0,'puente.png'),verify(45,'puente-45.png'),verify(45,'puente-45-22.png',22)])
+void Promise.all([verify(0,'puente.png'),verify(45,'puente-45.png'),verify(45,'puente-45-22.png',22),verify(0,'puente-22.png',22),verify(0,'puente-35.png',35)])

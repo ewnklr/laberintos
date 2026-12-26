@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import TestCase
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 import json
 import re
@@ -66,6 +67,11 @@ class AtlasTests(TestCase):
             for ref in re.findall(r"\]\(([^)]+)\)", source.read_text(encoding="utf8")):
                 if ref.startswith("#"):
                     self.assertIn(ref[1:], self.refs.ids)
+                elif source.name == "README.md" and ref.startswith("https://"):
+                    # Las referencias técnicas externas sólo se permiten en los
+                    # manuales. El lector y sus recursos siguen siendo locales.
+                    url = urlsplit(ref)
+                    self.assertTrue(url.hostname and not re.search(r"\s", ref), (source, ref))
                 elif not ref.startswith("http://127.0.0.1:"):
                     self.assertTrue((source.parent / ref).is_file(), (source, ref))
 

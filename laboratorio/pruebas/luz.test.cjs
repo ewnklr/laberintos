@@ -10,8 +10,8 @@ const media = lista => lista.reduce((a,b)=>a+b,0)/lista.length
 
 // La cobertura parcial y la frontera transparente no miden grano interior.
 // En árboles se evalúa la copa, para que la postura del tronco no sesgue la luz.
-function lectura({data,info},clave) {
-  const [x0,y0,w,h] = valle.sprites[clave]
+function lectura({data,info},clave,regiones=valle.sprites) {
+  const [x0,y0,w,h] = regiones[clave]
   const y1 = /^[rap]\d+/.test(clave) ? .7*h : h-1
   const luma = i => .2126*data[i]+.7152*data[i+1]+.0722*data[i+2]
   const izq=[],der=[],detalle=[]
@@ -54,6 +54,48 @@ test('El detalle interior a escala nativa se mantiene en una banda común',async
   const bajo=Math.min(...valores),alto=Math.max(...valores)
   assert(bajo>9 && alto<22 && alto/bajo<1.65,JSON.stringify(valores))
 })
+// Conservar los límites de iluminación y contraste en los materiales de
+// cada elevación, incluidos los motivos que no cambian de proyección.
+const aventura=require('../godot/arte/aventura/valle.json')
+const piezas=imagen('aventura/piezas').ensureAlpha().raw().toBuffer({resolveWithObject:true})
+for(const [i,g] of aventura.angulos.entries()){
+  test('Luz lateral y nivel de detalle del mapa a '+g+'°',async()=>{
+    const atlas=await piezas
+    const familias={
+      bosque:Object.keys(require('../herramientas/arboles/tipos.json')),
+      talleres:['aserradero','cobertizo'],
+      poblado:['castillo','molino','torre','posta'],
+      ruinas:grupos.ruinas,rocas:grupos.rocas,matas:grupos.matas,
+      bases:['base-acebo','base-helechos','base-raices','base-zarzas'],
+      madera:['carro','carro-este','tablas','cerca','caballete','tajo'],
+      minas:['colina','pozo','desfiladero','ladera'],
+      cerros:['cresta','pico','sierra','loma','risco'],
+      objetos:['brujula','herradura','sello'],
+      caballeria:grupos.caballeria,bienes:grupos.bienes,
+    }
+    // El puente tiene iluminación de malla y control propio en el recorrido web.
+    const tipos=new Set(aventura.piezas.map(p=>p[0]))
+    assert.deepEqual(new Set([...Object.values(familias).flat(),'puente']),tipos)
+    const niveles=[]
+    for(const [nombre,claves] of Object.entries(familias)){
+      const valores=claves.map(clave=>{
+        const id=aventura.proyecciones[clave]?.[i]??clave
+        const m=lectura(atlas,id,aventura.sprites)
+        assert(m.luz>0,id+' con luz invertida')
+        return m
+      })
+      const luz=media(valores.map(m=>m.luz))
+      const detalle=media(valores.map(m=>m.detalle))
+      assert(luz>8,nombre+' ΔY = '+luz)
+      assert(detalle>9 && detalle<22,nombre+' detalle = '+detalle)
+      niveles.push(detalle)
+    }
+    const alto=Math.max(...niveles),bajo=Math.min(...niveles)
+    console.log('Detalle a '+g+'°',{bajo,alto,razon:alto/bajo})
+    assert(alto/bajo<1.65,'Rango excesivo entre materiales')
+  })
+}
+
 for(const [modo,capa] of ['2d','3d','45','45','mixta'].entries()){
   test('Sombra arriba a la izquierda del caballo, el carro y el roble en vista '+modo,async()=>{
     const alpha=await imagen('sombras-'+capa).extractChannel('alpha').raw().toBuffer()

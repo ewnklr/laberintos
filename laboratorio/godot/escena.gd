@@ -10,6 +10,18 @@ const SOMBRA_MIXTA = preload("res://arte/sombras-mixta.png")
 const SOMBRA_NORTE = preload("res://arte/sombras-3d.png")
 const SOMBRA_DIAGONAL = preload("res://arte/sombras-45.png")
 
+const PIEZAS_AVENTURA = preload("res://arte/aventura/piezas.png")
+const SUELO_AVENTURA = preload("res://arte/aventura/suelo.png")
+const SOMBRA_22 = preload("res://arte/aventura/sombras-22.png")
+const SOMBRA_35 = preload("res://arte/aventura/sombras-35.png")
+
+# Los dos lados del comparador pueden usar atlas distintos. Leer los píxeles
+# una sola vez por textura y mantener las máscaras fuera del bucle de entrada.
+static var mascaras := {}
+var pixeles: Image
+var terreno := Sprite2D.new()
+var valle: Dictionary
+var aventura: Dictionary
 var mundo := Node2D.new()
 var espacio := Node3D.new()
 var camara_2d := Camera2D.new()
@@ -24,6 +36,10 @@ var datos: Dictionary
 var elementos: Array[Sprite3D] = []
 var nombres: Array[String] = []
 var planos: Array[Sprite2D] = []
+var planos_valle: Array[Sprite2D] = []
+var planos_aventura: Array[Sprite2D] = []
+var bosque := Node2D.new()
+var arboleda := Node2D.new()
 var apoyos: Array[Vector2] = []
 var tiempo := 0.0
 var animar := true
@@ -40,8 +56,11 @@ func _ready() -> void:
 	transparent_bg = true
 	add_child(mundo)
 	add_child(espacio)
-	datos = JSON.parse_string(FileAccess.get_file_as_string("res://arte/valle.json"))
+	valle = JSON.parse_string(FileAccess.get_file_as_string("res://arte/valle.json"))
+	aventura = JSON.parse_string(FileAccess.get_file_as_string("res://arte/aventura/valle.json"))
 	_crear_suelos()
+	mundo.add_child(bosque)
+	mundo.add_child(arboleda)
 	_crear_objetos()
 	mundo.add_child(camara_2d)
 	camara_3d.projection = Camera3D.PROJECTION_ORTHOGONAL
@@ -52,7 +71,6 @@ func _ready() -> void:
 	mostrar(0)
 
 func _crear_suelos() -> void:
-	var terreno := Sprite2D.new()
 	terreno.centered = false
 	terreno.texture = SUELO
 	tinte_2d.shader = PLANO
@@ -70,29 +88,31 @@ func _crear_suelos() -> void:
 
 func mascara(id: String) -> String:
 	if datos.proyecciones.has(id):
-		return datos.proyecciones[id][vista]
+		var indice := vista - P.Vista.AVENTURA_22 if P.aventura(vista) else vista
+		return datos.proyecciones[id][indice]
 	return id
 
-func _crear_objetos() -> void:
-	var bosque := Node2D.new()
-	bosque.y_sort_enabled = true
-	mundo.add_child(bosque)
-	for atributo: Array in datos.piezas:
-		var nombre: String = atributo[0]
-		var p := Vector2(atributo[1], atributo[2])
+func _plantar(grupo: Node2D, figuras: Array[Sprite2D], atlas: Texture2D) -> void:
+	grupo.y_sort_enabled = true
+	for pieza: Array in datos.piezas:
 		var obj := Sprite2D.new()
-		obj.texture = PIEZAS
+		obj.texture = atlas
 		obj.region_enabled = true
 		obj.centered = false
-		obj.position = p
-		bosque.add_child(obj)
-		planos.append(obj)
+		obj.position = Vector2(pieza[1], pieza[2])
+		grupo.add_child(obj)
+		figuras.append(obj)
+
+func _crear_objetos() -> void:
+	for atributo: Array in valle.piezas:
+		var nombre: String = atributo[0]
+		var p := Vector2(atributo[1], atributo[2])
 		if nombre == "puente":
 			var puente: Node3D = PUENTE.instantiate()
 			puente.position = Vector3(p.x, 0, p.y)
 			var material := ShaderMaterial.new()
 			material.shader = preload("res://mamposteria.gdshader")
-			var sol: Dictionary = datos.sol
+			var sol: Dictionary = valle.sol
 			material.set_shader_parameter("sol", Vector3(sol.derecha, sol.frente, sol.altura))
 			for malla: MeshInstance3D in puente.find_children("*","MeshInstance3D",true,false):
 				malla.material_override = material
@@ -113,12 +133,27 @@ func _crear_objetos() -> void:
 
 func mostrar(modo: int) -> void:
 	vista = modo
+	var local := P.aventura(modo)
+	datos = aventura if local else valle
+	var atlas: Texture2D = PIEZAS_AVENTURA if local else PIEZAS
+	if not mascaras.has(atlas):
+		mascaras[atlas] = atlas.get_image()
+	pixeles = mascaras[atlas]
 	var cuadrado := P.suelo_cuadrado(modo)
 	mundo.visible = cuadrado
 	espacio.visible = not cuadrado
 	disable_3d = cuadrado
 	if cuadrado:
-		tinte_2d.set_shader_parameter("sombra", SOMBRA_MIXTA if modo == P.Vista.MIXTA else SOMBRA_PLANO)
+		terreno.texture = SUELO_AVENTURA if local else SUELO
+		var sombras: Texture2D = SOMBRA_MIXTA if modo == P.Vista.MIXTA else SOMBRA_PLANO
+		if local:
+			sombras = SOMBRA_22 if modo == P.Vista.AVENTURA_22 else SOMBRA_35
+		tinte_2d.set_shader_parameter("sombra", sombras)
+		planos = planos_aventura if local else planos_valle
+		if planos.is_empty():
+			_plantar(arboleda if local else bosque, planos, atlas)
+		bosque.visible = not local
+		arboleda.visible = local
 		for i in planos.size():
 			var s: Array = datos.sprites[mascara(datos.piezas[i][0])]
 			planos[i].region_rect = Rect2(s[0], s[1], s[2], s[3])
@@ -171,7 +206,9 @@ func refrescar() -> void:
 	for tinte in [tinte_2d,tinte_3d]:
 		tinte.set_shader_parameter("cuadricula",grilla)
 		tinte.set_shader_parameter("sombras",sombra)
-		tinte.set_shader_parameter("reloj",tiempo)
+		# Un fotograma fijo permite contrastar las dos tomas incluso
+		# cuando se abren en instantes distintos.
+		tinte.set_shader_parameter("reloj",tiempo if animar else 0.0)
 	tocar()
 
 func tocar() -> void:
