@@ -21,17 +21,17 @@ async function pieza(id) {
   return {data,width,height,ax,ay}
 }
 
-test('Las cuatro cámaras comparten una tabla de regiones con anclas propias',()=>{
-  const objetos=['aserradero','cobertizo','puente',...arboles]
+test('Las cinco cámaras comparten una tabla de regiones con anclas propias',()=>{
+  const objetos=['castillo','aserradero','cobertizo','puente',...arboles]
   assert.deepEqual(Object.keys(proyecciones).sort(),objetos.sort())
   for(const id of objetos){
     const vistas=proyecciones[id]
-    assert.equal(vistas.length,4)
+    assert.equal(vistas.length,5)
     assert.equal(vistas[0],id)
     for(const k of vistas)assert(Object.hasOwn(sprites,k),k)
-    assert.notEqual(vistas[2],vistas[3])
-    if(arboles.includes(id))assert.deepEqual(vistas,[id,id,id,id+'-22'])
-    if(['aserradero','cobertizo'].includes(id))assert.equal(new Set(vistas).size,4)
+    if(id!=='castillo')assert.notEqual(vistas[2],vistas[3])
+    if(arboles.includes(id))assert.deepEqual(vistas,[id,id,id,id+'-22',id])
+    if(['aserradero','cobertizo'].includes(id))assert.equal(new Set(vistas).size,5)
   }
 })
 
@@ -137,11 +137,11 @@ test('La llanta y las paletas cierran el tambor visto de canto desde el norte',a
   }
 })
 
-test('Las seis vistas de los talleres se reproducen con el mismo recorte, apoyo y pintura',async()=>{
-  const {edificio}=require('../herramientas/edificios.cjs')
+test('Las ocho vistas de los talleres se reproducen con el mismo recorte, apoyo y pintura',async()=>{
+  const {edificio,girosMixtos}=require('../herramientas/edificios.cjs')
   const {iluminar}=require('../herramientas/iluminar.cjs')
   for(const tipo of ['aserradero','cobertizo']){
-    for(const [vista,elevacion,giro] of [[1,30,0],[2,30,45],[3,22,45]]){
+    for(const [vista,elevacion,giro] of [[1,30,0],[2,30,45],[3,22,45],[4,30,girosMixtos[tipo]]]){
       const id=proyecciones[tipo][vista]
       const [png,x,y]=await edificio(tipo,elevacion,giro)
       const {data,info}=await sharp(png).ensureAlpha().trim({threshold:1}).raw().toBuffer({resolveWithObject:true})

@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Convención del suelo: x al este, y del mapa hacia el sur (z en Godot 3D).
-enum Vista {PLANO, NORTE, DIAGONAL, BAJA}
+enum Vista {PLANO, NORTE, DIAGONAL, BAJA, MIXTA}
 const LADO := 1600.0
 const CELDA := 32.0
 const LAMINA := Vector2i(736, 480)
@@ -23,8 +23,12 @@ static func elevacion(vista: int) -> float:
 static func giro(vista: int) -> float:
 	return 45.0 if vista in [Vista.DIAGONAL,Vista.BAJA] else 0.0
 
+# El relieve de las piezas se resuelve en el atlas, sin escorzar el mapa.
+static func suelo_cuadrado(vista: int) -> bool:
+	return vista in [Vista.PLANO, Vista.MIXTA]
+
 static func proyectar(delta: Vector2, vista: int) -> Vector2:
-	if vista == Vista.PLANO:
+	if suelo_cuadrado(vista):
 		return delta
 	var v := delta.rotated(deg_to_rad(giro(vista)))
 	return Vector2(v.x, v.y * sin(deg_to_rad(elevacion(vista))))
@@ -35,7 +39,7 @@ static func pixel(delta: Vector2) -> Vector2:
 	return (delta + Vector2(.5,.5)).floor()
 
 static func invertir(delta: Vector2, vista: int) -> Vector2:
-	if vista == Vista.PLANO:
+	if suelo_cuadrado(vista):
 		return delta
 	var v := Vector2(delta.x, delta.y / sin(deg_to_rad(elevacion(vista))))
 	return v.rotated(-deg_to_rad(giro(vista)))

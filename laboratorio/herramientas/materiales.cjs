@@ -14,13 +14,17 @@ const trees=require('./arboles/tipos.json')
 const {sol}=require('./sol.cjs')
 const {iluminar}=require('./iluminar.cjs')
 const sombras=require('./sombras.cjs')
-const {edificio,dimensiones}=require('./edificios.cjs')
-// Los cuatro índices siguen el orden de Vista en Godot. Render, inspección y
+const {ciudad}=require('./ciudad.cjs')
+const {edificio,dimensiones,girosMixtos}=require('./edificios.cjs')
+// Los cinco índices siguen el orden de Vista en Godot. Render, inspección y
 // prueba de oclusiones comparten el mismo nombre de región en cada vista.
-const proyecciones={puente:['puente','puente','puente-45','puente-45-22']}
+const proyecciones={
+  puente:['puente','puente','puente-45','puente-45-22','puente'],
+  castillo:['castillo','castillo','castillo','castillo','castillo-mixta']
+}
 const talleres=Object.keys(dimensiones)
-for(const k of talleres)proyecciones[k]=[k,k+'-norte',k+'-45',k+'-45-22']
-for(const k of Object.keys(trees))proyecciones[k]=[k,k,k,k+'-22']
+for(const k of talleres)proyecciones[k]=[k,k+'-norte',k+'-45',k+'-45-22',k+'-mixta']
+for(const k of Object.keys(trees))proyecciones[k]=[k,k,k,k+'-22',k]
 const catalog={...require('../../series/piezas.json'),...require('../../series/bosque.json')}
 const make=(image,name)=>image.withMetadata({density:96,orientation:1}).png().toFile(file(name+'.png'))
 const seeds=scatter()
@@ -42,9 +46,11 @@ async function resource([left,top,width,height,target]){
   return [await sharp(p,{raw:info}).png().toBuffer(),Math.round(target/2),info.height-3]
 }
 async function sprite(k){
+  if(k==='castillo-mixta')return ciudad()
   if(Object.hasOwn(fichas,k))return recortar(k)
   const [nombre,sufijo]=k.split('-')
   if(trees[nombre])return [path.join(__dirname,'arboles/sprites/'+nombre+'-'+(sufijo||30)+'.png'),96,164]
+  if(talleres.includes(nombre)&&sufijo==='mixta')return edificio(nombre,30,girosMixtos[nombre])
   if(talleres.includes(nombre)&&sufijo)return edificio(nombre,k.endsWith('-22')?22:30,sufijo==='norte'?0:45)
   if (goods[k]) return resource(goods[k])
   if (k==='puente-45'||k==='puente-45-22')return [file(k+'.png'),96,80]
@@ -62,7 +68,8 @@ async function materialize(){
     const [input,px,py]=await sprite(key)
     const {data:pixels,info}=await sharp(input).ensureAlpha().trim({threshold:1}).raw().toBuffer({resolveWithObject:true})
     const w=info.width,h=info.height,ax=px+info.trimOffsetLeft,ay=py+info.trimOffsetTop
-    iluminar(key,pixels,w,h)
+    // La ciudad ya incluye el pase de luz sobre la composición completa.
+    if(key!=='castillo-mixta')iluminar(key,pixels,w,h)
     assert(Number.isInteger(ax)&&Number.isInteger(ay))
     if(left+w+3>width){left=3;top+=line+6;line=0}
     all[key]={pixels,w,h,ax,ay,rect:[left,top,w,h,ax,ay]}
@@ -77,16 +84,18 @@ async function materialize(){
   await sombras.generar(all,seeds,file,make)
   const land=path.join(__dirname,'terreno.png')
   await make(sharp(land),'suelo')
-  const objects=[]
-  for(const [k,x,y] of [...seeds].sort((a,b)=>a[2]-b[2])){
-    const {pixels,w,h,ax,ay}=all[k]
-    objects.push({input:pixels,raw:{width:w,height:h,channels:4},left:x-ax,top:y-ay})
+  for(const [modo,capa,nombre,salida] of [[0,'2d','minimapa',2],[4,'mixta','minimapa-mixta',3]]){
+    const objects=[]
+    for(const [k,x,y] of [...seeds].sort((a,b)=>a[2]-b[2])){
+      const {pixels,w,h,ax,ay}=all[proyecciones[k]?.[modo]??k]
+      objects.push({input:pixels,raw:{width:w,height:h,channels:4},left:x-ax,top:y-ay})
+    }
+    const full=await sharp(land).composite([{input:file('sombras-'+capa+'.png'),top:0,left:0},...objects]).png().toBuffer()
+    await make(sharp(full).resize(256,256).modulate({saturation:.83,brightness:1.09}).sharpen(.65),nombre)
+    // Muestra opcional sin interfaz, con el mismo centro que el visor.
+    if(process.argv[salida])await sharp(full).extract({left:535-368,top:664-240,width:736,height:480})
+      .withMetadata({density:96,orientation:1}).png().toFile(process.argv[salida])
   }
-  const full=await sharp(land).composite([{input:file('sombras-2d.png'),top:0,left:0},...objects]).png().toBuffer()
-  await make(sharp(full).resize(256,256).modulate({saturation:.83,brightness:1.09}).sharpen(.65),'minimapa')
-  // Muestra opcional sin interfaz, con el mismo centro que la cámara plana.
-  if(process.argv[2])await sharp(full).extract({left:535-368,top:664-240,width:736,height:480})
-    .withMetadata({density:96,orientation:1}).png().toFile(process.argv[2])
   console.log(seeds.length,'instancias,',sheets.length,'texturas')
 }
 materialize().catch(e=>{console.error(e);process.exitCode=1})

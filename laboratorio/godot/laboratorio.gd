@@ -1,8 +1,8 @@
 extends "res://interfaz.gd"
 
 # Una letra estable por cámara, también para los enlaces web.
-const VARIANTES := "ABCD"
-enum Accion {GRILLA = 4, SOMBRAS, REFLEJOS, CENTRAR, COMPARAR}
+const VARIANTES := "ABCDE"
+enum Accion {GRILLA = P.Vista.MIXTA + 1, SOMBRAS, REFLEJOS, CENTRAR, COMPARAR}
 const Escena = preload("res://escena.gd")
 const NOMBRES := {
 	"castillo":"Ciudad amurallada", "molino":"Molino de viento",
@@ -68,9 +68,9 @@ func _ready() -> void:
 		botones.append(boton)
 	resized.connect(ajustar)
 	ajustar()
-	var inicial: int = P.Vista.PLANO
+	var inicial: int = P.Vista.MIXTA
 	if OS.has_feature("web"):
-		var ruta := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('variant') || 'A'")).to_upper()
+		var ruta := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('variant') || 'E'")).to_upper()
 		if ruta.length()==1 and VARIANTES.contains(ruta):
 			inicial = VARIANTES.find(ruta)
 	accion(inicial)
@@ -139,9 +139,29 @@ func limpiar() -> void:
 	destacado = ""
 	queue_redraw()
 
+func comparar_planos() -> bool:
+	return P.suelo_cuadrado(previa) and P.suelo_cuadrado(juego.vista)
+
+func centro_ciudad() -> Vector2:
+	# Centrar el conjunto de ambas siluetas sin tocar el objetivo de la
+	# cámara individual. Dejar los rótulos por encima de los pendones.
+	for pieza: Array in juego.datos.piezas:
+		if pieza[0] != "castillo":
+			continue
+		var puerta := Vector2(pieza[1],pieza[2])
+		var zona := Rect2(puerta, Vector2.ZERO)
+		for id: String in juego.datos.proyecciones.castillo:
+			var s: Array = juego.datos.sprites[id]
+			zona = zona.merge(Rect2(puerta-Vector2(s[4],s[5]), Vector2(s[2],s[3])))
+		return (zona.get_center() + Vector2(0, pantalla.size.y * .08)).round()
+	return juego.objetivo
+
 func posicionar_separador() -> void:
 	# Conservar completo el cruce del río incluso al girar el dispositivo.
 	divisor_manual = false
+	if comparar_planos():
+		divisor = (.40 if pantalla.size.x < 560 else .32) if juego.en_inicio else .5
+		return
 	var margen := 135.0
 	if P.giro(previa) == 0 and P.giro(juego.vista) == 0:
 		# Alinear el corte con el claro entre la muralla y el jinete.
@@ -196,8 +216,12 @@ func sincronizar() -> void:
 	otra.animar = juego.animar
 	otra.tiempo = juego.tiempo
 	# El centro compartido se restringe al área válida de ambas proyecciones.
+	if otra.en_inicio != juego.en_inicio and not divisor_manual:
+		posicionar_separador()
 	otra.en_inicio = juego.en_inicio
 	var comun := juego.objetivo
+	if juego.en_inicio and comparar_planos() and pantalla.size.x < 560:
+		comun = centro_ciudad()
 	for vista in [juego.vista,previa]:
 		if juego.en_inicio:
 			comun = P.interior(comun, pantalla.size, vista)
@@ -218,7 +242,7 @@ func inspeccionar(p: Vector2) -> void:
 		return
 	var rel := p - pantalla.get_center()
 	var lado := otra if otra and p.x<pantalla.position.x+divisor*pantalla.size.x else juego
-	var centro: Vector2 = lado.camara_2d.position if lado.vista == 0 else lado.centro
+	var centro: Vector2 = lado.camara_2d.position if P.suelo_cuadrado(lado.vista) else lado.centro
 	coordenada = centro + P.invertir(rel,lado.vista)
 	var mayor := -INF
 	var diagonal := P.giro(lado.vista) == 45
@@ -259,7 +283,7 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed:
 		if e.ctrl_pressed or e.meta_pressed or e.alt_pressed:
 			return
-		var orden := [KEY_1,KEY_2,KEY_3,KEY_4,KEY_G,KEY_S,KEY_A,KEY_C,KEY_V].find(e.keycode)
+		var orden := [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_G,KEY_S,KEY_A,KEY_C,KEY_V].find(e.keycode)
 		if e.keycode==KEY_LEFT or e.keycode==KEY_RIGHT:
 			orden = posmod(juego.vista+(1 if e.keycode==KEY_RIGHT else -1),RECTO.size())
 		if orden >= 0:

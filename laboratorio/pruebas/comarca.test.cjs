@@ -51,13 +51,13 @@ test('Los desvíos se unen por el eje y sólo el puente cruza agua',()=>{
   }
 })
 
-test('Ninguna roca proyectada tapa el eje de los caminos en las cuatro cámaras',async()=>{
+test('Ninguna roca proyectada tapa el eje de los caminos en las cinco cámaras',async()=>{
   const png=join(__dirname,'../godot/arte/piezas.png')
   const {data:alpha,info}=await sharp(png).extractChannel('alpha').raw().toBuffer({resolveWithObject:true})
   const rocas=new Set(['granito','laja','canto','estratos','agujas'])
   const muestras=[0,1,31337,SEED,SEED+1,0xffffffff].map(seed=>
     [seed,scatter(seed).filter(([id])=>rocas.has(id))])
-  for(const modo of [0,1,2,3]){
+  for(const modo of [0,1,2,3,4]){
     const camino=[]
     for(const {key,vertical} of tracks){
       for(const [i,j] of data[key].entries()){

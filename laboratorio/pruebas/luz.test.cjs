@@ -30,6 +30,7 @@ function lectura({data,info},clave) {
 
 const grupos = {
   copas:Object.keys(valle.sprites).filter(k=>/^[rap]\d+-22$/.test(k)),
+  mixta:['castillo-mixta','aserradero-mixta','cobertizo-mixta'],
   talleres:['aserradero-45-22','cobertizo-45-22'],
   poblado:['castillo','molino'], ruinas:['columnas','dintel'], rocas:['granito','laja','agujas','estratos','canto'],
   matas:['flores','retama','rosal','tronco','tocon'],
@@ -53,13 +54,13 @@ test('El detalle interior a escala nativa se mantiene en una banda común',async
   const bajo=Math.min(...valores),alto=Math.max(...valores)
   assert(bajo>9 && alto<22 && alto/bajo<1.65,JSON.stringify(valores))
 })
-for(const [modo,capa] of ['2d','3d','45','45'].entries()){
+for(const [modo,capa] of ['2d','3d','45','45','mixta'].entries()){
   test('Sombra arriba a la izquierda del caballo, el carro y el roble en vista '+modo,async()=>{
     const alpha=await imagen('sombras-'+capa).extractChannel('alpha').raw().toBuffer()
-    // Cuatro apoyos de casco medidos en el sprite. En los tres mapas
-    // de sombra la profundidad se expresa antes del escorzo de la vista.
+    // Cuatro apoyos de casco medidos en el sprite. Solo en las vistas 3D
+    // hay que deshacer el escorzo para medir el contacto en el mapa.
     for(const [u,v] of [[-22,-1],[-14,-2],[6,0],[14,-1]]){
-      const [dx,dy]=modo<2 ? [u,2*v] : [(u+2*v)*Math.SQRT1_2,(2*v-u)*Math.SQRT1_2]
+      const [dx,dy]=modo===0||modo===4 ? [u,v] : modo===1 ? [u,2*v] : [(u+2*v)*Math.SQRT1_2,(2*v-u)*Math.SQRT1_2]
       const a=alpha[(816+Math.round(dy))*valle.ancho+688+Math.round(dx)]
       assert(a>=155,'Casco sin contacto en '+[modo,u,v,a])
     }
@@ -101,5 +102,20 @@ test('Los tres mapas de sombra del puente dan la espalda al sol de la cámara',a
       peso+=a
     }
     assert(sx/peso<-.5 && sy/peso<-1,'Sombra del puente en '+capa)
+  }
+})
+
+test('La sombra de los talleres mixtos toca los cuatro postes tras girar cada fachada',async()=>{
+  const {dimensiones,girosMixtos}=require('../herramientas/edificios.cjs')
+  const alpha=await imagen('sombras-mixta').extractChannel('alpha').raw().toBuffer()
+  for(const [tipo,x,y] of valle.piezas){
+    if(!Object.hasOwn(dimensiones,tipo))continue
+    const [a,f]=dimensiones[tipo]
+    const yaw=girosMixtos[tipo]*Math.PI/180
+    for(const i of [-a,a])for(const j of [0,f]){
+      const u=x+Math.round(i*Math.cos(yaw)+j*Math.sin(yaw))
+      const v=y+Math.round((i*Math.sin(yaw)-j*Math.cos(yaw))/2)
+      assert(alpha[v*valle.ancho+u]>=150,'Poste sin contacto en '+[tipo,u,v])
+    }
   }
 })

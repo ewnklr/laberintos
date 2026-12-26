@@ -10,13 +10,13 @@ const important=new Set(['oro','ambar','mineral','provisiones','madera','aserrad
 
 // Anclas del encuadre de 736 x 480. Al girar el tablero, las esquinas
 // de la cámara obligan a acercar el centro al interior del mapa.
-const centros=[[535,664],[535,664],[600,664],[714,714]]
+const centros=[[535,664],[535,664],[600,664],[714,714],[535,664]]
 // El motor desempata profundidades por fila de suelo y orden de
 // siembra. Math.round coincide con floor(x + .5) también al oeste del foco.
 function capas(mode,[fx,fy]){
   return map.piezas.map(([key,x,y],i)=>{
     const [u,v]=project(x-fx,y-fy,mode)
-    return {i,key,x,y,cx:Math.round(u),cy:Math.round(v),z:mode>=2?x+y:y}
+    return {i,key,x,y,cx:Math.round(u),cy:Math.round(v),z:[2,3].includes(mode)?x+y:y}
   }).sort((a,b)=>b.z-a.z || b.i-a.i)
 }
 async function registro(png,mode){
@@ -38,7 +38,7 @@ async function registro(png,mode){
         cubierto[q]=1
         // Los bordes con alfa parcial mezclan el suelo y la malla
         // del puente tiene su propia iluminación.
-        if(src[k+3]!==255 || (mode>0&&key==='puente'))continue
+        if(src[k+3]!==255 || (mode>0&&mode<4&&key==='puente'))continue
         if([0,1,2].some(c=>Math.abs(imagen[3*q+c]-src[k+c])>15))distintos++
         total++
       }
@@ -47,7 +47,7 @@ async function registro(png,mode){
   console.log('Registro en vista',mode,'desvíos de color',distintos,'de',total)
   assert(total>90000 && distintos/total<.0001,'Máscara y dibujo desalineados en vista '+mode)
 }
-async function verificar(modos=[0,1,2],focos=centros){
+async function verificar(modos=[0,1,2,3,4],focos=centros){
   const {data,info}=await sharp(join(images,'piezas.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true})
   const issues=[]
   for(const mode of modos){
