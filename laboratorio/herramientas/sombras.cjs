@@ -2,14 +2,15 @@
 const sharp = require('sharp')
 const {create} = require('./arboles/botanica.cjs')
 const arboles = require('./arboles/tipos.json')
-const {dimensiones} = require('./edificios.cjs')
+const {dimensiones,girosMixtos} = require('./edificios.cjs')
 const {direccion} = require('./sol.cjs')
 const {abs,exp,max,min,round} = Math
 
 // La diagonal comparte el mapa de sombras en ambas elevaciones. El escorzo
-// de la profundidad corre por cuenta de la cámara, salvo en el plano 2D.
+// de la profundidad corre por cuenta de la cámara, salvo en las dos vistas de suelo cuadrado.
 const vistas = [
   {nombre:'2d', giro:0, fondo:.5},
+  {nombre:'mixta', giro:0, fondo:.5},
   {nombre:'3d', giro:0, fondo:1},
   {nombre:'45', giro:45, fondo:1},
 ]
@@ -83,7 +84,7 @@ async function generar(all,piezas,archivo,guardar){
     let puente
     for(const [k,x,y] of piezas){
       if(k==='puente'){
-        puente={input:archivo('sombra-'+nombre+'.png'),left:x-96,top:y-80}
+        puente={input:archivo('sombra-'+(nombre==='mixta'?'2d':nombre)+'.png'),left:x-96,top:y-80}
         continue
       }
       function mundo(u,v,a){
@@ -104,12 +105,17 @@ async function generar(all,piezas,archivo,guardar){
         }
       }
       if(dimensiones[k] && nombre!=='2d'){
-        edificio(k,giro,mundo)
+        if(nombre==='mixta'){
+          // Rotar la huella con su fachada antes de acortar su profundidad.
+          const yaw=girosMixtos[k], rad=yaw*Math.PI/180
+          const co=Math.cos(rad), si=Math.sin(rad)
+          edificio(k,yaw,(u,v,a)=>local(u*co-v*si,u*si+v*co,a))
+        }else edificio(k,giro,mundo)
         continue
       }
       if(copas[k]){
         for(const [i,j,a] of copas[k])local(i,j,a)
-      }else figura(all[k],local,k)
+      }else figura(all[nombre==='mixta' && k==='castillo'?'castillo-mixta':k],local,k)
       // Oclusión de contacto, independiente de la altura y del disco solar.
       if(k==='jinete'){
         // Núcleo de 24 x 9 px al pie del caballo. Los apoyos exteriores

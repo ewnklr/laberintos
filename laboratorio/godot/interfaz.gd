@@ -5,6 +5,7 @@ const TEXTO = preload("res://arte/Alegreya.ttf")
 const BRUJULA = preload("res://arte/rosa.png")
 const CUERO = preload("res://arte/cuero.png")
 const MINI = preload("res://arte/minimapa.png")
+const MINI_MIXTA = preload("res://arte/minimapa-mixta.png")
 const MESA = preload("res://arte/mesa.png")
 const MADERA = preload("res://arte/madera.png")
 const DORADO := Color("dcb575")
@@ -13,17 +14,18 @@ const MARFIL := Color("fff2cc")
 const MATIZ := Color("bcb8a0")
 const NEGRO := Color("090d0c")
 const LINEA := Color("755635")
-const RECTO := ["Plano 2D","Norte 3D","Diagonal 30°","Diagonal 22°"]
-const BREVE := ["2D","Norte","Diag. 30°","Diag. 22°"]
-const DATOS := ["Casilla de 32 × 32 px","30° de elevación, giro 0°","30° de elevación, giro 45°","22° de elevación, giro 45°"]
+const RECTO := ["Plano 2D","Norte 3D","Diagonal 30°","Diagonal 22°","Mixta 30°"]
+const BREVE := ["2D","Norte","Diag. 30°","Diag. 22°","Mixta"]
+const DATOS := ["Casilla de 32 × 32 px","30° de elevación, giro 0°","30° de elevación, giro 45°","22° de elevación, giro 45°","Suelo 32 × 32, relieve a 30°"]
 const CONTROL := ["Cuadrícula","Sombras","Reflejos","Centrar"]
 const CORTO := ["Grilla","Sombra","Reflejos","Centrar"]
-const ATAJO := ["1","2","3","4","G","S","A","C","V"]
+const ATAJO := ["1","2","3","4","5","G","S","A","C","V"]
 const AYUDA := [
 	"Mapa plano con sprites y casillas cuadradas.",
 	"Vista ortográfica desde el sur, a 30° de elevación.",
 	"Vista ortográfica a 30°, con 45° de giro.",
 	"Vista ortográfica a 22°, con 45° de giro.",
+	"Suelo de casillas cuadradas y edificios con orientación propia a 30°.",
 	"Mostrar u ocultar los límites de las casillas.",
 	"Alternar las sombras proyectadas en el suelo.",
 	"Animar o detener los reflejos del agua.",
@@ -139,7 +141,14 @@ func marco(r: Rect2) -> void:
 		diamante(p,3,CLARO)
 
 func icono(id: int, p: Vector2, c: Color) -> void:
-	if id <= 4:
+	if id == P.Vista.MIXTA:
+		var frente := PackedVector2Array([p+Vector2(-9,-4), p+Vector2(0,1), p+Vector2(9,-4)])
+		draw_polyline(frente,c,1.5,true)
+		draw_polyline(PackedVector2Array([frente[0],p+Vector2(0,-9),frente[2]]),c,1.5,true)
+		for v in frente:
+			draw_line(v,v+Vector2(0,9),c,1.5,true)
+		draw_polyline(PackedVector2Array([frente[0]+Vector2(0,9),frente[1]+Vector2(0,9),frente[2]+Vector2(0,9)]),c,1.5,true)
+	elif id <= RECTO.size():
 		for i in 3:
 			var k := (i-1)*9
 			for axis in 2:
@@ -152,13 +161,13 @@ func icono(id: int, p: Vector2, c: Color) -> void:
 						u.y *= .44 if id==3 else .58
 					puntos.append(p+u)
 				draw_polyline(puntos,c,1.5,true)
-	elif id==5:
+	elif id==RECTO.size()+1:
 		draw_circle(p,8,c,false,1.5,true)
 		draw_colored_polygon(PackedVector2Array([p+Vector2(0,-8),p+Vector2(6,-6),p+Vector2(8,0),p+Vector2(6,6),p+Vector2(0,8)]),c)
 		for i in 8:
 			var v := Vector2.UP.rotated(i*PI/4)
 			draw_line(p+v*10,p+v*12,c,1.5,true)
-	elif id==6:
+	elif id==RECTO.size()+2:
 		for j in [-5,1,7]:
 			var pt := PackedVector2Array()
 			for i in 21:
@@ -201,7 +210,7 @@ func cartografia(centro: Vector2, vista: int) -> void:
 	texto("Región",panel.position.x,panel.position.y+32,panel.size.x,21,CLARO,HORIZONTAL_ALIGNMENT_CENTER,true)
 	draw_rect(mapa.grow(3),NEGRO)
 	draw_rect(mapa.grow(2),DORADO,false)
-	draw_texture_rect(MINI,mapa,false)
+	draw_texture_rect(MINI_MIXTA if vista == P.Vista.MIXTA else MINI,mapa,false)
 	var puntos := PackedVector2Array()
 	for p in P.esquinas(centro,pantalla.size,vista):
 		puntos.append(mapa.position + mapa.size*p/P.LADO)
@@ -229,13 +238,15 @@ func selector(vista: int, estados: Array, foco: int, seleccion: String) -> void:
 		if elegido and lateral:
 			draw_style_box(tabla,r)
 			draw_rect(r.grow(-5),Color(0.25,0.12,0.03,0.27))
-		var sz := (15 if ancho < 420 else 17) if estrecho else 18
+		var sz := 13 if ancho < 345 else (15 if estrecho else 16)
 		var dy := r.get_center().y
 		var leyenda: String = BREVE[i] if not lateral else RECTO[i]
-		if ancho < 345 and i>=2:
+		if lateral and not elegido and i in [2,3]:
+			leyenda = BREVE[i]
+		elif ancho < 560 and i in [2,3]:
 			leyenda = "30°" if i==2 else "22°"
 		if lateral and not elegido:
-			icono(i,Vector2(r.position.x+22,dy),tono)
+			icono(i,Vector2(r.position.x+18,dy),tono)
 			texto(str(i+1),r.end.x-29,dy+5,18,15,DORADO,HORIZONTAL_ALIGNMENT_CENTER)
 		texto(leyenda,r.position.x,dy+sz*.31,r.size.x,sz,tono,HORIZONTAL_ALIGNMENT_CENTER,true)
 	var color_boton := CLARO if estados[4] or foco==ATAJO.size()-1 else MARFIL
@@ -246,7 +257,7 @@ func selector(vista: int, estados: Array, foco: int, seleccion: String) -> void:
 		diamante(a+Vector2(7,0),3,color_boton)
 		diamante(a-Vector2(7,0),3,color_boton)
 		texto("V",comparar.end.x-38,a.y+5,18,15,DORADO,HORIZONTAL_ALIGNMENT_CENTER)
-	var comparar_txt := "Cerrar" if estados[4] else ("Ver par" if ancho<345 else "Comparar")
+	var comparar_txt := "Cerrar" if estados[4] else ("Par" if ancho<345 else ("Ver par" if ancho<540 else "Comparar"))
 	texto(comparar_txt,comparar.position.x,comparar.get_center().y+(5 if estrecho else 6),comparar.size.x,14 if estrecho else 19,color_boton,HORIZONTAL_ALIGNMENT_CENTER,true)
 	for i in 4:
 		var r := acciones[i]
@@ -267,12 +278,14 @@ func selector(vista: int, estados: Array, foco: int, seleccion: String) -> void:
 		var y := fichas[0].end.y+20
 		var t := seleccion
 		if t.is_empty():
-			t = "Arrastrá para explorar o tocá una pieza" if estrecho else "Arrastrá para explorar     /     Tocá una pieza para identificarla     /     1 a 4 para cambiar de vista"
+			t = "Arrastrá para explorar o tocá una pieza" if estrecho else "Arrastrá para explorar     /     Tocá una pieza para identificarla     /     1 a 5 para cambiar de vista"
 		texto(t,pantalla.position.x,y,ancho,15,MATIZ,HORIZONTAL_ALIGNMENT_CENTER)
 
 func division(corte: float, fija: int, activa: int) -> void:
 	var x := pantalla.position.x + corte
 	var y := pantalla.get_center().y
+	if estrecho and P.suelo_cuadrado(fija) and P.suelo_cuadrado(activa):
+		y += pantalla.size.y * .24
 	draw_line(Vector2(x,pantalla.position.y),Vector2(x,pantalla.end.y),NEGRO,4.0)
 	draw_line(Vector2(x,pantalla.position.y),Vector2(x,pantalla.end.y),CLARO,2.0)
 	draw_circle(Vector2(x,y),16,NEGRO)
@@ -285,7 +298,7 @@ func division(corte: float, fija: int, activa: int) -> void:
 		var ancho_label := normal.get_string_size(titulo,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+22
 		var disponible := corte if i < 0 else pantalla.size.x-corte
 		if ancho_label + 12 > disponible:
-			titulo = ["2D", "N", "30°", "22°"][vista]
+			titulo = ["2D", "N", "30°", "22°", "M"][vista]
 			ancho_label = 33
 		if ancho_label + 12 > disponible:
 			continue

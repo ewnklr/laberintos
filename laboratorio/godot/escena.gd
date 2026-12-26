@@ -6,6 +6,7 @@ const PUENTE = preload("res://arte/puente.glb")
 const PLANO = preload("res://plano.gdshader")
 const RELIEVE = preload("res://suelo.gdshader")
 const SOMBRA_PLANO = preload("res://arte/sombras-2d.png")
+const SOMBRA_MIXTA = preload("res://arte/sombras-mixta.png")
 const SOMBRA_NORTE = preload("res://arte/sombras-3d.png")
 const SOMBRA_DIAGONAL = preload("res://arte/sombras-45.png")
 
@@ -22,6 +23,7 @@ var en_inicio := true
 var datos: Dictionary
 var elementos: Array[Sprite3D] = []
 var nombres: Array[String] = []
+var planos: Array[Sprite2D] = []
 var apoyos: Array[Vector2] = []
 var tiempo := 0.0
 var animar := true
@@ -54,7 +56,6 @@ func _crear_suelos() -> void:
 	terreno.centered = false
 	terreno.texture = SUELO
 	tinte_2d.shader = PLANO
-	tinte_2d.set_shader_parameter("sombra", SOMBRA_PLANO)
 	terreno.material = tinte_2d
 	mundo.add_child(terreno)
 	var plano := PlaneMesh.new()
@@ -79,17 +80,13 @@ func _crear_objetos() -> void:
 	for atributo: Array in datos.piezas:
 		var nombre: String = atributo[0]
 		var p := Vector2(atributo[1], atributo[2])
-		var s: Array = datos.sprites[nombre]
-		var rect := Rect2(s[0],s[1],s[2],s[3])
-		var apoyo := Vector2(s[4],s[5])
 		var obj := Sprite2D.new()
 		obj.texture = PIEZAS
 		obj.region_enabled = true
-		obj.region_rect = rect
 		obj.centered = false
-		obj.offset = -apoyo
 		obj.position = p
 		bosque.add_child(obj)
+		planos.append(obj)
 		if nombre == "puente":
 			var puente: Node3D = PUENTE.instantiate()
 			puente.position = Vector3(p.x, 0, p.y)
@@ -116,10 +113,17 @@ func _crear_objetos() -> void:
 
 func mostrar(modo: int) -> void:
 	vista = modo
-	mundo.visible = modo == 0
-	espacio.visible = modo != 0
-	disable_3d = modo == 0
-	if modo > 0:
+	var cuadrado := P.suelo_cuadrado(modo)
+	mundo.visible = cuadrado
+	espacio.visible = not cuadrado
+	disable_3d = cuadrado
+	if cuadrado:
+		tinte_2d.set_shader_parameter("sombra", SOMBRA_MIXTA if modo == P.Vista.MIXTA else SOMBRA_PLANO)
+		for i in planos.size():
+			var s: Array = datos.sprites[mascara(datos.piezas[i][0])]
+			planos[i].region_rect = Rect2(s[0], s[1], s[2], s[3])
+			planos[i].offset = -Vector2(s[4], s[5])
+	else:
 		tinte_3d.set_shader_parameter("sombra", SOMBRA_NORTE if P.giro(modo) == 0 else SOMBRA_DIAGONAL)
 		camara_3d.rotation_degrees = Vector3(-P.elevacion(modo), P.giro(modo), 0)
 		camara_3d.current = true
@@ -137,7 +141,7 @@ func mostrar(modo: int) -> void:
 func encuadrar(ancla: Vector2 = objetivo) -> void:
 	var ventana := Vector2(size)
 	centro = P.interior(ancla, ventana, vista) if en_inicio else P.limitar(ancla, ventana, vista)
-	if vista == 0:
+	if P.suelo_cuadrado(vista):
 		camara_2d.position = centro.round()
 		camara_2d.force_update_scroll()
 	else:
@@ -176,5 +180,5 @@ func tocar() -> void:
 func _process(delta: float) -> void:
 	if animar:
 		tiempo += delta
-		var material := tinte_2d if vista == 0 else tinte_3d
+		var material := tinte_2d if P.suelo_cuadrado(vista) else tinte_3d
 		material.set_shader_parameter("reloj", tiempo)

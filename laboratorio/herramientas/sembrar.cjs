@@ -65,7 +65,7 @@ const WOODS = [
   [1393,694,91,56,9,'p'], [89,902,63,74,9,'p'], [961,1288,80,47,9,'a']
 ]
 function project(x,y,m){
-  if (m === 0) return [x,y]
+  if (m === 0 || m === 4) return [x,y]
   if (m === 1) return [x,y*.5]
   const foreshortening=m===3 ? Math.sin(22*Math.PI/180) : .5
   return [(x-y)*Math.SQRT1_2,(x+y)*Math.SQRT1_2*foreshortening]

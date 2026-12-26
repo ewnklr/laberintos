@@ -8,12 +8,12 @@ const {verificar} = require('./visibilidad.cjs')
 const scene = require('../godot/arte/valle.json')
 const arte = path.join(__dirname,'../godot/arte')
 
-test('Las tres vistas de referencia conservan la lectura de los bienes, el jinete y el puente', async () => {
+test('Las cinco vistas de referencia conservan la lectura de los bienes, el jinete y el puente', async () => {
   assert.deepEqual(await verificar(),[])
 })
 test('Desplazarse hasta el puente o el molino conserva umbrales y siluetas',async()=>{
   for(const centro of [[800,800],[1128,834]]){
-    assert.deepEqual(await verificar([0,1,2,3],Array(4).fill(centro)),[])
+    assert.deepEqual(await verificar([0,1,2,3,4],Array(5).fill(centro)),[])
   }
 })
 test('La prueba a 22° conserva las posiciones y limita la oclusión de las piezas principales',async()=>{
@@ -66,10 +66,11 @@ test('La nueva luz conserva el contorno y la capa azul del jinete a escala nativ
   assert(comunes/total>.90)
 })
 test('Capas continuas, nativas y sin mipmaps en las texturas principales',async()=>{
-  for (const key of ['suelo','sombras-2d','sombras-3d','sombras-45','puente','puente-45','puente-45-22','piezas','minimapa']){
+  for (const key of ['suelo','sombras-2d','sombras-3d','sombras-45','puente','puente-45','puente-45-22','piezas','minimapa','minimapa-mixta','sombras-mixta']){
     const m=await sharp(path.join(arte,key+'.png')).metadata()
     assert.equal(m.density,96)
     if(key==='suelo'||key.startsWith('sombras-'))assert.deepEqual([m.width,m.height],[1600,1600])
+    if(key.startsWith('minimapa'))assert.deepEqual([m.width,m.height],[256,256])
     if(key.startsWith('puente'))assert.deepEqual([m.width,m.height],[192,128])
     const preset=path.join(arte,key+'.png.import')
     const settings=fs.readFileSync(preset,'utf8')

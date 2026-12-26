@@ -31,10 +31,26 @@ func pruebas() -> void:
 	comprobar(P.proyectar(Vector2(0,32),0)==Vector2(0,32),"Cuadrícula cuadrada")
 	comprobar(P.proyectar(Vector2(0,32),1).is_equal_approx(Vector2(0,16)),"Escorzo")
 	comprobar(P.proyectar(Vector2(32,0),2).is_equal_approx(Vector2(22.627417,11.313708)),"Rombo")
-	comprobar(j.vista==P.Vista.PLANO and lab.previa==P.Vista.NORTE, "Arranque con el plano de la ciudad y la vista norte")
+	comprobar(j.vista==P.Vista.MIXTA and lab.previa==P.Vista.PLANO, "Arranque en mixta con referencia plana")
 	comprobar(j.centro==Vector2(535,664), "El plano abre sobre la puerta de la ciudad")
 	lab.accion(lab.Accion.COMPARAR)
-	comprobar(lab.otra.vista==1 and j.vista==0 and lab.otra.centro==j.centro,"Cámaras de inicio sincronizadas")
+	comprobar(lab.otra.vista==0 and j.vista==4 and lab.otra.centro==j.centro,"Cámaras de inicio sincronizadas")
+	var inicial: float = lab.divisor
+	lab.pantalla.size = Vector2(366,480)
+	lab.posicionar_separador()
+	lab.sincronizar()
+	comprobar(is_equal_approx(lab.divisor,.4) and j.centro==lab.otra.centro,"Corte entre las torres en teléfono")
+	comprobar(j.centro==Vector2(399,619) and j.objetivo==P.INICIO,"Centrar la ciudad solo al comparar")
+	lab.ajustar()
+	lab.mover_mini(lab.mapa.get_center())
+	comprobar(lab.divisor==.5 and lab.otra.centro==j.centro,"Corte central al explorar la ribera")
+	lab.accion(lab.Accion.CENTRAR)
+	comprobar(lab.divisor==inicial,"Recuperar el corte al regresar a la ciudad")
+	lab.divisor = .61
+	lab.divisor_manual = true
+	lab.mover_mini(lab.mapa.get_center())
+	lab.accion(lab.Accion.CENTRAR)
+	comprobar(lab.divisor==.61,"Conservar el separador manual")
 	lab.accion(lab.Accion.COMPARAR)
 	lab.accion(P.Vista.DIAGONAL)
 	lab.accion(P.Vista.BAJA)
@@ -43,14 +59,27 @@ func pruebas() -> void:
 	lab.accion(lab.Accion.COMPARAR)
 	comprobar(lab.otra.vista==2 and j.vista==3 and lab.otra.mascara("puente")=="puente-45", "Comparación inicial de la inclinación")
 	lab.accion(lab.Accion.COMPARAR)
-	for m in 4:
+	comprobar(P.proyectar(Vector2(32,32),P.Vista.MIXTA)==Vector2(32,32),"La mixta conserva 32 px en ambos ejes")
+	for m in P.Vista.size():
+		var cuadrado := m in [0,4]
 		lab.accion(m)
 		await process_frame
-		var suelo: ShaderMaterial = j.tinte_2d if m == 0 else j.tinte_3d
+		var suelo: ShaderMaterial = j.tinte_2d if cuadrado else j.tinte_3d
 		var capa: Texture2D = suelo.get_shader_parameter("sombra")
-		var nombre_capa: String = ["2d", "3d", "45", "45"][m]
+		var nombre_capa: String = ["2d", "3d", "45", "45", "mixta"][m]
 		comprobar(capa.resource_path == "res://arte/sombras-" + nombre_capa + ".png", "Sombras de la vista %s" % m)
-		if m > 0:
+		if cuadrado:
+			comprobar(j.planos.size()==j.datos.piezas.size(),"Una figura por ancla del mapa")
+			for i in j.planos.size():
+				var pieza: Array = j.datos.piezas[i]
+				var id: String = pieza[0]
+				if m==4 and id in ["castillo","aserradero","cobertizo"]:
+					id += "-mixta"
+				var ficha: Array = j.datos.sprites[id]
+				var figura: Sprite2D = j.planos[i]
+				comprobar(figura.region_rect==Rect2(ficha[0],ficha[1],ficha[2],ficha[3]) and j.mascara(pieza[0])==id,"Región de "+id)
+				comprobar(figura.position==Vector2(pieza[1],pieza[2]) and figura.offset==-Vector2(ficha[4],ficha[5]),"Ancla de "+id)
+		else:
 			comprobar(j.camara_3d.rotation_degrees.is_equal_approx(Vector3(-22 if m==3 else -30,45 if m>=2 else 0,0)), "Ángulos de la cámara")
 			for clave: String in ["aserradero","cobertizo","r1","a2","p3","j1"]:
 				var id: String = j.mascara(clave)
@@ -61,7 +90,6 @@ func pruebas() -> void:
 				comprobar(tarjeta.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST and tarjeta.pixel_size == 1.0, "Píxel nativo de "+id)
 				comprobar(tarjeta.region_rect==Rect2(ficha[0],ficha[1],ficha[2],ficha[3]),"Máscara y dibujo de "+id)
 				comprobar(tarjeta.offset==(tarjeta.region_rect.size*.5-Vector2(ficha[4],ficha[5]))*Vector2(1,-1),"Apoyo de "+id)
-		if m>0:
 			# Verificar la tarjeta real, además de la proyección matemática
 			# del suelo. Los apoyos de fila impar caen entre dos píxeles en norte.
 			for foco: Vector2 in [j.centro, Vector2(526.5,706.25), Vector2(711.25,847.0)]:
@@ -79,7 +107,7 @@ func pruebas() -> void:
 				lab.inspeccionar(lab.pantalla.get_center()+xy)
 				comprobar((lab.destacado=="Ámbar")==(xy.y==50), "Contorno del ámbar en norte %s" % xy)
 		var inicio := P.interior(P.INICIO,Vector2(j.size),m)
-		var centros := [Vector2(535,664),Vector2(535,664),Vector2(600,664),Vector2(714,714)]
+		var centros := [Vector2(535,664),Vector2(535,664),Vector2(600,664),Vector2(714,714),P.INICIO]
 		comprobar(j.centro==centros[m],"Centro de la cámara %s en la ventana completa" % m)
 		comprobar(j.objetivo==P.INICIO and j.centro==inicio, "Conservar el foco al limitar el encuadre")
 		for ventana: Vector2 in [Vector2(736,480),Vector2(366,480),Vector2(300,420),Vector2(736,250)]:
@@ -89,11 +117,11 @@ func pruebas() -> void:
 			comprobar(ventana_visible.encloses(Rect2(heroe-Vector2(33,96),Vector2(66,96))),"Jinete completo en %s, vista %s" % [ventana,m])
 			var puerta := P.proyectar(Vector2(496,688)-foco,m)
 			comprobar(ventana_visible.has_point(puerta), "Acceso de la ciudad visible en %s, vista %s" % [ventana,m])
-		comprobar(j.mundo.visible==(m==0) and j.espacio.visible==(m!=0),"Árbol visible")
+		comprobar(j.mundo.visible==cuadrado and j.espacio.visible!=cuadrado,"Árbol visible")
 		for pos: Vector2 in [Vector2(688,816),Vector2(800,800),Vector2(1200,110),Vector2(980,455)]:
 			var delta := P.proyectar(pos-j.centro,m)
 			var real: Vector2
-			if m==0:
+			if cuadrado:
 				real = j.canvas_transform * pos
 			else:
 				real = j.camara_3d.unproject_position(Vector3(pos.x,0,pos.y))
@@ -166,6 +194,8 @@ func pruebas() -> void:
 		j.desplazar(Vector2(-6,12))
 		comprobar(P.proyectar(j.centro-Vector2(800,800),m).distance_to(Vector2(-6,12))<.001,"Arrastre")
 		lab.accion(lab.Accion.CENTRAR)
+	lab.accion(P.Vista.DIAGONAL)
+	lab.accion(P.Vista.BAJA)
 	lab.accion(lab.Accion.COMPARAR)
 	comprobar(lab.otra!=null and lab.otra.vista!=j.vista,"Comparador")
 	comprobar((lab.divisor-.5)*lab.pantalla.size.x>126,"El separador inicial deja libre el puente")
@@ -173,7 +203,7 @@ func pruebas() -> void:
 	lab.posicionar_separador()
 	comprobar(lab.divisor<.7 and (lab.divisor-.5)*366>55, "Dos diagonales visibles en teléfono")
 	lab.ajustar()
-	for i in [2,3,1,0,1,2,3,0]:
+	for i in [2,3,1,0,4,0,1,2,4,3,0]:
 		lab.accion(i)
 		comprobar(lab.otra.vista!=j.vista,"Dos perspectivas")
 		lab.mover_mini(lab.mapa.position)
