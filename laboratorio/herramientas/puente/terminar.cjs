@@ -67,7 +67,7 @@ async function publish(angle) {
   fs.writeFileSync(file(name), target)
   console.log(name, {density, bounds})
 }
-Promise.all([publish(0), publish(45), publish('45-22')]).catch(error => {
+Promise.all([publish(0), publish(45), publish('45-22'), publish(22), publish(35)]).catch(error => {
   console.error(error)
   process.exitCode = 1
 })

@@ -1,6 +1,6 @@
 'use strict'
-/** Sombra de la misma malla sobre un plano de agua. Las tres salidas usan
- * ancla (96,80), con profundidad 1:1 sobre el suelo y 1:2 sobre el sprite. */
+/** Sombra de la misma malla sobre un plano de agua. Pivote (96,80).
+ * El plano local comprime la profundidad por el seno de su elevación. */
 const {direccion} = require('../sol.cjs')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -81,7 +81,7 @@ async function draw(name, ratio, giro) {
   await sharp(data, {raw: {width, height, channels: 4}})
     .withMetadata({density: 96, orientation: 1}).png().toFile(file(name))
 }
-Promise.all([draw('sombra-2d.png', .5, 0), draw('sombra-3d.png', 1, 0), draw('sombra-45.png', 1, 45)]).catch(error => {
+Promise.all([draw('sombra-2d.png', .5, 0), draw('sombra-3d.png', 1, 0), draw('sombra-45.png', 1, 45), ...[22,35].map(a=>draw('sombra-'+a+'.png',Math.sin(a*Math.PI/180),0))]).catch(error => {
   console.error(error)
   process.exitCode = 1
 })

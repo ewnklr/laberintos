@@ -159,4 +159,4 @@ async function generar(all,piezas,archivo,guardar){
     await guardar(imagen,'sombras-'+nombre)
   }
 }
-module.exports={generar}
+module.exports={generar,copa,edificio}

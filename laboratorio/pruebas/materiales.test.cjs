@@ -8,12 +8,12 @@ const {verificar} = require('./visibilidad.cjs')
 const scene = require('../godot/arte/valle.json')
 const arte = path.join(__dirname,'../godot/arte')
 
-test('Las cinco vistas de referencia conservan la lectura de los bienes, el jinete y el puente', async () => {
+test('Las siete vistas conservan la lectura de los bienes, el jinete y el puente', async () => {
   assert.deepEqual(await verificar(),[])
 })
 test('Desplazarse hasta el puente o el molino conserva umbrales y siluetas',async()=>{
   for(const centro of [[800,800],[1128,834]]){
-    assert.deepEqual(await verificar([0,1,2,3,4],Array(5).fill(centro)),[])
+    assert.deepEqual(await verificar([0,1,2,3,4,5,6],Array(7).fill(centro)),[])
   }
 })
 test('La prueba a 22° conserva las posiciones y limita la oclusión de las piezas principales',async()=>{

@@ -1,7 +1,6 @@
 'use strict'
 // Validación por interacción y lectura de píxeles de una exportación real.
 const {chromium} = require('playwright')
-const valle = require('../godot/arte/valle.json')
 const {project} = require('../herramientas/sembrar.cjs')
 const sharp = require('../../series/node_modules/sharp')
 const assert = require('node:assert/strict')
@@ -82,17 +81,18 @@ async function densidad(page,d,[left,top,w,h]) {
 }
 // Medir sobre el fotograma real del navegador. En 3D el puente dibujado
 // es la malla, y la región del atlas sirve únicamente de máscara de prueba.
-const {centros,registro}=require('./visibilidad.cjs')
+const {centros,registro,atlas}=require('./visibilidad.cjs')
 async function validarFotograma(png,modo){
   const [leftMap,topMap,widthMap,heightMap]=plano
   await registro(await sharp(png).extract({left:leftMap,top:topMap,width:widthMap,height:heightMap}).png().toBuffer(),modo)
-  const [left,top,width,height,ax,ay]=valle.sprites[valle.proyecciones.puente[modo]]
+  const {map:valle,indice,archivo}=atlas(modo)
+  const [left,top,width,height,ax,ay]=valle.sprites[valle.proyecciones.puente[indice]]
   const [,x,y]=valle.piezas.find(([k])=>k==='puente')
   const [cx,cy]=centros[modo]
   const [u,v]=project(x-cx,y-cy,modo)
   const region=[plano[0]+368+Math.round(u)-ax,plano[1]+240+Math.round(v)-ay,width,height]
   const rgb=await recorte(png,region)
-  const alfa=await sharp(join(__dirname,'../godot/arte/piezas.png'))
+  const alfa=await sharp(archivo)
     .extract({left,top,width,height}).extractChannel('alpha').raw().toBuffer()
   let total=0,quemados=0,suma=0
   for(let i=0;i<alfa.length;i++){
@@ -105,8 +105,86 @@ async function validarFotograma(png,modo){
   console.log('Puente en vista',modo,'media',Math.round(suma/total),'luces altas',quemados,'de',total)
   assert(suma/total>95 && suma/total<150 && quemados/total<.035,'Exposición del puente')
 }
-async function mixta(browser) {
+async function aventura(browser){
   const page=await abrir(browser,1280,800,1)
+  const tecla=k=>page.keyboard.press(k)
+  const vista=v=>page.waitForURL('**/?variant='+v,{timeout:4000})
+  const click=async(x,y)=>{await page.mouse.click(x,y);await page.mouse.move(2,2)}
+  await vista('G')
+  await tecla('a')
+  const alta=await tomar(page,'aventura-35')
+  await validarFotograma(alta,6)
+  // Una segunda pausa recupera el mismo fotograma, incluidos los reflejos.
+  await tecla('a')
+  await page.waitForTimeout(220)
+  assert(await cambios(alta,await tomar(page),[765,220,55,62])>160,'Reflejos animados del mapa')
+  await tecla('a')
+  await iguales(alta,await tomar(page,'aventura-pausa'))
+  await click(1015,669)
+  const par=await tomar(page,'aventura-par')
+  await iguales(alta,par,[475,205,407,399])
+  await arrastrar(page,430,547,673,547)
+  const barrido=await tomar(page,'aventura-barrido')
+  await tecla('Escape')
+  await iguales(alta,await tomar(page))
+  await click(762,107)
+  await vista('F')
+  const baja=await tomar(page,'aventura-22')
+  await validarFotograma(baja,5)
+  await iguales(baja,par,[162,205,248,399])
+  await iguales(baja,barrido,[162,205,485,399])
+  // Los objetos pintados conservan sus detalles. La arquitectura sí se reproyecta.
+  await iguales(baja,alta,[650,451,48,64])
+  await tecla('s')
+  const sinSombraBaja=await tomar(page)
+  await tecla('s')
+  assert(await cambios(baja,alta,[359,291,185,152])>9000,'Profundidad de la muralla')
+  assert(await cambios(baja,alta,[720,477,140,80])>2000,'Arcos y calzada del puente')
+  await click(904,107)
+  await vista('G')
+  await iguales(alta,await tomar(page))
+  await click(1042,107)
+  const apoyos=await tomar(page,'aventura-apoyos')
+  for(const [x,y] of [[485,417],[655,544],[663,543],[683,545],[691,544],[721,529],[857,529]]){
+    assert(await cambios(alta,apoyos,[x-4,y-4,9,9])>17,'Apoyo en '+[x,y])
+  }
+  await tecla('p')
+  await iguales(alta,await tomar(page))
+  await tecla('s')
+  const sombra=await tomar(page,'aventura-sin-sombras')
+  await iguales(sinSombraBaja,sombra,[644,449,66,96])
+  assert(await cambios(alta,sombra,[642,542,69,11])>100,'Sombra de contacto del caballo')
+  await tecla('s')
+  await iguales(alta,await tomar(page))
+  await page.mouse.move(677,507)
+  assert(await cambios(alta,await tomar(page,'aventura-jinete'),[687,465,90,38])>600,'Inspección del jinete')
+  await page.mouse.move(2,2)
+  for(const [id,dx,dy] of [['bosque',160,222],['ribera',-485,-36]]){
+    await tecla('c')
+    await arrastrar(page,690,313,690+dx,313+dy)
+    await tomar(page,'aventura-'+id+'-35')
+    await tecla('6')
+    await vista('F')
+    await tomar(page,'aventura-'+id+'-22')
+    await tecla('7')
+    await vista('G')
+  }
+  await tecla('c')
+  await iguales(alta,await tomar(page))
+  // Seguir la secuencia del manual. Cada nuevo par toma como referencia
+  // la vista anterior al abrirlo, aunque la comparación previa fuera 3D.
+  for(const k of ['3','4','v','Escape','5'])await tecla(k)
+  const mixta=await tomar(page)
+  await tecla('7')
+  await tecla('v')
+  const ciudades=await tomar(page,'ciudades')
+  await iguales(mixta,ciudades,[166,205,192,388])
+  await iguales(alta,ciudades,[423,205,455,385])
+  await page.close()
+  console.log('Aventura a 22° y 35°, par, alineación, apoyos y control de sombras correctos')
+}
+async function mixta(browser) {
+  const page=await abrir(browser,1280,800,1,'E')
   const tecla=k=>page.keyboard.press(k)
   const vista=v=>page.waitForURL('**/?variant='+v,{timeout:4000})
   await vista('E')
@@ -301,14 +379,14 @@ async function diagonales(browser) {
   assert(await cambios(inicio,await tomar(page,'borde-baja'))>300000)
   await tecla('c')
   await iguales(inicio,await tomar(page))
-  await tecla('ArrowRight')
-  await vista('E')
-  await tecla('ArrowRight')
-  await vista('A')
-  await tecla('ArrowLeft')
-  await vista('E')
-  await tecla('ArrowLeft')
-  await vista('D')
+  for(const v of 'EFGA'){
+    await tecla('ArrowRight')
+    await vista(v)
+  }
+  for(const v of 'GFED'){
+    await tecla('ArrowLeft')
+    await vista(v)
+  }
   await iguales(inicio,await tomar(page))
   await page.mouse.click(953,213)
   await page.mouse.move(2,2)
@@ -320,6 +398,74 @@ async function diagonales(browser) {
   await iguales(inicio,await tomar(page))
   await page.close()
   console.log('Diagonales a 22° y 30°, recorte sincronizado, puente, jinete, aserradero, dos cobertizos, borde y recentrado correctos')
+}
+async function aventuraTactil(browser){
+  const page=await abrir(browser,390,844,3,'F',true)
+  const tap=(x,y)=>page.touchscreen.tap(x,y)
+  const rect=[12,148,366,480]
+  await tap(235,659)
+  const baja=await tomar(page,'movil-22')
+  await tap(277,102)
+  await page.waitForURL('**/?variant=G',{timeout:4000})
+  const alta=await tomar(page,'movil-35')
+  assert(await cambios(baja,alta,rect)>10000,'Tocar las dos elevaciones en vertical')
+  await iguales(baja,alta,[308,451,55,60])
+  await densidad(page,3,[16,154,356,470])
+  await tap(335,496)
+  assert(await cambios(alta,await tomar(page,'movil-jinete'),[275,453,99,38])>600,'Toque en la montura')
+  await tap(340,104)
+  const guia=await tomar(page,'movil-apoyos')
+  for(const [x,y] of [[143,412],[313,539],[321,538],[341,540],[349,539]]){
+    assert(await cambios(alta,guia,[x-4,y-4,9,9])>17,'Apoyo táctil en '+[x,y])
+  }
+  await tap(340,104)
+  await iguales(alta,await tomar(page),rect)
+  await tap(345,718)
+  const par=await tomar(page,'movil-par')
+  await iguales(alta,par,[127,192,245,428])
+  await iguales(baja,par,[19,192,62,428])
+  assert(await cambios(alta,par,[19,299,62,152])>700,'La muralla cambia al oeste del corte con el mismo encuadre')
+  await tap(345,718)
+  await iguales(alta,await tomar(page),rect)
+  await page.setViewportSize({width:844,height:390})
+  await page.waitForTimeout(350)
+  const apaisada=await tomar(page,'movil-horizontal')
+  await tap(524,310)
+  await page.waitForURL('**/?variant=F',{timeout:4000})
+  assert(await cambios(apaisada,await tomar(page,'movil-horizontal-22'),[57,11,730,260])>10000,'Ángulo en apaisado')
+  await tap(630,310)
+  await page.waitForURL('**/?variant=G',{timeout:4000})
+  await tap(736,310)
+  assert(await cambios(apaisada,await tomar(page,'movil-horizontal-guia'),[57,11,730,260])>200,'Apoyos en apaisado')
+  await tap(736,310)
+  await page.setViewportSize({width:390,height:844})
+  await page.waitForTimeout(350)
+  await iguales(alta,await tomar(page),rect)
+  await page.close()
+  const ventana=await abrir(browser,610,775,2,'G')
+  await ventana.keyboard.press('a')
+  await tomar(ventana,'compacta')
+  await ventana.keyboard.press('v')
+  await tomar(ventana,'compacta-par')
+  await ventana.close()
+  const corta=await abrir(browser,480,320,2,'G',true)
+  await corta.touchscreen.tap(175,236)
+  const apaisadaCorta=await tomar(corta,'apaisada-corta')
+  // Se recorta la misma imagen de escritorio. Verificar la puerta y
+  // el jinete fuera de la franja donde anima el agua.
+  const referencia=await sharp(join(output,'aventura-35.png'))
+    .extract({left:296,top:355,width:456,height:202})
+    .extend({left:12,top:8,right:12,bottom:110}).png().toBuffer()
+  await iguales(apaisadaCorta,referencia,[111,29,322,178])
+  await corta.touchscreen.tap(393,153)
+  const nombre=await tomar(corta,'apaisada-corta-casilla')
+  // Al desaparecer el pie, la etiqueta incluye la casilla del jinete.
+  assert(await cambios(apaisadaCorta,nombre,[238,112,125,32])>2400,'Falta la casilla en apaisado')
+  await corta.touchscreen.tap(306,236)
+  await corta.waitForURL('**/?variant=F',{timeout:4000})
+  await tomar(corta,'apaisada-corta-22')
+  await corta.close()
+  console.log('Escala y alternancia táctil de aventura en vertical, horizontal y ventana angosta')
 }
 async function tactil(browser) {
   const page=await abrir(browser,390,844,3,'A',true)
@@ -388,10 +534,10 @@ async function tactil(browser) {
   const meta=await sharp(horizontal).metadata()
   assert.deepEqual([meta.width,meta.height],[844,390])
   // Tras el giro, el tirador vuelve a dejar el puente a la izquierda.
-  await tap(732,337)
+  await tap(732,359)
   const diagonal=await tomar(page,'horizontal-diagonal')
   await iguales(horizontal,diagonal,[578,52,201,188])
-  await tap(144,342)
+  await tap(144,358)
   await page.waitForURL('**/?variant=A',{timeout:4000})
   await tomar(page,'horizontal-plano')
   await page.setViewportSize({width:390,height:844})
@@ -406,6 +552,8 @@ async function run(){
   try{
     await once(server,'listening')
     browser=await chromium.launch({channel:process.env.CANAL||'chrome',headless:true})
+    await aventura(browser)
+    await aventuraTactil(browser)
     await mixta(browser)
     await escritorio(browser)
     await tactil(browser)

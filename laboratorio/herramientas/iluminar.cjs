@@ -45,7 +45,8 @@ function iluminar(key,pixels,w,h) {
   const [intensidad,detalle,relieve]=acabados[tipo]
   const fuerza=exposicion[nombre] ?? intensidad
   // Proyectar el vector de incidencia a la escala de una arista pintada.
-  const luzX=sol.derecha, luzY=sol.frente*Math.sin((key.endsWith('-22')?22:30)*Math.PI/180)
+  const grados=key.endsWith('-22')?22:key.endsWith('-35')?35:30
+  const luzX=sol.derecha, luzY=sol.frente*Math.sin(grados*Math.PI/180)
   const norma=Math.hypot(luzX,luzY)
   const u=Math.round(2.4*luzX/norma), v=Math.round(2.4*luzY/norma)
   const valor = new Float32Array(w*h)

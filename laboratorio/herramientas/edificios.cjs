@@ -21,7 +21,7 @@ const girosMixtos={aserradero:36,cobertizo:24}
 // X recorre la fachada, Y entra al galpón. La boca en (0,0,0) fija
 // la pieza al suelo incluso si el voladizo o la rueda cambian de tamaño.
 async function edificio(tipo, grados, giro=45) {
-  if (!Object.hasOwn(dimensiones,tipo) || ![22,30].includes(grados) || !(giro===0 || giro===45 || (grados===30 && giro===girosMixtos[tipo])))
+  if (!Object.hasOwn(dimensiones,tipo) || ![22,30,35].includes(grados) || !(giro===0 || giro===45 || (giro===girosMixtos[tipo])))
     throw new RangeError('Edificio o elevación sin proyección')
   if (sharp.versions.resvg !== '0.48.1')
     throw new Error('Se requiere resvg 0.48.1 para conservar los contornos. Ejecutar npm ci --prefix laboratorio y generar.cjs.')
