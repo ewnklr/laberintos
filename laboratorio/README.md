@@ -1,8 +1,38 @@
 # La comarca
 
-Laboratorio de cámaras para Laberintos, hecho con Godot 4.8 y el renderizador Compatibility. Hay siete vistas de la misma región. Las vistas 1 a 5 comparten una composición. Las vistas 6 y 7 comparten otra, con edificios más chicos, más destinos y bosque más denso. Sirve para evaluar cuánto terreno se ve, cómo se superponen los árboles y si el puente, las entradas y los recursos se reconocen a tamaño de juego. La animación se limita a los reflejos del río. El jinete permanece en el camino. Los turnos, la recolección y el combate quedan fuera de esta prueba.
+El mapa de exploración abre a 35° y ocupa toda la ventana. Las dos vistas de mapa y el laboratorio usan las mismas piezas, sombras y coordenadas. Esta prueba estudia la cámara, la escala y el apoyo de los objetos. El jinete permanece en el camino. Los turnos, la recolección y el combate quedan fuera de la prueba.
 
-## Comparar edificios en la web
+## Mapa directo en el navegador
+
+Desde la raíz del proyecto, con Python 3.9 o posterior y Git LFS instalado, ejecutar
+
+```sh
+git lfs pull
+python3 laboratorio/servir.py
+```
+
+Se abre [el valle a 35°](http://127.0.0.1:5093/). También se puede entrar [frente al molino](http://127.0.0.1:5093/?foco=molino) o [comparar el molino a 22°](http://127.0.0.1:5093/?angulo=22&foco=molino). Para elegir la interfaz o el puerto se admiten `--bind` y `--port`. El valor predeterminado de la interfaz es `127.0.0.1`. Con `--sin-abrir` el servidor imprime la dirección y deja la apertura a cargo del navegador. Para detenerlo, pulsar Ctrl+C.
+
+| Acción | En la pantalla | Teclado |
+| --- | --- | --- |
+| Explorar | Arrastrar con el dedo o el ratón | Flechas, con Mayús para avanzar cuatro casillas |
+| Identificar una pieza | Señalarla o tocarla. Tocar suelo libre para ocultar el nombre y la casilla | Esc oculta la etiqueta |
+| Volver al jinete | Caballo | J o Inicio |
+| Recorrer los molinos | Aspas | M |
+| Alternar pantalla completa | Cuatro esquinas | F |
+| Ver casillas, apoyos o sombras | | G, P o S |
+
+El navegador carga [un documento SVG](pantalla/valle.svg) y [su controlador](pantalla/mapa.js) directamente por HTTP, sin página HTML, canvas ni WebAssembly. Cada pieza es una instancia SVG de una región del atlas PNG. El orden de pintura se determina por la coordenada vertical del apoyo y, en empates, por el orden de siembra. La inspección recorre las siluetas en orden inverso. Los huecos transparentes dejan seleccionar lo que hay detrás. Inspeccionar o desplazar la cámara mantiene al héroe en la misma casilla.
+
+La vista conserva un píxel lógico por muestra y se adapta al área visible al girar el teléfono. Si el navegador limita el acceso a pantalla completa, el documento sigue ocupando toda la ventana disponible. En pantallas más grandes que la muestra, las orillas y los claros de pradera continúan fuera del valle con arboledas decorativas. Las casillas, los destinos y la inspección se limitan a las 50 × 50 casillas del valle. La animación del agua pertenece al laboratorio de cámaras.
+
+El [generador del contorno](herramientas/contorno.cjs) prolonga el prado y los caminos hacia el exterior con el mismo campo de ruido y las tangentes de salida. La capa de terreno cubre 4608 × 2752 px. Por encima o por debajo del valle se prolongan las orillas del río. Antes de colocar un grupo de vegetación se comprueban la silueta y los límites de su sombra a ambas elevaciones. El SVG carga esas capas al llegar a los bordes y reutiliza las regiones de las piezas del valle. Los claros restantes se rellenan con una textura de hierba cuando la ventana excede la extensión preparada.
+
+## Laboratorio de cámaras
+
+Godot 4.8 y el renderizador Compatibility permiten comparar siete vistas de la misma región. Las vistas 1 a 5 comparten una composición. Las vistas 6 y 7 comparten otra, con edificios más chicos, más destinos y bosque más denso. Sirve para evaluar cuánto terreno se ve, cómo se superponen los árboles y si el puente, las entradas y los recursos se reconocen a tamaño de juego. La animación se limita a los reflejos del río.
+
+### Comparar edificios en la exportación de Godot
 
 Abrir la exportación con `?comparar=posta` o `?comparar=ciudad`. Las teclas **1** y **2** cambian de pieza. **J** muestra la pareja y **A** o **B** permite alternar sobre el mismo encuadre. En el teléfono se usan los botones equivalentes. **Mapa** o **Esc** vuelve a la vista de origen.
 
@@ -13,7 +43,7 @@ A conserva la ilustración del atlas. B usa un modelo ortográfico con luz desde
 
 [El generador de láminas](herramientas/comparar.cjs) se ejecuta al final de la generación del atlas. Para validar que las cuatro imágenes se reproducen byte a byte, ejecutar desde la raíz `node --no-global-search-paths laboratorio/pruebas/comparacion.test.cjs --reproducir`. El recorrido web también compara muestras de la pantalla con las láminas, en pareja e individuales.
 
-## Primera comparación
+### Primera comparación de cámaras
 
 1. Abrir `godot/project.godot` en Godot 4.8 y ejecutar con F5. Las texturas, la fuente y el modelo se obtienen con Git LFS.
 2. La demo abre en **Mapa 35°**. Pulsar **V** o tocar **Comparar** (**Ver par** o **Par** en pantallas estrechas). A la izquierda aparece **Mapa 22°**. Arrastrar el separador desde la torre hasta la escalera. Cambia la cantidad de patio visible. El primer escalón permanece sobre el empedrado.
@@ -40,7 +70,9 @@ Arrastrar el terreno desplaza la cámara. En ventanas anchas también se puede p
 El [manifiesto del mapa](godot/arte/aventura/valle.json) guarda un único conjunto de posiciones y dos proyecciones por modelo. El terreno se desplaza un píxel por unidad de mundo. La elevación afecta al **volumen local** de las piezas. Tras el giro de la planta, un punto local tiene desplazamiento este `x`, desplazamiento sur `y` y altura `z`. Para una elevación `a` medida desde la horizontal, su posición en pantalla respecto del apoyo es `(x, y sen(a) - z cos(a))`. El origen local siempre se proyecta en el apoyo.
 
 - [La ciudad](herramientas/recinto.cjs) gira 38° en planta. Su origen es el primer escalón. El [render ortográfico](herramientas/proyeccion-recinto.cjs) calcula la profundidad, la luz directa y la sombra del mismo modelo en las dos tomas. La región ocupa 170 × 142 px a 22° y 170 × 148 px a 35°. La ciudad y el jinete son símbolos de mapa de distinta escala física. El acceso identifica el destino.
-- El aserradero gira 36° y el cobertizo 24°. El puente mantiene el eje este-oeste y se proyecta desde la malla de Blender. Junto con la ciudad y las veinte variantes de árboles suman 24 modelos. El jinete, el molino, los recursos y [los demás motivos pintados](herramientas/motivos.cjs) conservan su vista.
+- El conjunto tiene 67 tipos de pieza. Hay [44 modelos de malla](herramientas/maquetas.cjs), veinte variantes de árboles, dos talleres y el puente de Blender. El aserradero gira 36° en planta, el cobertizo 24° y el puente mantiene el eje este-oeste.
+- El [molino](herramientas/molino.cjs) ocupa 133 × 116 px a 35°. La escalera apoya sobre el ramal de tierra. Su altura supera la del aserradero (92 px) y queda por debajo de la ciudad (148 px). El [jinete](herramientas/jinete.cjs) mide 64 px hasta la coronilla y 96 px hasta el asta. La proyección de referencia a 35° usa la geometría original. Sólo en la comparación a 22° se multiplica la altura local del jinete por 0,90 antes de proyectar para conservar esas dos cotas. El penacho queda fuera de la medición de la coronilla.
+- [Recursos](herramientas/bienes.cjs), [minas](herramientas/minas.cjs), [ruinas](herramientas/ruinas.cjs), [carros y cercas](herramientas/carpinteria.cjs), [rocas](herramientas/relieve.cjs) y [sotobosque](herramientas/sotobosque.cjs) se proyectan con la misma cámara local y el mismo sol que la ciudad. Cada familia controla sus materiales y la escala física de sus modelos.
 - [Los apoyos](herramientas/apoyos.cjs) se expresan en píxeles relativos al origen de cada pieza. El árbol se fija en la raíz y los edificios en el acceso. La montura tiene cuatro contactos. El puente tiene dos, a 68 px del centro sobre cada orilla. También se registran los postes de la cerca y las ruedas y varas de los carros. Las sombras se preparan por elevación. El botón **Apoyos** usa esos mismos datos. En las vistas 1 a 5 señala el pivote de la pieza.
 - [Los caminos](herramientas/pradera.cjs) y [la siembra](herramientas/arboledas.cjs) comparten el trazado de los accesos. Una única decisión de posición considera las dos siluetas. Las copas pueden superponerse en un bosque. Se descartan los ejemplares con menos de siete píxeles visibles en alguna de las dos vistas. Los hitos fijos quedan excluidos de ese descarte.
 
@@ -56,11 +88,11 @@ La referencia para el suelo es el [modelo de coordenadas del mapa de VCMI](https
 
 La [ilustración de referencia](../arte/comarca.png) muestra cuatro regiones. El laboratorio toma un sector de pradera. La distancia entre los cascos y la punta del asta sirve de referencia de escala, unos 60 px en la ilustración y 96 px en el motor. Esto equivale a un acercamiento aproximado de 1,6 veces. El encuadre se obtiene colocando el jinete y el resto de las piezas a su resolución de juego.
 
-El área de observación mide 736 × 480 píxeles lógicos. Si falta espacio se recorta el campo visible y se conserva la escala. Los PNG de producción se generan a 96 PPI. El navegador compensa la densidad del dispositivo al dibujar la interfaz y usa muestreo puntual para presentar el mapa. En pantallas con factores enteros de 2 o 3, un píxel del plano ocupa un bloque uniforme de 2 × 2 o 3 × 3. No hay control de zoom.
+El área de observación del laboratorio de Godot mide 736 × 480 píxeles lógicos. Si falta espacio se recorta el campo visible y se conserva la escala. Los PNG de producción se generan a 96 PPI. El navegador compensa la densidad del dispositivo al dibujar la interfaz y usa muestreo puntual para presentar el mapa. En pantallas con factores enteros de 2 o 3, un píxel del plano ocupa un bloque uniforme de 2 × 2 o 3 × 3. No hay control de zoom.
 
 - El suelo mide 1600 × 1600 unidades, una muestra de 50 × 50 casillas para comparar cámaras. Los tamaños de escenario definidos en el atlas se mantienen.
 - El norte corresponde a la dirección negativa del segundo eje. Para la vista 3D se rota el desplazamiento del suelo según el giro y se multiplica su segunda componente por el seno de la elevación. El desplazamiento por arrastre invierte esa transformación. Al abrir la escena, el centro se ajusta para que las esquinas de la ventana queden sobre el mapa. Durante el arrastre se permite ver el marco de la mesa en diagonal para poder llegar hasta las cuatro esquinas. En comparación ambas vistas se desplazan juntas.
-- El jinete usa la pieza del atlas a 64 px hasta la coronilla y 96 px hasta el asta. Cada sprite se orienta a cámara y tiene su propio punto de apoyo. En las vistas 1 a 4 el jinete, la fortaleza y el molino conservan el frente pintado al girar la cámara. Los talleres y los árboles cambian de región según la proyección. Las figuras usan muestreo puntual sin mipmaps. En Diagonal 22° cada fila de pantalla abarca 2,67 texeles del suelo. El shader de terreno integra tres muestras lineales sólo en el eje comprimido, con pesos 0,23, 0,54 y 0,23.
+- El jinete usa la pieza del atlas a 64 px hasta la coronilla y 96 px hasta el asta. Cada sprite se orienta a cámara y tiene su propio punto de apoyo. En las vistas 1 a 5 el jinete, la fortaleza y el molino conservan el frente pintado al girar la cámara. Los talleres y los árboles cambian de región según la proyección. Las figuras usan muestreo puntual sin mipmaps. En Diagonal 22° cada fila de pantalla abarca 2,67 texeles del suelo. El shader de terreno integra tres muestras lineales sólo en el eje comprimido, con pesos 0,23, 0,54 y 0,23.
 - El puente es un modelo de 5770 triángulos con color por vértice y normales por cara. Su proyección frontal sirve como sprite en las cuatro vistas de suelo cuadrado. Cada cámara 3D tiene su propia máscara para señalar el puente. Los huecos de los arcos dejan ver el río. La iluminación de la malla se calcula en el espacio de la cámara.
 - [valle.json](godot/arte/valle.json) almacena la semilla, el vector de luz, el lado del terreno, las regiones `[x, y, ancho, alto, apoyoX, apoyoY]` y las instancias `[tipo, x, y]`. Para cada tipo con varias vistas, `proyecciones` identifica la región del plano, norte, diagonal a 30°, diagonal a 22° y mixta, en ese orden. El dibujo y la inspección consultan la misma región. La tarjeta 3D se alinea al píxel más cercano en el plano de la cámara. En un empate se elige el píxel de la derecha o de abajo. Los apoyos conservan sus coordenadas de mundo y los objetos a igual profundidad se ordenan por siembra. El motor compone cada fotograma con esas piezas. El minimapa se genera por separado.
 
@@ -72,9 +104,9 @@ El sol se mantiene abajo a la derecha de la pantalla en las siete vistas. [sol.j
 - [Iluminación](herramientas/iluminar.cjs) trata la textura de cada material en su tamaño de salida. En las piezas pintadas aproxima el relieve a partir de la cobertura y la luminancia de píxeles vecinos. Conserva la transparencia original, el apoyo y la orientación. La luz de las copas se calcula con la geometría de ramas y hojas. En las vistas 3D del aserradero y los cobertizos se calcula la incidencia sobre los faldones y paredes antes del acabado.
 - El puente almacena la piedra sin luz directa. Blender y [el shader de mampostería](godot/mamposteria.gdshader) usan los mismos coeficientes de luz ambiente, incidencia directa y cielo. Si cambia el sol hay que volver a generar también el puente con `node laboratorio/herramientas/generar.cjs --puente`, importar y exportar de nuevo. La orientación es fija durante la partida.
 
-## Ejecutar y exportar
+## Ejecutar y exportar el laboratorio de Godot
 
-Ejecutar los comandos desde la raíz del atlas con Godot 4.8 en el PATH y las plantillas de exportación de la misma versión. Para ejecutar en el editor alcanza con la importación inicial.
+Ejecutar los comandos desde la raíz del atlas con Godot 4.8 en el PATH y las plantillas de exportación de la misma versión. Para ejecutar en el editor alcanza con la importación inicial. Si se usa el mismo puerto para la exportación y el mapa SVG, cerrar el primer servidor antes de iniciar el segundo.
 
 ```sh
 git lfs pull
@@ -84,7 +116,7 @@ godot --headless --path laboratorio/godot --export-release Web ../salida/web/ind
 python3 -m http.server 5093 --bind 127.0.0.1 --directory laboratorio/salida/web
 ```
 
-Abrir [Mapa 35°](http://127.0.0.1:5093/?variant=G), [Mapa 22°](http://127.0.0.1:5093/?variant=F), [Mixta 30°](http://127.0.0.1:5093/?variant=E), [Plano 2D](http://127.0.0.1:5093/?variant=A), [Norte 3D](http://127.0.0.1:5093/?variant=B), [Diagonal 30°](http://127.0.0.1:5093/?variant=C) o [Diagonal 22°](http://127.0.0.1:5093/?variant=D). La web utiliza la plantilla estándar del motor, WebAssembly y WebGL 2 en un solo hilo. La interfaz está dibujada en Godot. El visor funciona sin servidor de juego y sin conexión al Storyboard.
+Abrir [Mapa 35°](http://127.0.0.1:5093/index.html?variant=G), [Mapa 22°](http://127.0.0.1:5093/index.html?variant=F), [Mixta 30°](http://127.0.0.1:5093/index.html?variant=E), [Plano 2D](http://127.0.0.1:5093/index.html?variant=A), [Norte 3D](http://127.0.0.1:5093/index.html?variant=B), [Diagonal 30°](http://127.0.0.1:5093/index.html?variant=C) o [Diagonal 22°](http://127.0.0.1:5093/index.html?variant=D). La web utiliza la plantilla estándar del motor, WebAssembly y WebGL 2 en un solo hilo. La interfaz está dibujada en Godot. El visor funciona sin servidor de juego y sin conexión al Storyboard.
 
 En macOS con Apple Silicon se puede exportar una aplicación local con firma ad hoc, sin notarización.
 
@@ -101,9 +133,9 @@ La semilla 45271 produce dos composiciones sobre el mismo cauce. Las texturas se
 | Composición | Vistas | Instancias | Árboles | Tipos | Regiones |
 | --- | --- | --- | --- | --- | --- |
 | Valle | 1 a 5 | 563 | 330 | 56 | 87 |
-| Mapa | 6 y 7 | 1337 | 957 | 67 | 91 |
+| Mapa | 6 y 7 | 1362 | 964 | 67 | 134 |
 
-[El generador de mapa](herramientas/aventura.cjs) parte de las piezas y la semilla del valle. Redimensiona cada familia antes de empaquetarla, conserva los píxeles del jinete y genera dos minimapas. El contraste interior se regula por familia de materiales para que las juntas de la madera se distingan y el sotobosque tenga menos grano. En las copas se moderan los destellos aislados sin alterar la cobertura de la silueta. La prueba de siembra cambia la semilla y verifica que se conserven los primeros 65 hitos.
+[El generador de mapa](herramientas/aventura.cjs) parte de las piezas y la semilla del valle. Genera dos proyecciones, dos capas de sombras y dos minimapas. `proyecciones` identifica las dos regiones de cada tipo en el orden de `angulos`. `contactos` almacena los puntos relativos al apoyo para cada elevación. En `mascaras`, cada región guarda un bit por píxel de izquierda a derecha y de arriba abajo, con el bit menos significativo primero y codificación Base64. El bit se activa cuando el alfa es al menos 64 sobre 255. El contraste interior se regula por familia de materiales para que las juntas de la madera se distingan y el sotobosque tenga menos grano. En las copas se moderan los destellos aislados sin alterar la cobertura de la silueta. La prueba de siembra cambia la semilla y verifica que se conserven los primeros 65 hitos.
 
 - [Edificios](herramientas/edificios.cjs) define el aserradero y el cobertizo en coordenadas locales. El origen es el centro del umbral. Para cada cámara 3D se proyectan los vértices de la estructura, las tejas, los tablones y la rueda con el mismo giro y elevación que el suelo. Se rasteriza a cuatro veces la resolución de destino y se reduce una vez. La vista plana conserva la ilustración original. La sombra 3D sigue la planta, los postes y la rueda.
 - [Botánica](herramientas/arboles/botanica.cjs) agrupa las hojas con una orientación e iluminación común por rama. [Proyección](herramientas/arboles/proyeccion.cjs) resuelve la cobertura del mismo ejemplar a 22°, 30° y 35°, elimina píxeles opacos aislados y cierra huecos de uno o dos píxeles dentro del follaje. El plano, la mixta y el norte comparten la copa de 30°. Las veinte variantes conservan el pie del tronco. Hay cinco robles, cinco pinos y cuatro abedules adultos, más dos ejemplares jóvenes de cada especie.
@@ -129,7 +161,15 @@ Las pruebas validan la continuidad de los caminos, el área visible de las pieza
 
 [Luz](pruebas/luz.test.cjs) compara la luminancia de ambos lados de las piezas y la opacidad de la sombra en zonas simétricas respecto del apoyo. Para estimar el detalle interior se mide cuánto difiere cada píxel opaco de la media de sus cuatro vecinos opacos. Las medias de los grupos de materiales deben estar entre 9 y 22 niveles sobre 255 y la mayor debe ser inferior a 1,65 veces la menor. El recorrido de navegador comprueba que menos del 3,5 % de los píxeles interiores del puente supera 232 niveles de luminancia en cada vista.
 
-Con Playwright disponible en Node.js y Chrome instalado, el siguiente recorrido sirve la exportación temporalmente en la interfaz local, ejercita los controles y deja las capturas fuera del repositorio.
+Para comprobar el arte publicado y la vista SVG, ejecutar las pruebas de reproducción y el recorrido de navegador desde la raíz. El recorrido necesita Chrome y Playwright disponible en Node.js. Arranca un servidor temporal, prueba ventanas de 320 × 568 a 3840 × 2160, gira las vistas táctiles, compara los píxeles del mapa con el atlas y comprueba que el documento abre sin canvas.
+
+```sh
+node --no-global-search-paths laboratorio/pruebas/maquetas.test.cjs --reproducir
+node --no-global-search-paths laboratorio/pruebas/contorno.test.cjs --reproducir
+node laboratorio/pruebas/pantalla.cjs
+```
+
+Para probar también la exportación de Godot, el siguiente recorrido sirve la exportación temporalmente en la interfaz local, ejercita los controles y deja las capturas fuera del repositorio.
 
 ```sh
 node laboratorio/pruebas/web.cjs laboratorio/salida/web

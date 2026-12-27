@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" lang="es" preserveAspectRatio="xMinYMin slice" aria-labelledby="titulo ayuda">
+  <title id="titulo">Laberintos. Valle de la ribera</title>
+  <desc id="ayuda">Arrastrá o usá las flechas para explorar. Señalá o tocá una pieza para identificarla. Inicio vuelve al jinete, M busca el molino y F alterna la pantalla completa. G muestra las casillas, P los apoyos y S las sombras.</desc>
+  <style>
+    :root { display: block; overflow: hidden; background: #334622; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab }
+    :root.moviendo { cursor: grabbing }
+    #paisaje { pointer-events: none }
+    image { image-rendering: pixelated }
+    [role=button] { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent }
+    [role=button] use { color: #f2d99d }
+    [role=button]:hover use, [role=button]:focus-visible use { color: #fff6d9; filter: brightness(1.22) }
+    [role=button]:focus-visible { outline: 2px solid #ffdc84; outline-offset: -2px; border-radius: 50% }
+    [role=button]:active use { transform: translateY(1px) }
+    #rotulo { pointer-events: none }
+    text { font: 600 15px Georgia, serif; fill: #fff1cd; text-anchor: middle }
+    #reducir, :fullscreen #ampliar { display: none }
+    :fullscreen #reducir { display: inline }
+  </style>
+  <defs id="recursos">
+    <radialGradient id="bronce" cx="42%" cy="14%" r="88%">
+      <stop stop-color="#534737"/>
+      <stop offset=".62" stop-color="#31291f"/>
+      <stop offset="1" stop-color="#191811"/>
+    </radialGradient>
+    <g id="boton">
+      <rect x="-22" y="-22" width="44" height="44" fill="transparent"/>
+      <circle r="18.5" cy="1" fill="#171509" fill-opacity=".66"/>
+      <circle r="16.5" stroke="#bc9457" fill="url(#bronce)"/>
+      <circle r="14.5" stroke="#e2bb70" stroke-opacity=".35" fill="none"/>
+    </g>
+    <path id="caballo" d="M-7 9H7M-6 6C-6 1 0 1 0 -3L-7 0 -9 -3 -3 -9 -3 -11 1 -9C8 -8 8 1 7 6ZM-2 -6h.5M5 3C5 -1 5 -5 2 -6"
+          fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <pattern id="casilla" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#181804" stroke-opacity=".54" stroke-width="4"/>
+      <path d="M0 32V0H32" fill="none" stroke="#ffeba3" stroke-opacity=".82" stroke-width="2"/>
+    </pattern>
+    <g id="apoyo">
+      <circle r="3.5" fill="none" stroke="#1d1208" stroke-width="2.6"/>
+      <circle r="3.5" fill="none" stroke="#ffdc81" stroke-width="1.3"/>
+      <circle r="1" fill="#fff3b9"/>
+    </g>
+    <g id="aspas" fill="currentColor">
+      <path d="M-5 9-3 1 0-2 3 1 5 9H1V5H-1V9Z"/>
+      <path id="aspa" d="M0 0-8-8-5-10-1-4Z" transform="translate(0 -1)"/>
+      <use href="#aspa" transform="rotate(90 0 -1)"/>
+      <use href="#aspa" transform="rotate(180 0 -1)"/>
+      <use href="#aspa" transform="rotate(270 0 -1)"/>
+      <circle cy="-1" r="2" fill="#382d20" stroke="currentColor"/>
+    </g>
+    <g id="pantalla" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path id="ampliar" d="M-3-7H-8V-2M3-7H8V-2M-3 7H-8V2M3 7H8V2"/>
+      <path id="reducir" d="M-8-2H-3V-7M8-2H3V-7M-8 2H-3V7M8 2H3V7"/>
+    </g>
+  </defs>
+  <g id="paisaje">
+    <g id="alrededores"/>
+    <g id="valle"/>
+    <g id="apoyos" visibility="hidden"/>
+  </g>
+  <text id="carga" x="50%" y="50%">Abriendo el valle…</text>
+  <g id="rotulo" visibility="hidden" role="status" aria-live="polite">
+    <rect y="-15" height="29" fill="#1c190f" fill-opacity=".94" stroke="#be9a60" rx="6"/>
+    <text y="5"/>
+  </g>
+  <g id="acciones" visibility="hidden">
+    <g id="inicio" role="button" tabindex="0" aria-label="Volver al jinete" aria-keyshortcuts="Home J">
+      <title>Volver al jinete (Inicio)</title>
+      <use href="#boton"/><use href="#caballo"/>
+    </g>
+    <g id="molino" transform="translate(44)" role="button" tabindex="0" aria-label="Buscar el molino" aria-keyshortcuts="M">
+      <title>Buscar el molino (M)</title>
+      <use href="#boton"/><use href="#aspas"/>
+    </g>
+    <g id="completa" transform="translate(88)" role="button" tabindex="0" aria-label="Pantalla completa" aria-keyshortcuts="F" aria-pressed="false">
+      <title>Pantalla completa (F)</title>
+      <use href="#boton"/><use href="#pantalla"/>
+    </g>
+  </g>
+  <script href="mapa.js"/>
+</svg>

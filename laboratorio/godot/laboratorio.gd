@@ -161,7 +161,7 @@ func centro_visible(lado: Escena) -> Vector2:
 func marcar_apoyos(lado: Escena, desde: float, hasta: float) -> void:
 	var centro := centro_visible(lado)
 	var zona := Rect2(pantalla.position + Vector2(desde,0), Vector2(hasta-desde,pantalla.size.y))
-	var contactos: Dictionary = lado.datos.get("contactos",{})
+	var contactos: Dictionary = lado.datos.get("contactos",{}).get(str(int(P.elevacion(lado.vista))),{})
 	var recorte := zona.grow(-7)
 	for pieza: Array in lado.datos.piezas:
 		var id: String = pieza[0]

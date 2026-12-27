@@ -108,7 +108,7 @@ func _draw() -> void:
 		var r := cuadros[i]
 		var lado := i if modo==0 else modo-1
 		var lamina: Texture2D = LAMINAS[int(ciudad)][lado]
-		var centro := Vector2(329,236) if ciudad else Vector2(381,246)
+		var centro := Vector2(329,236) if ciudad else Vector2(381,286)
 		var desde := (centro-r.size*.5).floor().clamp(Vector2.ZERO,lamina.get_size()-r.size)
 		marco(r)
 		draw_texture_rect_region(lamina,r,Rect2(desde,r.size))

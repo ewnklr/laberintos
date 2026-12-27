@@ -55,7 +55,7 @@ test('El detalle interior a escala nativa se mantiene en una banda común',async
   assert(bajo>9 && alto<22 && alto/bajo<1.65,JSON.stringify(valores))
 })
 // Conservar los límites de iluminación y contraste en los materiales de
-// cada elevación, incluidos los motivos que no cambian de proyección.
+// cada elevación, incluidos los detalles de las piezas más pequeñas.
 const aventura=require('../godot/arte/aventura/valle.json')
 const piezas=imagen('aventura/piezas').ensureAlpha().raw().toBuffer({resolveWithObject:true})
 for(const [i,g] of aventura.angulos.entries()){
@@ -79,7 +79,7 @@ for(const [i,g] of aventura.angulos.entries()){
     const niveles=[]
     for(const [nombre,claves] of Object.entries(familias)){
       const valores=claves.map(clave=>{
-        const id=aventura.proyecciones[clave]?.[i]??clave
+        const id=aventura.proyecciones[clave][i]
         const m=lectura(atlas,id,aventura.sprites)
         assert(m.luz>0,id+' con luz invertida')
         return m

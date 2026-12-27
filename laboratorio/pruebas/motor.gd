@@ -24,8 +24,8 @@ func pruebas() -> void:
 	var j = lab.juego
 	comprobar(j.size==P.LAMINA, "Lámina a escala")
 	comprobar(j.valle.piezas.size()==j.elementos.size()+1,"Una sola malla reemplaza al puente plano")
-	comprobar(j.datos.sprites.jinete[3]==96,"Asta del jinete")
-	comprobar(j.datos.sprites.jinete[5]==96,"Apoyo del caballo")
+	comprobar(j.datos.sprites[j.mascara("jinete")][3]==96,"Asta del jinete")
+	comprobar(j.datos.sprites[j.mascara("jinete")][5]==96,"Apoyo del caballo")
 	comprobar(j.camara_3d.projection==Camera3D.PROJECTION_ORTHOGONAL,"Proyección real")
 	comprobar(P.pixel(Vector2(-.5,.5))==Vector2(0,1), "Mismo desempate a ambos lados de la cámara")
 	comprobar(P.proyectar(Vector2(0,32),0)==Vector2(0,32),"Cuadrícula cuadrada")
@@ -126,7 +126,7 @@ func pruebas() -> void:
 				var id: String = pieza[0]
 				if m==4 and id in ["castillo","aserradero","cobertizo"]:
 					id += "-mixta"
-				if m>=5 and j.datos.proyecciones.has(id):
+				if m>=5:
 					id += "-22" if m==5 else "-35"
 				var ficha: Array = j.datos.sprites[id]
 				var figura: Sprite2D = j.planos[i]

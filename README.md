@@ -4,6 +4,8 @@ Atlas de diseño de un juego de estrategia por turnos. El contenido abarca regla
 
 ![Mapa de referencia con cuatro regiones](arte/comarca.png)
 
+Para recorrer el mapa, ejecutar `python3 laboratorio/servir.py` desde la raíz con las imágenes de Git LFS descargadas. [Abrir el valle](http://127.0.0.1:5093/) o [ir al molino](http://127.0.0.1:5093/?foco=molino). El mapa SVG ocupa la ventana a escala fija. **F** alterna la pantalla completa, **M** recorre los molinos y **J** vuelve al jinete. Arrastrar para explorar y tocar una pieza para identificarla. Ver los [controles y requisitos](laboratorio/README.md).
+
 El [laboratorio de cámaras en Godot](laboratorio/README.md) muestra un sector de pradera a escala de juego. Abre en **Mapa 35°**. Con **V** se compara la misma escena a 22° y 35°, y con **P** se marcan las raíces, los umbrales, los estribos y los cascos. Las siete vistas permiten estudiar el plano, el relieve por pieza y la proyección del terreno completo. El motor compone cada escena con un suelo y objetos independientes a partir de una semilla fija.
 
 ## Leer y comentar

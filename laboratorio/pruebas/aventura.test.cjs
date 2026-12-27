@@ -6,7 +6,7 @@ const {join}=require('node:path')
 const sharp=require('../../series/node_modules/sharp')
 const anterior=require('../godot/arte/valle.json')
 const mapa=require('../godot/arte/aventura/valle.json')
-const {ancho,angulos,contactos,piezas,sprites,proyecciones}=mapa
+const {ancho,angulos,contactos:huellas,piezas,sprites,proyecciones}=mapa
 const {project,SEED,HIGHLIGHTS}=require('../herramientas/sembrar.cjs')
 const {distBank}=require('../herramientas/terreno.cjs')
 const {camino}=require('../herramientas/pradera.cjs')
@@ -18,7 +18,7 @@ const dir=join(__dirname,'../godot/arte/aventura')
 const archivo=id=>join(dir,id+'.png')
 const imagen=id=>sharp(archivo(id))
 const tipos=new Set(piezas.map(p=>p[0]))
-const clave=(id,i)=>proyecciones[id]?.[i]??id
+const clave=(id,i)=>proyecciones[id][i]
 const {sin,cos,round,PI,hypot}=Math
 
 // Recuperar las piezas finales desde el atlas publicado. Así el control
@@ -41,20 +41,16 @@ async function leer(){
 }
 const atlas=leer()
 
-test('Dos proyecciones locales por modelo, mismas dimensiones de suelo y mismo jinete',async()=>{
+test('Dos proyecciones locales por modelo, mismas dimensiones de suelo y escala del jinete',async()=>{
   const [baja,alta]=await atlas
   assert.deepEqual(angulos,[22,35])
   assert.equal(ancho,50*32)
   assert.equal(mapa.semilla,SEED)
   assert.deepEqual(mapa.sol,anterior.sol)
-  const modelos=['castillo','puente','aserradero','cobertizo',...Object.keys(especies)]
-  assert.deepEqual(new Set(Object.keys(proyecciones)),new Set(modelos))
-  assert.deepEqual(new Set(Object.keys(sprites)),new Set([...tipos].flatMap(id=>proyecciones[id]??[id])))
+  assert.equal(tipos.size,67)
+  assert.deepEqual(new Set(Object.keys(proyecciones)),tipos)
+  assert.deepEqual(new Set(Object.keys(sprites)),new Set([...tipos].flatMap(id=>proyecciones[id])))
   for(const id of tipos){
-    if(!proyecciones[id]){
-      assert.equal(baja[id],alta[id])
-      continue
-    }
     assert.deepEqual(proyecciones[id],angulos.map(a=>id+'-'+a))
     assert(!baja[id].pixels.equals(alta[id].pixels),'Modelo sin reproyectar '+id)
     assert(Math.abs(baja[id].w-alta[id].w)<=2,'Cambio de escala horizontal en '+id)
@@ -65,11 +61,13 @@ test('Dos proyecciones locales por modelo, mismas dimensiones de suelo y mismo j
     assert.deepEqual(project(x,y,6),[x,y])
     for(const t of [alta[k],baja[k]])assert(x>=t.ax&&y>=t.ay&&x+t.w-t.ax<=ancho&&y+t.h-t.ay<=ancho,k)
   }
-  const [left,top,width,height,ax,ay]=anterior.sprites.jinete
-  assert.deepEqual(sprites.jinete.slice(2),[66,96,33,96])
-  assert.deepEqual([width,height,ax,ay],sprites.jinete.slice(2))
-  const original=await imagen('../piezas').extract({left,top,width,height}).raw().toBuffer()
-  assert(original.equals(alta.jinete.pixels),'Montura o pendón modificados')
+  for(const vista of [baja,alta]){
+    const {w,h,ax,ay}=vista.jinete
+    assert.deepEqual([w,h,ax,ay],[66,96,33,96])
+    assert(vista.molino.h>vista.aserradero.h && vista.molino.h<vista.castillo.h)
+    assert(vista.molino.w>vista.aserradero.w && vista.molino.w<vista.castillo.w)
+  }
+  assert.equal(alta.molino.h,116)
 })
 
 test('Densidad y muestreo puntual de todas las capas de aventura',async()=>{
@@ -126,6 +124,7 @@ test('Calzada continua desde el portal, el molino y el acceso al taller hasta lo
   for(const [x,y] of [[499,691],[505,696],[512,703],[992,694],[988,698],[985,706],[982,724],[979,731]]){
     assert(camino(x,y)<1.1,'Huella descentrada en '+[x,y])
   }
+  const contactos=huellas[35]
   assert.deepEqual(contactos.puente,[[-68,0],[68,0]])
   for(const [dx,dy] of contactos.puente){
     assert(camino(800+dx,800+dy)<4 && distBank(800+dx,800+dy)>0)
@@ -148,7 +147,8 @@ for(const [i,grados] of angulos.entries()){
     const vista=(await atlas)[i]
     const alpha=await imagen('sombras-'+grados).extractChannel('alpha').raw().toBuffer()
     const sombra=(x,y)=>alpha[x+y*ancho]
-    assert.deepEqual(contactos.jinete,[[-22,-1],[-14,-2],[6,0],[14,-1]])
+    const contactos=huellas[grados]
+    assert.deepEqual(contactos.jinete,grados===35?[[-20,-1],[-13,-5],[9,-1],[16,-5]]:[[-20,-1],[-13,-3],[9,-1],[16,-3]])
     for(const [id,puntos] of Object.entries(contactos)){
       for(const [dx,dy] of puntos){
         assert(distanciaAlDibujo(vista[id],dx,dy)<=1,'Apoyo separado de '+[id,dx,dy])

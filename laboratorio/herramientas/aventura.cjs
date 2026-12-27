@@ -1,40 +1,31 @@
 'use strict'
 // Las dos tomas comparten el terreno, la siembra, el atlas y el marco de
-// coordenadas. Cambia la elevación de las piezas que tienen modelo.
+// coordenadas. Cada tipo se proyecta a las dos elevaciones.
 const fs=require('node:fs/promises')
 const {join}=require('node:path')
 const sharp=require('sharp')
 const original=require('../godot/arte/valle.json')
 const {sol}=require('./sol.cjs')
-const {modelo}=require('./recinto.cjs')
-const {proyectar:recinto}=require('./proyeccion-recinto.cjs')
+const {modelos,contactos,render}=require('./maquetas.cjs')
 const {iluminar}=require('./iluminar.cjs')
 const {sembrar}=require('./arboledas.cjs')
 const {pradera}=require('./pradera.cjs')
-const {motivos,extraer}=require('./motivos.cjs')
 const especies=require('./arboles/tipos.json')
 const {edificio,girosMixtos}=require('./edificios.cjs')
-const {sombras,contactos}=require('./apoyos.cjs')
+const {sombras}=require('./apoyos.cjs')
 const {ancho:lado,semilla}=original
 const arte=join(__dirname,'../godot/arte')
 const {min,max,round}=Math
 const byte=n=>max(0,min(255,round(n)))
-const bienes=new Set(['oro','mineral','ambar','madera','provisiones'])
-const taller=new Set(['tablas','carro','cerca','tajo','caballete','carro-este'])
-const anchos={
-  molino:121, pozo:111, colina:105, desfiladero:138, ladera:135,
-  aserradero:102, cobertizo:67, carro:44, cerca:36, caballete:30, tablas:32, tajo:24, columnas:87, dintel:81,
-  oro:33, mineral:34, ambar:29, madera:38, provisiones:37,
-  granito:72, estratos:60, agujas:54, laja:57, canto:47
-}
+const anchos={aserradero:102,cobertizo:67}
 const recta=(width,height)=>({width,height,channels:4})
 const png=image=>image.withMetadata({density:96,orientation:1}).png()
 const angulos=[22,35]
-const modelados=new Set(['puente','castillo',...Object.keys(girosMixtos),...Object.keys(especies)])
+const tipos=['puente',...Object.keys(modelos),...Object.keys(girosMixtos),...Object.keys(especies)].sort()
 function escala(k){
   if(especies[k])return {r:.68,p:.53,a:.67,j:.76}[k[0]]
-  if(!anchos[k])return .76
-  return anchos[k]/original.sprites[original.proyecciones[k]?.[4]??k][2]
+  if(!anchos[k])return 1
+  return anchos[k]/original.sprites[original.proyecciones[k][4]][2]
 }
 
 // Al recortar se descuenta el margen transparente del pivote. Se usa
@@ -48,21 +39,10 @@ async function reducir(imagen,ox,oy,factor) {
   return {pixels,w,h,ax,ay}
 }
 
-// La reducción de una pintura ya realza sus aristas. Dosificar el
-// contraste interno a resolución final sin modificar el canal alfa.
-function contraste(key) {
-  if(especies[key])return .29
-  if(key.startsWith('base-'))return -.18
-  if(key==='molino')return -.14
-  if(girosMixtos[key])return .13
-  if(bienes.has(key)||taller.has(key))return .35
-  if(['colina','desfiladero','ladera','pozo'].includes(key))return .29
-  return .02
-}
-
+// El realce del follaje y los talleres no modifica la escala del modelo.
 function acabado(key,{w,h,pixels}) {
   const arbol=especies[key]
-  const intensidad=contraste(key)
+  const intensidad=arbol ? .29 : .13
   const copia=Buffer.from(pixels)
   for (let i=0;i<w*h;i++) {
     const p=4*i
@@ -78,11 +58,10 @@ function acabado(key,{w,h,pixels}) {
     const [r,g,b]=[copia[p],copia[p+1],copia[p+2]]
     const l=.26*r+.62*g+.12*b
     const relieve=(l-(masa?suma/masa:l))*intensidad
-    const borde=bienes.has(key)?29*(1-masa/1020):0
-    const luz=relieve+(l-95)*.085+(bienes.has(key)?13:0)-borde
+    const luz=relieve+(l-95)*.085
     const tallo=arbol && g>b && g>r*.68
     const conifera=arbol && arbol[0]==='pino'
-    const factor=taller.has(key) ? .84 : arbol ? .56+min(1,l/210)**2*.32 : 1
+    const factor=arbol ? .56+min(1,l/210)**2*.32 : 1
     pixels[p]=byte((r+luz)*factor*(tallo ? .79 : 1)+(conifera?5:0))
     pixels[p+1]=byte((g+luz)*factor+(tallo?2:0))
     pixels[p+2]=byte((b+luz*.84)*factor+(tallo?5:4))
@@ -111,12 +90,8 @@ function ajustarCopa({pixels,w,h}) {
   }
 }
 
-async function proyectar(key,angulo,ciudad) {
-  if(key==='castillo'){
-    const {png,ax,ay}=ciudad.castillo
-    const {data:pixels,info}=await sharp(png).raw().toBuffer({resolveWithObject:true})
-    return {pixels,w:info.width,h:info.height,ax,ay}
-  }
+async function proyectar(key,angulo) {
+  if(modelos[key])return render(key,angulo)
   if(key==='puente')return reducir(join(arte,'puente-'+angulo+'.png'),96,80,1)
   const entrada=especies[key] ? [join(__dirname,'arboles/sprites',key+'-'+angulo+'.png'),96,164]
      : await edificio(key,angulo,girosMixtos[key])
@@ -125,28 +100,6 @@ async function proyectar(key,angulo,ciudad) {
   acabado(key,t)
   if(especies[key])ajustarCopa(t)
   return t
-}
-
-async function pintar(imagen,key) {
-  if (motivos[key])return extraer(key)
-  if(key==='carro-este'){
-    // Reorientar el original antes de iluminarlo. Invertir la pieza
-    // terminada también invertiría su incidencia de luz.
-    const ficha=require('../../series/piezas.json').carro
-    const imagen=await sharp(join(__dirname,'../../web/estudios/carro.png')).flop().png().toBuffer()
-    const t=await reducir(imagen,ficha.tamano[0]-ficha.apoyo[0],ficha.apoyo[1],escala('carro'))
-    iluminar(key,t.pixels,t.w,t.h)
-    acabado(key,t)
-    return t
-  }
-  const [left,top,width,height,ax,ay]=original.sprites[key]
-  const f=key==='jinete'?1:escala(key)
-  const w=round(width*f),h=round(height*f)
-  const fragmento=sharp(imagen.data,{raw:imagen.info}).extract({left,top,width,height})
-  const pixels=await (f===1?fragmento:fragmento.resize(w,h,{fit:'fill'})).raw().toBuffer()
-  const obj={pixels,w,h,ax:round(ax*w/width),ay:round(ay*h/height)}
-  if (key!=='jinete')acabado(key,obj)
-  return obj
 }
 
 async function empaquetar(texturas,archivo) {
@@ -160,44 +113,43 @@ async function empaquetar(texturas,archivo) {
   }
   // Copiar también los píxeles semitransparentes del jinete sin volver a premultiplicar.
   const height=top+alto+3
-  const atlas=Buffer.alloc(width*height*4)
+  const atlas=Buffer.alloc(width*height*4),mascaras={}
   for(const [key,[x,y,w,h]] of Object.entries(sprites)){
     const {pixels}=texturas[key]
+    // Un bit por píxel, fila tras fila. Mismo umbral de cobertura que
+    // usa la inspección en Godot. La web no necesita decodificar el PNG.
+    const huella=Buffer.alloc(Math.ceil(w*h/8))
+    for(let i=0;i<w*h;i++)if(pixels[4*i+3]>=64)huella[i>>3]|=1<<(i&7)
+    mascaras[key]=huella.toString('base64')
     for(let j=0;j<h;j++)pixels.copy(atlas,4*(x+(j+y)*width),4*j*w,4*(j+1)*w)
   }
   await png(sharp(atlas,{raw:recta(width,height)})).toFile(archivo)
-  return sprites
+  return {sprites,mascaras,atlas:{ancho:width,alto:height}}
 }
 
 async function producir(outputDir=join(arte,'aventura')){
   await fs.mkdir(outputDir,{recursive:true})
   const archivo=nombre=>join(outputDir,nombre+'.png')
-  const base=await sharp(join(arte,'piezas.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true})
-  const texturas={},vistas=[],proyecciones={},ciudades=[]
-  const tipos=[...new Set(original.piezas.map(p=>p[0]).concat(Object.keys(motivos),'carro-este'))].sort()
-  for(const k of tipos)if(!modelados.has(k))texturas[k]=await pintar(base,k)
-  const caras=modelo()
+  const texturas={},vistas=[],proyecciones={},huellas={}
   for(const angulo of angulos){
-    const ciudad=await recinto(caras,angulo)
-    ciudades.push(ciudad)
+    huellas[angulo]=contactos(angulo)
     const vista={}
     for(const key of tipos){
-      if(!modelados.has(key)){vista[key]=texturas[key];continue}
       const region=key+'-'+angulo
-      vista[key]=texturas[region]=await proyectar(key,angulo,ciudad)
+      vista[key]=texturas[region]=await proyectar(key,angulo)
       proyecciones[key]??=[]
       proyecciones[key].push(region)
     }
     vistas.push(vista)
   }
-  const sprites=await empaquetar(texturas,archivo('piezas'))
+  const regiones=await empaquetar(texturas,archivo('piezas'))
   const piezas=sembrar(vistas,semilla)
-  const valle={semilla,ancho:lado,sol,angulos,contactos,sprites,proyecciones,piezas}
+  const valle={semilla,ancho:lado,sol,angulos,contactos:huellas,...regiones,proyecciones,piezas}
   await fs.writeFile(join(outputDir,'valle.json'),JSON.stringify(valle)+'\n')
   await png(await pradera(join(arte,'suelo.png'),piezas)).toFile(archivo('suelo'))
   for(const [i,a] of angulos.entries()) {
     const t=vistas[i],nombre='sombras-'+a
-    await png(await sombras(piezas,t,escala,a,ciudades[i].sombra)).toFile(archivo(nombre))
+    await png(await sombras(piezas,t,escala,a)).toFile(archivo(nombre))
     const capas=[{input:archivo(nombre),top:0,left:0}]
     for(const [key,x,y] of piezas.slice().sort((a,b)=>a[2]-b[2])){
       const {pixels,w,h,ax,ay}=t[key]
@@ -206,7 +158,7 @@ async function producir(outputDir=join(arte,'aventura')){
     const total=await sharp(archivo('suelo')).composite(capas).png().toBuffer()
     await png(sharp(total).resize(256,256).sharpen(.62)).toFile(archivo('minimapa-'+a))
   }
-  console.log(piezas.length,'instancias,',Object.keys(sprites).length,'regiones')
+  console.log(piezas.length,'instancias,',Object.keys(regiones.sprites).length,'regiones')
 }
 module.exports={producir,escala,angulos}
 if(require.main===module)producir(process.argv[2]).catch(e=>{console.error(e);process.exitCode=1})

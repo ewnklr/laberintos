@@ -30,4 +30,5 @@ for (const tipo of Object.keys(require('./arboles/tipos.json'))) ejecutar('arbol
 ejecutar('marcos')
 ejecutar('materiales')
 ejecutar('aventura')
+ejecutar('contorno')
 ejecutar('comparar')

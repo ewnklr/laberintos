@@ -1,6 +1,8 @@
 'use strict'
 // Validación por interacción y lectura de píxeles de una exportación real.
 const {chromium} = require('playwright')
+const {contactos}=require('../godot/arte/aventura/valle.json')
+const cascos=(u,v)=>contactos[35].jinete.map(([x,y])=>[u+x,v+y])
 const {project} = require('../herramientas/sembrar.cjs')
 const sharp = require('../../series/node_modules/sharp')
 const assert = require('node:assert/strict')
@@ -133,8 +135,9 @@ async function aventura(browser){
   await validarFotograma(baja,5)
   await iguales(baja,par,[162,205,248,399])
   await iguales(baja,barrido,[162,205,485,399])
-  // Los objetos pintados conservan sus detalles. La arquitectura sí se reproyecta.
-  await iguales(baja,alta,[650,451,48,64])
+  // Los cascos permanecen en el camino mientras se modifica el escorzo.
+  assert(await cambios(baja,alta,[650,451,48,90])>650,'Cambio de elevación del jinete')
+  assert(await cambios(baja,alta,[174,353,130,116])>3500,'Molino de viento en ambas vistas')
   await tecla('s')
   const sinSombraBaja=await tomar(page)
   await tecla('s')
@@ -145,14 +148,14 @@ async function aventura(browser){
   await iguales(alta,await tomar(page))
   await click(1042,107)
   const apoyos=await tomar(page,'aventura-apoyos')
-  for(const [x,y] of [[485,417],[655,544],[663,543],[683,545],[691,544],[721,529],[857,529]]){
+  for(const [x,y] of [[485,417],...cascos(677,545),[721,529],[857,529]]){
     assert(await cambios(alta,apoyos,[x-4,y-4,9,9])>17,'Apoyo en '+[x,y])
   }
   await tecla('p')
   await iguales(alta,await tomar(page))
   await tecla('s')
   const sombra=await tomar(page,'aventura-sin-sombras')
-  await iguales(sinSombraBaja,sombra,[644,449,66,96])
+  assert(await cambios(sinSombraBaja,sombra,[644,449,66,96])>780,'Volumen del jinete sin sombra')
   assert(await cambios(alta,sombra,[642,542,69,11])>100,'Sombra de contacto del caballo')
   await tecla('s')
   await iguales(alta,await tomar(page))
@@ -409,13 +412,13 @@ async function aventuraTactil(browser){
   await page.waitForURL('**/?variant=G',{timeout:4000})
   const alta=await tomar(page,'movil-35')
   assert(await cambios(baja,alta,rect)>10000,'Tocar las dos elevaciones en vertical')
-  await iguales(baja,alta,[308,451,55,60])
+  assert(await cambios(baja,alta,[308,451,55,60])>800,'El jinete cambia de elevación en el teléfono')
   await densidad(page,3,[16,154,356,470])
   await tap(335,496)
   assert(await cambios(alta,await tomar(page,'movil-jinete'),[275,453,99,38])>600,'Toque en la montura')
   await tap(340,104)
   const guia=await tomar(page,'movil-apoyos')
-  for(const [x,y] of [[143,412],[313,539],[321,538],[341,540],[349,539]]){
+  for(const [x,y] of [[143,412],...cascos(335,540)]){
     assert(await cambios(alta,guia,[x-4,y-4,9,9])>17,'Apoyo táctil en '+[x,y])
   }
   await tap(340,104)
@@ -561,7 +564,7 @@ async function laminas(browser){
       const par=await tomar(page,prefijo+pieza)
       // Un recorte central de cada lámina tiene que ser idéntico a la
       // textura original en móvil y escritorio, tanto sola como en pareja.
-      const [cx,cy]=pieza==='posta'?[381,246]:[329,236]
+      const [cx,cy]=pieza==='posta'?[381,286]:[329,236]
       const [left,top]=telefono?[12,106]:[24,166]
       for(const [lado,letra] of ['a','b'].entries()){
         const png=readFileSync(join(__dirname,'../godot/arte/comparacion',pieza+'-'+letra+'.png'))
