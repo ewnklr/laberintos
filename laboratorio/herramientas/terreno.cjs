@@ -151,7 +151,7 @@ function distRoad(x,y){
 
 // La curva de cada margen se prolonga en el agua como un reflejo roto.
 // El cauce central recoge más cielo y las ondas cortas sólo iluminan crestas.
-function water(x,y,d){
+function water(x,y,d,rio=data.rio){
   const u=x+noise(y,50,21)*2
   const v=y+noise(x,y,12,6)*1.5+noise(x,y,6,2)*.45-x*.043
   const pool=noise(u+500,y,56,63)
@@ -527,7 +527,9 @@ function lily(x,y,r){
   }
 }
 
-function stream(place){
+function stream(place,orillas=data){
+  const {rio,izquierda,derecha}=orillas
+  const distBank=(x,y)=>max(izquierda[y]-x,x-derecha[y])
   const rapids=[]
   for(let y=19;y<size-14;y+=86+floor(rand()*138)){
     if(abs(y-800)<61)continue
@@ -618,17 +620,21 @@ function lagoon(place){
   }
 }
 
-function decorate(){
+function decorate(orillas=data){
   const clusters=[]
   function place(painter,x,y,...params){
     rand()
     clusters.push({painter,x,y,seed,params})
   }
-  pasture()
-  wildflowers(place)
-  stream(place)
-  wheelTracks(place)
-  lagoon(place)
+  if(orillas===data){
+    pasture()
+    wildflowers(place)
+  }
+  stream(place,orillas)
+  if(orillas===data){
+    wheelTracks(place)
+    lagoon(place)
+  }
   clusters.sort((a,b)=>a.y-b.y)
   for(const site of clusters){
     // El orden de profundidad sólo modifica la oclusión, no la forma.
@@ -668,7 +674,33 @@ async function render(){
     .withMetadata({density:96,orientation:1}).png().toBuffer()
 }
 
-module.exports={data,render,distRoad,distBank,tracks}
+// Franja independiente para continuar el río más allá de la muestra.
+// El recorrido se pinta en el mismo sentido que el valle, de norte a sur.
+// Toda la operación es síncrona, como la fase de pintura de render().
+function pintarRiberas(orillas) {
+  const {rio,izquierda,derecha}=orillas
+  const anterior=seed
+  seed=paintSeed+37
+  for(let y=0;y<size;y++){
+    for(let x=izquierda[y]-51;x<=derecha[y]+51;x++){
+      const d=max(izquierda[y]-x,x-derecha[y])
+      if(d<0)water(x,y,-d,rio)
+      else {
+        const v=noise(x+72,y,32,24)
+        const textura=21*jitter()+22*noise(x,y,3)+24*v
+        const sombra=ramp(5,0,d)*(x<rio[y]?32:66)
+        const orilla=ramp(12+v*7,0,d)
+        write(3*(y*size+x), 68+textura+41*orilla-sombra,
+          88+textura*.9-sombra, 31+textura*.55+18*orilla-sombra*.6)
+      }
+    }
+  }
+  decorate(orillas)
+  seed=anterior
+  return finish()
+}
+
+module.exports={data,render,distRoad,distBank,tracks,spline,pintarRiberas}
 if(require.main===module)render()
   .then(png=>require('node:fs').promises.writeFile(path.join(__dirname,'terreno.png'),png))
   .catch(error=>{console.error(error);process.exitCode=1})

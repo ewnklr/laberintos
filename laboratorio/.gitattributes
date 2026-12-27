@@ -4,3 +4,5 @@ godot/arte/*.ttf filter=lfs diff=lfs merge=lfs -text
 herramientas/originales/*.png filter=lfs diff=lfs merge=lfs -text
 godot/arte/aventura/*.png filter=lfs diff=lfs merge=lfs -text
 godot/arte/comparacion/*.png filter=lfs diff=lfs merge=lfs -text
+pantalla/*.png filter=lfs diff=lfs merge=lfs -text
+pantalla/*.webp filter=lfs diff=lfs merge=lfs -text

@@ -185,6 +185,41 @@ function sembrarHierba(destino,n,azar) {
   }
 }
 
+// Compartir materiales y coordenadas de ruido con las extensiones
+// exteriores para que la transición se haga a la escala de la pradera.
+function color(x,y,d,n,azar,sombra=0,patio=0) {
+  const norte=n(x,y,74,52)
+  const calido=n(x+243,y,94,135)+n(x,y,27,19)*.54
+  const loma=n(x,y,19,13)+.64*n(x+83,y,8,5)
+  const espiga=n(x,y,3.8,2.4)+.64*n(x+132,y,2.1,1.5)
+  const grano=(azar()+azar()-1)*19+n(x,y,1.6,1.4)*7
+  const umbria=unit(sombra/255*(1+.36*loma+.24*espiga))
+  const sol=norte*5+loma*5+espiga*4+grano*.76
+  const seco=rampa(-.30,.80,calido+.16*loma+.12*espiga)
+  let r=46+sol+18*seco-20*umbria
+  let g=79+sol+5*seco-28*umbria
+  let b=40+sol*.52-6*seco-10*umbria
+  const gastado=rampa(.46,.92,calido*.48+.28*loma+.20*espiga+.14*norte)
+  r+=gastado*34
+  g-=gastado*12
+  b+=gastado*4
+  if (patio) {
+    const fuerza=rampa(.06,.88,patio/255+espiga*.17+grano*.006)
+    const tierra=sol*.93+espiga*10+n(x,y,4,2)*12
+    r=mezclar(r,127+tierra,fuerza)
+    g=mezclar(g,92+tierra*.83,fuerza)
+    b=mezclar(b,57+tierra*.65,fuerza)
+  }
+  if (d<17) {
+    const [tr,tg,tb,a]=calzada(d,x,y,n,grano)
+    const talud=rampa(14,8,d)
+    r=mezclar(r+12*talud,tr,a)
+    g=mezclar(g-8*talud,tg,a)
+    b=mezclar(b-7*talud,tb,a)
+  }
+  return [r,g,b,loma]
+}
+
 async function pradera(archivo,piezas) {
   const azar=aleatorio(646704)
   const n=campo(azar), sombra=sotobosque(piezas), patio=patios(piezas)
@@ -200,35 +235,7 @@ async function pradera(archivo,piezas) {
       continue
     }
     const d=distancia(x,y)
-    const norte=n(x,y,74,52)
-    const calido=n(x+243,y,94,135)+n(x,y,27,19)*.54
-    const loma=n(x,y,19,13)+.64*n(x+83,y,8,5)
-    const espiga=n(x,y,3.8,2.4)+.64*n(x+132,y,2.1,1.5)
-    const grano=(azar()+azar()-1)*19+n(x,y,1.6,1.4)*7
-    const umbria=unit(sombra[i]/255*(1+.36*loma+.24*espiga))
-    const sol=norte*5+loma*5+espiga*4+grano*.76
-    const seco=rampa(-.30,.80,calido+.16*loma+.12*espiga)
-    let r=46+sol+18*seco-20*umbria
-    let g=79+sol+5*seco-28*umbria
-    let b=40+sol*.52-6*seco-10*umbria
-    const gastado=rampa(.46,.92,calido*.48+.28*loma+.20*espiga+.14*norte)
-    r+=gastado*34
-    g-=gastado*12
-    b+=gastado*4
-    if (patio[i]) {
-      const fuerza=rampa(.06,.88,patio[i]/255+espiga*.17+grano*.006)
-      const tierra=sol*.93+espiga*10+n(x,y,4,2)*12
-      r=mezclar(r,127+tierra,fuerza)
-      g=mezclar(g,92+tierra*.83,fuerza)
-      b=mezclar(b,57+tierra*.65,fuerza)
-    }
-    if (d<17) {
-      const [tr,tg,tb,a]=calzada(d,x,y,n,grano)
-      const talud=rampa(14,8,d)
-      r=mezclar(r+12*talud,tr,a)
-      g=mezclar(g-8*talud,tg,a)
-      b=mezclar(b-7*talud,tb,a)
-    }
+    const [r,g,b,loma]=color(x,y,d,n,azar,sombra[i],patio[i])
     // Los cantos, los juncos y las flores de ribera sobresalen de la
     // línea de costa. El borde irregular impide leerla como una banda.
     const franja=rampa(3,17+loma*4,orilla)
@@ -241,4 +248,4 @@ async function pradera(archivo,piezas) {
   return sharp(pix,{raw:info})
 }
 
-module.exports={pradera,molino,camino:distancia}
+module.exports={pradera,molino,camino:distancia,campo,aleatorio,color}

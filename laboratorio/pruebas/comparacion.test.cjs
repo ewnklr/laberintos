@@ -10,7 +10,7 @@ const {proyectar}=require('../herramientas/proyeccion-recinto.cjs')
 const {cos,sin,PI,abs,hypot}=Math
 const carpeta=join(__dirname,'../godot/arte/comparacion')
 const datos={
-  posta:{modelo:posta,ancho:100,limites:[310,194,443,300],cambios:[5500,8000]},
+  posta:{modelo:posta,ancho:100,limites:[310,234,443,340],cambios:[5500,8000]},
   ciudad:{modelo:()=>ciudad(329),ancho:329,limites:[90,96,510,396],cambios:[48000,61500]}
 }
 
