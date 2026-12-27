@@ -23,7 +23,7 @@ const NOMBRES := {
 	"base-raices":"Raíces", "base-acebo":"Acebo",
 	"r":"Roble", "a":"Abedul", "p":"Pino", "j":"Renuevo"
 }
-var juego := Escena.new()
+var juego: Escena
 var otra: Escena
 var previa := 1
 var divisor := .5
@@ -50,6 +50,15 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		ajustar_densidad()
 		get_window().size_changed.connect(ajustar_densidad)
+		var pieza := str(JavaScriptBridge.eval("new URL(location.href).searchParams.get('comparar')"))
+		if pieza in ["posta","ciudad"]:
+			set_process_input(false)
+			var par := preload("res://comparacion.gd").new()
+			par.ciudad = pieza == "ciudad"
+			add_child(par)
+			par.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			return
+	juego = Escena.new()
 	add_child(juego)
 	for i in ATAJO.size():
 		var boton := Button.new()

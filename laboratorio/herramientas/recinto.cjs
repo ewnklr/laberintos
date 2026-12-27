@@ -1,7 +1,6 @@
 'use strict'
 
 const {floor,sin,cos,PI,max,hypot,abs,round}=Math
-const giro=38*PI/180
 const vuelta=2*PI
 const frac=x=>x-floor(x)
 const rgb=c=>[c>>16,c>>8&255,c&255]
@@ -62,11 +61,18 @@ const tela=(u,v)=>{
 
 // Ejes de la planta local. X sigue la fachada, Y se interna en el patio,
 // Z mide altura. El primer escalón arranca en (0,0,0) y sale al sudeste.
-function modelo() {
+function modelo({mixta=false}={}) {
+  const giro=(mixta?44:38)*PI/180
   const caras=[]
   let seed=144063
   const azar=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
-  const vertice=([x,y,z,u=0,v=0])=>[x*cos(giro)-y*sin(giro),-x*sin(giro)-y*cos(giro),z,u,v]
+  let escalera=false
+  const vertice=([x,y,z,u=0,v=0])=>{
+    // La planta de la ilustración E tiene una escalera más larga. El tramo
+    // entre el camino y la puerta termina en y=14, sin desplazar el apoyo.
+    if(mixta)y+=escalera ? Math.min(14,Math.max(y,0))*.72 : 14*.72
+    return [x*cos(giro)-y*sin(giro),-x*sin(giro)-y*cos(giro),z,u,v]
+  }
   function triangulo(a,b,c,material) {
     caras.push({vertices:[a,b,c].map(vertice),material})
   }
@@ -191,6 +197,7 @@ function modelo() {
     for(let i=-2;i<=2;i++) bloque(i*6-1.95,y-1.5,33,i*6+1.95,y+2,37.1,sillares,crema)
     // La primera losa cruza el eje local del camino. El píxel del apoyo
     // mantiene cobertura aunque la coordenada se redondee hacia el sur.
+    escalera=true
     bloque(-10.6,-3,0,10.6,.1,.78,canteria,adarve)
     // Escalones y pretiles laterales.
     for(let i=0;i<7;i++) {
@@ -200,13 +207,16 @@ function modelo() {
       bloque(-9.3,i*2,z-.38,9.3,i*2+.68,z,crema)
       for(const x of [-11.2,9.2])bloque(x,i*2,0,x+2.1,i*2+2,z+2.18,sillares,crema)
     }
+    escalera=false
     bloque(-8,14,0,8,19,7,suelo,crema)
     for(const x of [-10.6,10.6]) {
       bloque(x-.6,12.7,5,x+.6,14.1,16.2,adarve)
       bloque(x-.8,11.4,9,x+.8,14,13.2,borde)
       esfera(x,11.1,13.1,1.21,fijo(0xffb524,1.3,110))
     }
+    escalera=true
     for(const x of [-10.2,10.2])bloque(x-1.46,0,0,x+1.46,2.7,4,sillares,crema)
+    escalera=false
   }
   const canteria=piedras(cantera,4.8,3)
   function estandarte(x,y,h) {
@@ -246,10 +256,10 @@ function modelo() {
   function mata(x,y,z,r) {
     const colores=[0x76822d,0xb4ac1f,0x5c8219,0x345323,0xcead19,0x8f9512,0x697b19]
     esfera(x,y,z+1,r*.84,fijo(0x314421),8)
-    for(let i=0;i<26;i++){
+    for(let i=0;i<(mixta?70:26);i++){
       const a=vuelta*azar(), v=r*azar(), h=(1-v/r)*r
       const tono=azar()<.13?0xf03f70:colores[floor(azar()*colores.length)]
-      esfera(x+v*cos(a),y+v*sin(a)*.79,z+1+h*.74+azar()*1.5,r*(.13+azar()*.32),fijo(tono),6)
+      esfera(x+v*cos(a),y+v*sin(a)*.79,z+1+h*.74+azar()*1.5,r*(mixta ? .07+azar()*.18 : .13+azar()*.32),fijo(tono),6)
     }
   }
   // Recinto bajo y torre de homenaje en la segunda línea.
@@ -262,11 +272,21 @@ function modelo() {
   puerta()
   estandarte(-22,17.2,23.4)
   estandarte(24,17.2,23.4)
-  torre(-78,19,10.6,37,17.5)
-  torre(-78,90,10.5,39,16)
-  torre(40,19,10.8,44,22.5,13.8)
-  torre(40,90,8.6,30,13)
-  torre(-17,67,13.7,62,30,16.2)
+  if(mixta){
+    // Tres torreones idénticos y una torre de homenaje. En el cuarto
+    // ángulo del recinto de E hay viviendas, sin otro chapitel.
+    for(const [x,y] of [[-78,19],[-78,90],[40,19]]){
+      torre(x,y,8.7,40,19,x===40 ? 13.8 : 0)
+    }
+    torre(-11,59,12.4,62,29,16.2)
+    casa(17,69,10,12,13,19,12)
+  }else{
+    torre(-78,19,10.6,37,17.5)
+    torre(-78,90,10.5,39,16)
+    torre(40,19,10.8,44,22.5,13.8)
+    torre(40,90,8.6,30,13)
+    torre(-17,67,13.7,62,30,16.2)
+  }
   casa(-54,70,10,12,17,25,14)
   casa(-62,42,10,10,15,21,12)
   casa(-35,36,10,10,17,19,12)
@@ -279,6 +299,11 @@ function modelo() {
     [-42,12,0,5.8],[-35,14,0,4.4],[-15,12,0,4.7],
     [16,11,0,4.4],[24,12,0,3.8],[38,7,0,4.1],[48,11,0,4.7]
   ])mata(x,y,z,r)
+  if(mixta){
+    for(const [x,y] of [[-78,8],[-67,9],[-62,9],[-53,10],[-35,12],[-22,10],[-15,9],[20,10],[30,9],[45,14],[49,17]]){
+      mata(x,y,0,5.2)
+    }
+  }
   return caras
 }
 

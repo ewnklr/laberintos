@@ -32,15 +32,15 @@ const esperar = page => page.evaluate(() => new Promise(done=>{
   function frame(){ if(++i>=8)done();else requestAnimationFrame(frame) }
   requestAnimationFrame(frame)
 }))
-async function abrir(browser,width,height,dpr,variant='',touch=false) {
+async function abrir(browser,width,height,dpr,variant='',touch=false,comparar='') {
   const page = await browser.newPage({viewport:{width,height},deviceScaleFactor:dpr,hasTouch:touch,isMobile:touch})
   const base = 'http://127.0.0.1:'+server.address().port+'/'
   page.on('pageerror',e => errores.push(e.message))
   page.on('console',m => {
     if(m.type()==='error'||/SCRIPT ERROR|ERROR:/.test(m.text()))errores.push(m.text().slice(0,250))
   })
-  const ready = page.waitForEvent('console',{predicate:m=>m.text().includes('Escenas listas'),timeout:30000})
-  await Promise.all([ready,page.goto(variant?base+'?variant='+variant:base)])
+  const ready = page.waitForEvent('console',{predicate:m=>m.text().includes(comparar?'Comparación lista':'Escenas listas'),timeout:30000})
+  await Promise.all([ready,page.goto(comparar?base+'?comparar='+comparar:variant?base+'?variant='+variant:base)])
   await esperar(page)
   assert.deepEqual(await page.locator('canvas').evaluate(c=>[c.width,c.height]),[width*dpr,height*dpr])
   return page
@@ -546,12 +546,55 @@ async function tactil(browser) {
   await page.close()
   console.log('Toque, giro y barrido en pantalla táctil emulada correctos')
 }
+async function laminas(browser){
+  for(const telefono of [false,true]){
+    const [w,h,dpr]=telefono?[390,844,3]:[1280,800,1]
+    const prefijo=telefono?'movil-':'mesa-'
+    const page=await abrir(browser,w,h,dpr,'',telefono,telefono?'ciudad':'posta')
+    async function activar(x,y,tecla){
+      if(telefono)await page.touchscreen.tap(x,y)
+      else await page.keyboard.press(tecla)
+      await esperar(page)
+    }
+    for(const pieza of telefono?['ciudad','posta']:['posta','ciudad']){
+      assert.equal(new URL(page.url()).searchParams.get('comparar'),pieza)
+      const par=await tomar(page,prefijo+pieza)
+      // Un recorte central de cada lámina tiene que ser idéntico a la
+      // textura original en móvil y escritorio, tanto sola como en pareja.
+      const [cx,cy]=pieza==='posta'?[381,246]:[329,236]
+      const [left,top]=telefono?[12,106]:[24,166]
+      for(const [lado,letra] of ['a','b'].entries()){
+        const png=readFileSync(join(__dirname,'../godot/arte/comparacion',pieza+'-'+letra+'.png'))
+        const referencia=await recorte(png,[cx-130,cy-105,260,210])
+        const region=telefono?[left+53,top+42+350*lado,260,210]:[left+172+628*lado,top+cy-105,260,210]
+        assert(referencia.equals(await recorte(par,region)),prefijo+pieza+' junta '+letra)
+        await activar(w/2+90*lado,818,letra)
+        const sola=await tomar(page,prefijo+pieza+'-'+letra)
+        const zona=telefono?[65,188+cy-105,260,210]:[272+cx-130,166+cy-105,260,210]
+        assert(referencia.equals(await recorte(sola,zona)),prefijo+pieza+' sola '+letra)
+      }
+      await activar(105,818,'j')
+      if(pieza===(telefono?'ciudad':'posta'))await activar(65,32,'2')
+    }
+    if(telefono){
+      await page.setViewportSize({width:844,height:390})
+      await page.waitForTimeout(350)
+      await tomar(page,'movil-horizontal-par')
+    }
+    const ready=page.waitForEvent('console',{predicate:m=>m.text().includes('Escenas listas')})
+    await Promise.all([ready,telefono?page.touchscreen.tap(784,24):page.keyboard.press('Escape')])
+    assert.equal(new URL(page.url()).searchParams.get('variant'),telefono?'G':'E')
+    await page.close()
+  }
+  console.log('Láminas por teclado y tacto, escala nativa y regreso al mapa verificados')
+}
 async function run(){
   let browser
   server.listen(0,'127.0.0.1')
   try{
     await once(server,'listening')
     browser=await chromium.launch({channel:process.env.CANAL||'chrome',headless:true})
+    await laminas(browser)
     await aventura(browser)
     await aventuraTactil(browser)
     await mixta(browser)

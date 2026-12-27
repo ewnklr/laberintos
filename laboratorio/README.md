@@ -2,6 +2,17 @@
 
 Laboratorio de cámaras para Laberintos, hecho con Godot 4.8 y el renderizador Compatibility. Hay siete vistas de la misma región. Las vistas 1 a 5 comparten una composición. Las vistas 6 y 7 comparten otra, con edificios más chicos, más destinos y bosque más denso. Sirve para evaluar cuánto terreno se ve, cómo se superponen los árboles y si el puente, las entradas y los recursos se reconocen a tamaño de juego. La animación se limita a los reflejos del río. El jinete permanece en el camino. Los turnos, la recolección y el combate quedan fuera de esta prueba.
 
+## Comparar edificios en la web
+
+Abrir la exportación con `?comparar=posta` o `?comparar=ciudad`. Las teclas **1** y **2** cambian de pieza. **J** muestra la pareja y **A** o **B** permite alternar sobre el mismo encuadre. En el teléfono se usan los botones equivalentes. **Mapa** o **Esc** vuelve a la vista de origen.
+
+- **Posta** usa el mapa G de 35°. Observar los dos aleros, la cumbrera y el paso entre los cajones y el carro.
+- **Ciudad** usa el mapa E de 30°. Observar el diámetro de las tres torres exteriores y el primer escalón sobre el camino.
+
+A conserva la ilustración del atlas. B usa un modelo ortográfico con luz desde abajo a la derecha, proyectado antes de componer el mapa. Cambian también los materiales y algunos detalles de construcción. El suelo, la siembra, el orden de dibujo y el ancla del acceso son comunes dentro de cada pareja. Las imágenes son estáticas, sin reflejos animados. Cada una mide 736 × 480 px a 96 PPI. Las ventanas menores recortan el campo de visión a escala 1:1.
+
+[El generador de láminas](herramientas/comparar.cjs) se ejecuta al final de la generación del atlas. Para validar que las cuatro imágenes se reproducen byte a byte, ejecutar desde la raíz `node --no-global-search-paths laboratorio/pruebas/comparacion.test.cjs --reproducir`. El recorrido web también compara muestras de la pantalla con las láminas, en pareja e individuales.
+
 ## Primera comparación
 
 1. Abrir `godot/project.godot` en Godot 4.8 y ejecutar con F5. Las texturas, la fuente y el modelo se obtienen con Git LFS.
