@@ -12,6 +12,15 @@ El terreno se ve desde arriba, con el norte arriba y casillas de 32 × 32 px. La
 
 La vista a 22° permite comparar el relieve sobre el mismo terreno. Al alternar entre ambas elevaciones, la raíz del árbol, el primer escalón y los extremos del puente conservan su posición. La lámina de escala a 45° queda como estudio de proporciones. El laboratorio también conserva las pruebas de proyección global del terreno a 22° y 30°.
 
+### Proyección de la posta y la ciudad
+
+**La variante B es la referencia de producción para ambos edificios.** Las aristas paralelas del modelo se mantienen paralelas en pantalla. Dos elementos de igual tamaño y orientación se ven del mismo tamaño a cualquier profundidad. La variante A se conserva para comparar el acabado de los materiales.
+
+- **Posta.** La cumbrera y los dos aleros siguen la misma dirección. El carro y los cajones dejan visible la entrada.
+- **Ciudad.** Los torreones del mismo tipo conservan su diámetro. La torre de homenaje se distingue por sus propias dimensiones. El primer escalón queda anclado al camino.
+
+La lámina B de la ciudad muestra el modelo a 30°. Para colocar la ciudad en el mapa se proyectan el edificio y su sombra a 35°, igual que en la posta. El punto de apoyo permanece fijo.
+
 ## La escala del mapa
 
 **Escala fija 1:1, sin zoom.** Una unidad de mapa ocupa un píxel del archivo final y un píxel CSS en el mapa. Los archivos se entregan a 96 PPI. Toda composición que muestre al héroe en exploración usa la misma escala, desde la primera prueba sobre terreno hasta la captura con interfaz.
